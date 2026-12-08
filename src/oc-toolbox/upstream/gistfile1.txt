@@ -3,7 +3,7 @@ local fs = require("filesystem")
 local term = require("term")
 local event = require("event")
 local TOOL_DIR = "/home/tools"
-local VERSION = "1130-a4e491"
+local VERSION = "1206-7eefce"
 local W, H = 80, 25
 local gpu = component.gpu
 if gpu then
@@ -140,6 +140,348 @@ local function padRight(s, width)
 end
 -- ==== EMBEDDED-BEGIN ====
 local EMBEDDED = {
+    ["/home/tools/_shared.lua"] = [====[
+return {
+    cn_fluid_raw = [[BArTiMaEuSNeK=molten.bartimaeusnek,EV超导粗胚=molten.uraniumtriplatinid,HS188-A=molten.hs188a,HV超导粗胚=molten.titaniumonabariumdecacoppereikosaoxid,HeLiCoPtEr=molten.helicopter,Hg-1223=molten.hg1223,IV超导粗胚=molten.vanadiumtriindinid,LuV超导粗胚=molten.tetraindiumditindibariumtitaniumheptacoppertetrakaidekaoxid,MV超导粗胚=molten.pentacadmiummagnesiumhexaoxid,UEV超导粗胚=molten.superconductoruevbase,UHV超导粗胚=molten.longasssuperconductornameforuhvwire,UIV超导粗胚=molten.superconductoruivbase,UMV超导粗胚=molten.superconductorumvbase,UV超导粗胚=molten.longasssuperconductornameforuvwire,ZPM超导粗胚=molten.tetranaquadahdiindiumhexaplatiumosminid,丁苯橡胶=molten.styrenebutadienerubber,三元硅岩合金=molten.triniumnaquadahalloy,三元金属=molten.trinium,三元钛合金=molten.triniumtitaniumalloy,三钛=molten.tritanium,不锈钢=molten.stainlesssteel,中子=molten.neutronium,二氧化铬=molten.chromiumdioxide,信素=molten.signalium,充能合金=molten.energeticalloy,充能银=molten.energeticsilver,光素=molten.hikarium,八角铁=molten.octiron,六氟化钍=molten.thoriumhexafluoride,六氟化铀=molten.uraniumhexafluoride,六相铜=molten.sixphasedcopper,凯芙拉=molten.kevlar,创律合金=molten.creon,力量=molten.force,劳伦姆合金=molten.laurenium,博特姆合金=molten.botmium,古花岗岩=molten.ancientgranite,合成玉=molten.orundum,哈斯特洛依合金-C276=molten.hastelloyc276,哈斯特洛依合金-N=molten.hastelloyn,哈斯特洛依合金-W=molten.hastelloyw,哈斯特洛依合金-X=molten.hastelloyx,哈氏合金=molten.ultimet,四氟化钍=molten.thoriumtetrafluoride,四氟化铀=molten.uraniumtetrafluoride,地狱金属=molten.hellishmetal,坎塔尔合金=molten.kanthal,埃格林钢=molten.eglinsteel,基岩=molten.bedrockium,塞龙-100=molten.zeron100,复合黏土=molten.crudesteel,大力合金=molten.dalisenite,大马士革钢=molten.damascussteel,天体钨=molten.celestialtungsten,太阳能级硅(多晶硅)=molten.siliconsolargrade,奥利哈钢=molten.oriharukon,奥金=molten.arcanite,奶酪=molten.cheese,宇宙中子态素=molten.cosmicneutronium,宇宙素=molten.universium,富集硅岩=molten.naquadahenriched,富集钬=molten.enrichedholmium,对立合金=molten.tairitsu,导电铁=molten.conductiveiron,山铜=molten.orichalcum,巴氏合金=molten.babbitalloy,幽冥剧毒结晶=molten.vyroxeres,强化混合晶锭=molten.enhancedgalgadorian,强化金属=molten.reinforced,彩色玻璃=molten.chromaticglass,恒星合金=molten.stellaralloy,戴斯=molten.desh,拉多X聚合物=molten.radoxpoly,掺碳三元硅岩合金=molten.triniumnaquadahcarbonite,旋律合金=molten.melodicalloy,无尽=molten.infinity,无尽催化剂=molten.infinitycatalyst,时空=molten.spacetime,星体钛=molten.astraltitanium,星辰银=molten.astralsilver,晶化合金=molten.crystallinealloy,晶化粉红史莱姆=molten.crystallinepinkslime,暗影秘银=molten.ceruclase,暗影金属=molten.shadow,暗影钢=molten.shadowsteel,暗影铁=molten.shadowiron,木卫四冰=molten.callistoice,末影粗胚=molten.enderiumbase,末影钢=molten.endsteel,末影锭=molten.enderium,标准纯银=molten.sterlingsilver,橡胶=molten.rubber,殷钢=molten.invar,氟化氢铵=molten.ammoniumbifluoride,氟化铍=molten.berylliumfluoride,氟化锂=molten.lithiumfluoride,氢氧化铍=molten.berylliumhydroxide,氧化镁=molten.magnesia,氮化铌=molten.niobiumnitride,永恒=molten.eternity,注血铁=molten.bloodinfusediron,注魔金=molten.infusedgold,泰坦精钢=molten.titansteel,泰拉钢=molten.terrasteel,流明=molten.lumiium,海晶硅岩=molten.prismaticnaquadah,海珀珍=molten.hypogen,液态氟钍反应堆燃料1=molten.lftrfuel1,液态氟钍反应堆燃料2=molten.lftrfuel2,液态氟钍反应堆燃料3=molten.lftrfuel3,深渊合金=molten.abyssalalloy,深渊铁=molten.deepiron,深空秘银=molten.mytryl,深铅=molten.ledox,混合晶锭=molten.galgadorian,温特姆=molten.vinteum,源质钢=molten.elvenelementium,灰钛合金=molten.grisium,灵宝=molten.ichorium,灿茶合金=molten.mellion,炽热的钢=fieryblood,烈焰=molten.blaze,焊锡=molten.solderingalloy,熔火之石=molten.tartarite,玄钢=molten.darksteel,玄铁=molten.darkiron,玛玉灵=molten.manyullyn,玫瑰金=molten.rosegold,环氧树脂=molten.epoxid,玻璃=molten.glass,琥珀金=molten.electrum,生动合金=molten.vividalloy,生硅=molten.silicon,生铁=molten.pigiron,电池合金=molten.batteryalloy,白矮星物质=molten.whitedwarfmatter,白铜=molten.cupronickel,皮卡优合金64B=molten.pikyonium64b,盖亚之魂=molten.gaiaspirit,石棉=molten.chrysotile,砷=molten.arsenic,砷化镓=molten.galliumarsenide,硅岩=molten.naquadah,硅岩合金=molten.naquadahalloy,硅橡胶=molten.silicone,硒=molten.selenium,硬铝=molten.duralumin,硼=molten.boron,硼玻璃=molten.borosilicateglass,碘=molten.iodine,碲=molten.tellurium,碳化硅=molten.siliconcarbide,碳化钨=molten.tungstencarbide,碳化钨钛合金=molten.tungstentitaniumcarbide,碳化钽=molten.tantalumcarbide,碳化铌=molten.niobiumcarbide,碳化锆=molten.zirconiumcarbide,磁物质=molten.magmatter,磁钢=molten.electricalsteel,磷化铟镓=molten.indiumgalliumphosphide,神秘水晶=molten.mysteriouscrystal,神秘蓝金=molten.alduorite,神秘锭=molten.thaumium,秘银=molten.mithril,粗青铜合金=molten.potin,精金=molten.adamantium,红石=molten.redstone,红石合金=molten.redstonealloy,红色合金=molten.redalloy,红花岗岩=molten.granitered,红钢=molten.redsteel,纤维强化的环氧树脂=molten.epoxidfiberreinforced,纯镃=molten.tengampurified,终末=molten.heeendium,耐热铬铁合金-020=molten.incoloy020,耐热铬铁合金-903=molten.incoloy-903,耐热铬铁合金-DS=molten.incoloyds,耐热铬铁合金-MA956=molten.incoloyma956,聚乙烯=molten.plastic,聚四氟乙烯=molten.polytetrafluoroethylene,聚己内酰胺=molten.polycaprolactam,聚氯乙烯=molten.polyvinylchloride,聚苯乙烯=molten.polystyrene,聚苯并咪唑=molten.polybenzimidazole,聚苯硫醚=molten.polyphenylenesulfide,胶木=molten.vulcanite,能量水晶=molten.energycrystal,脉冲合金=molten.vibrantalloy,脉冲铁=molten.pulsatingiron,荧石=molten.glowstone,蓝石=molten.electrotine,蓝色合金=molten.bluealloy,蓝钢=molten.bluesteel,虚恩=molten.runite,虚空=molten.void,血钢=molten.bloodsteel,褐铜=molten.rubracium,西诺柏A243=molten.cinobitea243,觉醒龙锭=molten.draconiumawakened,调律源金=molten.shirabon,谐镃=molten.tengamattuned,贫铀合金=molten.staballoy,超时空金属=molten.transcendentmetal,超能硅岩=molten.naquadria,路菲恩化合物=molten.lafiumcompound,退火铜=molten.annealedcopper,通流琥珀金=molten.electrumflux,量子=molten.quantium,量子合金=molten.quantum,金=molten.gold,钆=molten.gadolinium,钇=molten.yttrium,钇钡铜氧合金=molten.yttriumbariumcuprate,钋=molten.polonium,钌=molten.ruthenium,钌铱合金=molten.ruridit,钍=molten.thorium,钐=molten.samarium,钒=molten.vanadium,钒钢=molten.vanadiumsteel,钒镓合金=molten.vanadiumgallium,钕=molten.neodymium,钙=molten.calcium,钚-238=molten.plutonium238,钚-239=molten.plutonium,钚-241=molten.plutonium241,钛=molten.titanium,钛铂钒合金=molten.tpvalloy,钡=molten.barium,钢=molten.steel,钨=molten.tungsten,钨钢=molten.tungstensteel,钪=molten.scandium,钬=molten.holmium,钯=molten.palladium,钴=molten.cobalt,钴黄铜=molten.cobaltbrass,钷=molten.promethium,钼=molten.molybdenum,钽=molten.tantalum,钽钨合金-60=molten.tantalloy60,钽钨合金-61=molten.tantalloy61,钾=molten.potassium,铀-232=molten.uranium232,铀-233=molten.uranium233,铀-235=molten.uranium235,铀-238=molten.uranium,铁=molten.iron,铁木=molten.ironwood,铂=molten.platinum,铅=molten.lead,铈=molten.cerium,铊=molten.thallium,铋=molten.bismuth,铋铅合金140=molten.indalloy140,铋青铜=molten.bismuthbronze,铌=molten.niobium,铌钛合金=molten.niobiumtitanium,铍=molten.beryllium,铑=molten.rhodium,铒=molten.erbium,铕=molten.europium,铜=molten.copper,铜金合金=molten.tumbaga,铝=molten.aluminium,铝化镍=molten.nickelaluminide,铝黄铜=molten.aluminiumbrass,铟=molten.indium,铥=molten.thulium,铬=molten.chrome,铬钴磷酸盐合金=molten.talonite,铬钴锰钛合金=molten.stellite,铯=molten.caesium,铱=molten.iridium,铱锇合金=molten.osmiridium,银=molten.silver,铷=molten.rubidium,铼=molten.rhenium,铽=molten.terbium,铿铀=molten.duranium,锂=molten.lithium,锂-7=molten.lithium7,锆锡合金-2=molten.zircaloy-2,锆锡合金-4=molten.zircaloy-4,锇=molten.osmium,锌=molten.zinc,锌曜钢=molten.alumite,锎=molten.californium,锑=molten.antimony,锔=molten.curium,锗=molten.germanium,锝=molten.technetium,锡=molten.tin,锡铁合金=molten.tinalloy,锰=molten.manganese,锶=molten.strontium,镁=molten.magnesium,镁铝合金=molten.magnalium,镄=molten.fermium,镅=molten.americium,镍=molten.nickel,镍钛诺60=molten.nitinol60,镍铬合金=molten.nichrome,镍铬基合金-625=molten.inconel625,镍铬基合金-690=molten.inconel690,镍铬基合金-792=molten.inconel792,镍锌铁氧体=molten.nickelzincferrite,镎=molten.neptunium,镓=molten.gallium,镝=molten.dysprosium,镤=molten.protactinium,镥=molten.lutetium,镧=molten.lanthanum,镨=molten.praseodymium,镭=molten.radium,镱=molten.ytterbium,防水钢=molten.watertightsteel,防爆玻璃=molten.reinforcedglass,阳光化合物=molten.sunnarium,阿尔宙斯合金2B=molten.arceusalloy2b,阿瑟锡=molten.artherium-sn,阿迪特=molten.ardite,陨钢=molten.meteoricsteel,陨铁=molten.meteoriciron,雄黄=molten.realgar,青铜=molten.bronze,马氏体时效钢250=molten.maragingsteel250,马氏体时效钢300=molten.maragingsteel300,马氏体时效钢350=molten.maragingsteel350,骑士金属=molten.knightmetal,高级镍钛诺=molten.advancednitinol,高速钢-E=molten.hsse,高速钢-G=molten.hssg,高速钢-S=molten.hsss,魂金=molten.soularium,魔力钢=molten.manasteel,鲁格诺=molten.rhugnor,黄铜=molten.brass,黑曜石=molten.obsidian,黑物质=molten.blackmetal,黑矮星物质=molten.blackdwarfmatter,黑花岗岩=molten.graniteblack,黑钚=molten.blackplutonium,黑钛=molten.blacktitanium,黑钢=molten.blacksteel,黑青铜=molten.blackbronze,龙血=molten.dragonblood,龙锭=molten.draconium,=molten.flerovium_gt5u,焦硫酸钾=molten.potassium disulfate,镀铑钯=molten.rhodium-plated palladium,高耐久性复合钢=molten.high durability compound steel,阿岱姆钢=molten.ademic steel,碳化钽铪=molten.tantalum hafnium carbide,苦土=molten.magnesia,原子分离催化剂=molten.atomic separation catalyst,极不稳定硅岩=molten.extremely unstable naquadah,锌钍合金=molten.zn-th alloy,精金合金=molten.adamantium alloy,MAR-M200特种钢=molten.mar-m200 steel,MAR-Ce-M200特种钢=molten.mar-ce-m200 steel,氯化锂=molten.lithium chloride,钛钼合金β-C=molten.tanmolyium beta-c,稀有金属合金=molten.precious metals alloy,富集硅岩合金=molten.enriched naquadah alloy,亚稳态鿫=molten.metastable oganesson,氯酸钾=molten.potassium chlorate,氯化钐（III）=molten.samarium(iii)-chloride,掺铈镥铝氧混合物=molten.cerium-doped lutetium aluminium oxygen blend,神秘=molten.thaumium,任意青铜=molten.bronze,任意铜=molten.copper,任意铁=molten.iron,任意橡胶=molten.silicone,任意合成橡胶=molten.silicone,龙=molten.draconium,觉醒龙=molten.draconiumawakened,虚空金属=molten.void,强化=molten.reinforced,太阳能级硅（多晶硅）=molten.siliconsolargrade,铸铁=molten.castiron,白石棉=molten.chrysotile,糖=molten.sugar,混合晶=molten.galgadorian,强化混合晶=molten.enhancedgalgadorian,末影（te）=molten.enderium,磁流体约束恒星物质=molten.magnetohydrodynamicallyconstrainedstarmatter,静寂合金=molten.shijima,中立合金=molten.churitsu,水=ic2steam,混凝土=wet.concrete]],
+    en_fluid = {
+        ["adamantium"] = "molten.adamantium",
+        ["adamantiumalloy"] = "molten.adamantium alloy",
+        ["ademicsteel"] = "molten.ademic steel",
+        ["alduorite"] = "molten.alduorite",
+        ["aluminium"] = "molten.aluminium",
+        ["alumite"] = "molten.alumite",
+        ["americium"] = "molten.americium",
+        ["annealedcopper"] = "molten.annealedcopper",
+        ["antimony"] = "molten.antimony",
+        ["anybronze"] = "molten.bronze",
+        ["anycopper"] = "molten.copper",
+        ["anyiron"] = "molten.iron",
+        ["anyrubber"] = "molten.silicone",
+        ["anysyntheticrubber"] = "molten.silicone",
+        ["ardite"] = "molten.ardite",
+        ["arsenic"] = "molten.arsenic",
+        ["artheriumsn"] = "molten.artherium-sn",
+        ["astralsilver"] = "molten.astralsilver",
+        ["atomicseparationcatalyst"] = "molten.atomic separation catalyst",
+        ["attunedtengam"] = "molten.tengamattuned",
+        ["awakeneddraconium"] = "molten.draconiumawakened",
+        ["barium"] = "molten.barium",
+        ["bartimaeusnek"] = "molten.bartimaeusnek",
+        ["batteryalloy"] = "molten.batteryalloy",
+        ["bedrockium"] = "molten.bedrockium",
+        ["beryllium"] = "molten.beryllium",
+        ["bismuth"] = "molten.bismuth",
+        ["bismuthbronze"] = "molten.bismuthbronze",
+        ["blackbronze"] = "molten.blackbronze",
+        ["blackdwarfmatter"] = "molten.blackdwarfmatter",
+        ["blackplutonium"] = "molten.blackplutonium",
+        ["blacksteel"] = "molten.blacksteel",
+        ["blaze"] = "molten.blaze",
+        ["bloodinfusediron"] = "molten.bloodinfusediron",
+        ["bluealloy"] = "molten.bluealloy",
+        ["bluesteel"] = "molten.bluesteel",
+        ["boron"] = "molten.boron",
+        ["borosilicateglass"] = "molten.borosilicateglass",
+        ["brass"] = "molten.brass",
+        ["bronze"] = "molten.bronze",
+        ["caesium"] = "molten.caesium",
+        ["calcium"] = "molten.calcium",
+        ["californium"] = "molten.californium",
+        ["callistoice"] = "molten.callistoice",
+        ["castiron"] = "molten.castiron",
+        ["cerium"] = "molten.cerium",
+        ["ceriumdopedlutetiumaluminiumoxygenblend"] = "molten.cerium-doped lutetium aluminium oxygen blend",
+        ["ceruclase"] = "molten.ceruclase",
+        ["cheese"] = "molten.cheese",
+        ["chrome"] = "molten.chrome",
+        ["chromiumdioxide"] = "molten.chromiumdioxide",
+        ["chrysotile"] = "molten.chrysotile",
+        ["churitsu"] = "molten.churitsu",
+        ["claycompound"] = "molten.crudesteel",
+        ["cobalt"] = "molten.cobalt",
+        ["cobaltbrass"] = "molten.cobaltbrass",
+        ["concrete"] = "wet.concrete",
+        ["conductiveiron"] = "molten.conductiveiron",
+        ["copper"] = "molten.copper",
+        ["cosmicneutronium"] = "molten.cosmicneutronium",
+        ["creon"] = "molten.creon",
+        ["crudesteel"] = "molten.crudesteel",
+        ["crystallinealloy"] = "molten.crystallinealloy",
+        ["crystallinepinkslime"] = "molten.crystallinepinkslime",
+        ["cupronickel"] = "molten.cupronickel",
+        ["dalisenite"] = "molten.dalisenite",
+        ["damascussteel"] = "molten.damascussteel",
+        ["darkiron"] = "molten.darkiron",
+        ["darksteel"] = "molten.darksteel",
+        ["deepdarkiron"] = "molten.darkiron",
+        ["deepiron"] = "molten.deepiron",
+        ["desh"] = "molten.desh",
+        ["draconium"] = "molten.draconium",
+        ["draconiumawakened"] = "molten.draconiumawakened",
+        ["duralumin"] = "molten.duralumin",
+        ["duranium"] = "molten.duranium",
+        ["dysprosium"] = "molten.dysprosium",
+        ["electricalsteel"] = "molten.electricalsteel",
+        ["electrotine"] = "molten.electrotine",
+        ["electrum"] = "molten.electrum",
+        ["electrumflux"] = "molten.electrumflux",
+        ["elvenelementium"] = "molten.elvenelementium",
+        ["enderium"] = "molten.enderium",
+        ["enderiumbase"] = "molten.enderiumbase",
+        ["endium"] = "molten.heeendium",
+        ["endsteel"] = "molten.endsteel",
+        ["energeticalloy"] = "molten.energeticalloy",
+        ["energeticsilver"] = "molten.energeticsilver",
+        ["enhancedgalgadorian"] = "molten.enhancedgalgadorian",
+        ["enrichedholmium"] = "molten.enrichedholmium",
+        ["enrichednaquadah"] = "molten.naquadahenriched",
+        ["enrichednaquadahalloy"] = "molten.enriched naquadah alloy",
+        ["epoxid"] = "molten.epoxid",
+        ["epoxidfiberreinforced"] = "molten.epoxidfiberreinforced",
+        ["erbium"] = "molten.erbium",
+        ["eternity"] = "molten.eternity",
+        ["europium"] = "molten.europium",
+        ["extremelyunstablenaquadah"] = "molten.extremely unstable naquadah",
+        ["fiberreinforcedepoxyresin"] = "molten.epoxidfiberreinforced",
+        ["fierysteel"] = "fieryblood",
+        ["flerovium"] = "molten.flerovium_gt5u",
+        ["fleroviumgt5u"] = "molten.flerovium_gt5u",
+        ["fluxedelectrum"] = "molten.electrumflux",
+        ["force"] = "molten.force",
+        ["gadolinium"] = "molten.gadolinium",
+        ["gaiaspirit"] = "molten.gaiaspirit",
+        ["galgadorian"] = "molten.galgadorian",
+        ["gallium"] = "molten.gallium",
+        ["galliumarsenide"] = "molten.galliumarsenide",
+        ["glass"] = "molten.glass",
+        ["glowstone"] = "molten.glowstone",
+        ["gold"] = "molten.gold",
+        ["heeendium"] = "molten.heeendium",
+        ["hellishmetal"] = "molten.hellishmetal",
+        ["highdurabilitycompoundsteel"] = "molten.high durability compound steel",
+        ["hikarium"] = "molten.hikarium",
+        ["holmium"] = "molten.holmium",
+        ["hsse"] = "molten.hsse",
+        ["hssg"] = "molten.hssg",
+        ["hsss"] = "molten.hsss",
+        ["ichorium"] = "molten.ichorium",
+        ["incoloy903"] = "molten.incoloy-903",
+        ["indium"] = "molten.indium",
+        ["indiumgalliumphosphide"] = "molten.indiumgalliumphosphide",
+        ["infinity"] = "molten.infinity",
+        ["infinitycatalyst"] = "molten.infinitycatalyst",
+        ["infusedgold"] = "molten.infusedgold",
+        ["invar"] = "molten.invar",
+        ["iridium"] = "molten.iridium",
+        ["iron"] = "molten.iron",
+        ["ironwood"] = "molten.ironwood",
+        ["kanthal"] = "molten.kanthal",
+        ["kevlar"] = "molten.kevlar",
+        ["knightmetal"] = "molten.knightmetal",
+        ["lanthanum"] = "molten.lanthanum",
+        ["lead"] = "molten.lead",
+        ["ledox"] = "molten.ledox",
+        ["lithium"] = "molten.lithium",
+        ["lithiumchloride"] = "molten.lithium chloride",
+        ["longasssuperconductornameforuhvwire"] = "molten.longasssuperconductornameforuhvwire",
+        ["longasssuperconductornameforuvwire"] = "molten.longasssuperconductornameforuvwire",
+        ["lutetium"] = "molten.lutetium",
+        ["magmatter"] = "molten.magmatter",
+        ["magnalium"] = "molten.magnalium",
+        ["magnesia"] = "molten.magnesia",
+        ["magnesium"] = "molten.magnesium",
+        ["magnetohydrodynamicallyconstrainedstarmatter"] = "molten.magnetohydrodynamicallyconstrainedstarmatter",
+        ["manasteel"] = "molten.manasteel",
+        ["manganese"] = "molten.manganese",
+        ["manyullyn"] = "molten.manyullyn",
+        ["marcem200steel"] = "molten.mar-ce-m200 steel",
+        ["marm200steel"] = "molten.mar-m200 steel",
+        ["mellion"] = "molten.mellion",
+        ["melodicalloy"] = "molten.melodicalloy",
+        ["metastableoganesson"] = "molten.metastable oganesson",
+        ["meteoriciron"] = "molten.meteoriciron",
+        ["meteoricsteel"] = "molten.meteoricsteel",
+        ["mithril"] = "molten.mithril",
+        ["molybdenum"] = "molten.molybdenum",
+        ["mysteriouscrystal"] = "molten.mysteriouscrystal",
+        ["mytryl"] = "molten.mytryl",
+        ["naquadah"] = "molten.naquadah",
+        ["naquadahalloy"] = "molten.naquadahalloy",
+        ["naquadahenriched"] = "molten.naquadahenriched",
+        ["naquadria"] = "molten.naquadria",
+        ["neodymium"] = "molten.neodymium",
+        ["neutronium"] = "molten.neutronium",
+        ["nichrome"] = "molten.nichrome",
+        ["nickel"] = "molten.nickel",
+        ["nickelaluminide"] = "molten.nickelaluminide",
+        ["nickelzincferrite"] = "molten.nickelzincferrite",
+        ["niobium"] = "molten.niobium",
+        ["niobiumnitride"] = "molten.niobiumnitride",
+        ["niobiumtitanium"] = "molten.niobiumtitanium",
+        ["obsidian"] = "molten.obsidian",
+        ["obzinite"] = "molten.alumite",
+        ["orichalcum"] = "molten.orichalcum",
+        ["oriharukon"] = "molten.oriharukon",
+        ["orundum"] = "molten.orundum",
+        ["osmiridium"] = "molten.osmiridium",
+        ["osmium"] = "molten.osmium",
+        ["palladium"] = "molten.palladium",
+        ["pentacadmiummagnesiumhexaoxid"] = "molten.pentacadmiummagnesiumhexaoxid",
+        ["pigiron"] = "molten.pigiron",
+        ["plastic"] = "molten.plastic",
+        ["platinum"] = "molten.platinum",
+        ["plutonium"] = "molten.plutonium",
+        ["plutonium239"] = "molten.plutonium",
+        ["plutonium241"] = "molten.plutonium241",
+        ["polybenzimidazole"] = "molten.polybenzimidazole",
+        ["polycaprolactam"] = "molten.polycaprolactam",
+        ["polyethylene"] = "molten.plastic",
+        ["polyphenylenesulfide"] = "molten.polyphenylenesulfide",
+        ["polystyrene"] = "molten.polystyrene",
+        ["polytetrafluoroethylene"] = "molten.polytetrafluoroethylene",
+        ["polyvinylchloride"] = "molten.polyvinylchloride",
+        ["potassium"] = "molten.potassium",
+        ["potassiumchlorate"] = "molten.potassium chlorate",
+        ["potassiumdisulfate"] = "molten.potassium disulfate",
+        ["praseodymium"] = "molten.praseodymium",
+        ["preciousmetalsalloy"] = "molten.precious metals alloy",
+        ["prismaticnaquadah"] = "molten.prismaticnaquadah",
+        ["promethium"] = "molten.promethium",
+        ["pulsatingiron"] = "molten.pulsatingiron",
+        ["purifiedtengam"] = "molten.tengampurified",
+        ["quantium"] = "molten.quantium",
+        ["radoxpoly"] = "molten.radoxpoly",
+        ["radoxpolymer"] = "molten.radoxpoly",
+        ["rawsilicon"] = "molten.silicon",
+        ["realgar"] = "molten.realgar",
+        ["redalloy"] = "molten.redalloy",
+        ["redsteel"] = "molten.redsteel",
+        ["redstone"] = "molten.redstone",
+        ["redstonealloy"] = "molten.redstonealloy",
+        ["reinforced"] = "molten.reinforced",
+        ["reinforcedglass"] = "molten.reinforcedglass",
+        ["rhodium"] = "molten.rhodium",
+        ["rhodiumplatedpalladium"] = "molten.rhodium-plated palladium",
+        ["rosegold"] = "molten.rosegold",
+        ["rubber"] = "molten.rubber",
+        ["rubidium"] = "molten.rubidium",
+        ["rubracium"] = "molten.rubracium",
+        ["ruridit"] = "molten.ruridit",
+        ["ruthenium"] = "molten.ruthenium",
+        ["samarium"] = "molten.samarium",
+        ["samariumiiichloride"] = "molten.samarium(iii)-chloride",
+        ["scandium"] = "molten.scandium",
+        ["shadow"] = "molten.shadow",
+        ["shadowiron"] = "molten.shadowiron",
+        ["shadowmetal"] = "molten.shadow",
+        ["shadowsteel"] = "molten.shadowsteel",
+        ["shijima"] = "molten.shijima",
+        ["shirabon"] = "molten.shirabon",
+        ["silicon"] = "molten.silicon",
+        ["silicone"] = "molten.silicone",
+        ["siliconerubber"] = "molten.silicone",
+        ["siliconsolargrade"] = "molten.siliconsolargrade",
+        ["siliconsolargradepolysi"] = "molten.siliconsolargrade",
+        ["silver"] = "molten.silver",
+        ["sixphasedcopper"] = "molten.sixphasedcopper",
+        ["solderingalloy"] = "molten.solderingalloy",
+        ["soularium"] = "molten.soularium",
+        ["spacetime"] = "molten.spacetime",
+        ["stainlesssteel"] = "molten.stainlesssteel",
+        ["steel"] = "molten.steel",
+        ["stellaralloy"] = "molten.stellaralloy",
+        ["sterlingsilver"] = "molten.sterlingsilver",
+        ["strontium"] = "molten.strontium",
+        ["styrenebutadienerubber"] = "molten.styrenebutadienerubber",
+        ["sugar"] = "molten.sugar",
+        ["sunnarium"] = "molten.sunnarium",
+        ["superconductorbaseev"] = "molten.uraniumtriplatinid",
+        ["superconductorbasehv"] = "molten.titaniumonabariumdecacoppereikosaoxid",
+        ["superconductorbaseiv"] = "molten.vanadiumtriindinid",
+        ["superconductorbaseluv"] = "molten.tetraindiumditindibariumtitaniumheptacoppertetrakaidekaoxid",
+        ["superconductorbasemv"] = "molten.pentacadmiummagnesiumhexaoxid",
+        ["superconductorbaseuev"] = "molten.superconductoruevbase",
+        ["superconductorbaseuhv"] = "molten.longasssuperconductornameforuhvwire",
+        ["superconductorbaseuiv"] = "molten.superconductoruivbase",
+        ["superconductorbaseumv"] = "molten.superconductorumvbase",
+        ["superconductorbaseuv"] = "molten.longasssuperconductornameforuvwire",
+        ["superconductorbasezpm"] = "molten.tetranaquadahdiindiumhexaplatiumosminid",
+        ["superconductoruevbase"] = "molten.superconductoruevbase",
+        ["superconductoruivbase"] = "molten.superconductoruivbase",
+        ["superconductorumvbase"] = "molten.superconductorumvbase",
+        ["tairitsu"] = "molten.tairitsu",
+        ["tanmolyiumbetac"] = "molten.tanmolyium beta-c",
+        ["tantalum"] = "molten.tantalum",
+        ["tantalumhafniumcarbide"] = "molten.tantalum hafnium carbide",
+        ["tartarite"] = "molten.tartarite",
+        ["tellurium"] = "molten.tellurium",
+        ["tengamattuned"] = "molten.tengamattuned",
+        ["tengampurified"] = "molten.tengampurified",
+        ["terbium"] = "molten.terbium",
+        ["terrasteel"] = "molten.terrasteel",
+        ["tetraindiumditindibariumtitaniumheptacoppertetrakaidekaoxid"] = "molten.tetraindiumditindibariumtitaniumheptacoppertetrakaidekaoxid",
+        ["tetranaquadahdiindiumhexaplatiumosminid"] = "molten.tetranaquadahdiindiumhexaplatiumosminid",
+        ["thaumium"] = "molten.thaumium",
+        ["thorium"] = "molten.thorium",
+        ["thulium"] = "molten.thulium",
+        ["tin"] = "molten.tin",
+        ["tinalloy"] = "molten.tinalloy",
+        ["titanium"] = "molten.titanium",
+        ["titaniumonabariumdecacoppereikosaoxid"] = "molten.titaniumonabariumdecacoppereikosaoxid",
+        ["tpvalloy"] = "molten.tpvalloy",
+        ["transcendentmetal"] = "molten.transcendentmetal",
+        ["trinium"] = "molten.trinium",
+        ["tritanium"] = "molten.tritanium",
+        ["tungsten"] = "molten.tungsten",
+        ["tungstencarbide"] = "molten.tungstencarbide",
+        ["tungstensteel"] = "molten.tungstensteel",
+        ["ultimet"] = "molten.ultimet",
+        ["universium"] = "molten.universium",
+        ["uranium"] = "molten.uranium",
+        ["uranium235"] = "molten.uranium235",
+        ["uranium238"] = "molten.uranium",
+        ["uraniumtriplatinid"] = "molten.uraniumtriplatinid",
+        ["vanadium"] = "molten.vanadium",
+        ["vanadiumgallium"] = "molten.vanadiumgallium",
+        ["vanadiumsteel"] = "molten.vanadiumsteel",
+        ["vanadiumtriindinid"] = "molten.vanadiumtriindinid",
+        ["vibrantalloy"] = "molten.vibrantalloy",
+        ["vinteum"] = "molten.vinteum",
+        ["vividalloy"] = "molten.vividalloy",
+        ["void"] = "molten.void",
+        ["voidmetal"] = "molten.void",
+        ["vulcanite"] = "molten.vulcanite",
+        ["vyroxeres"] = "molten.vyroxeres",
+        ["water"] = "ic2steam",
+        ["whitedwarfmatter"] = "molten.whitedwarfmatter",
+        ["ytterbium"] = "molten.ytterbium",
+        ["yttrium"] = "molten.yttrium",
+        ["yttriumbariumcuprate"] = "molten.yttriumbariumcuprate",
+        ["zinc"] = "molten.zinc",
+        ["zircaloy2"] = "molten.zircaloy-2",
+        ["zircaloy4"] = "molten.zircaloy-4",
+        ["znthalloy"] = "molten.zn-th alloy",
+    },
+    cn_material = {
+        ["玄钢"] = "darksteel",
+        ["觉醒龙"] = "draconiumawakened",
+        ["通流琥珀金"] = "electrumflux",
+        ["镀铑钯"] = "rhodium-plated palladium",
+        ["高耐久性复合钢"] = "high durability compound steel",
+        ["精金合金"] = "adamantium alloy",
+        ["富集硅岩合金"] = "enriched naquadah alloy",
+        ["MAR-M200特种钢"] = "mar-m200 steel",
+        ["MAR-Ce-M200特种钢"] = "mar-ce-m200 steel",
+        ["阿瑟锡"] = "artherium-sn",
+        ["MV超导粗胚"] = "pentacadmiummagnesiumhexaoxid",
+        ["高速钢-S"] = "hsss",
+        ["稀有金属合金"] = "precious metals alloy",
+        ["原子分离催化剂"] = "atomic separation catalyst",
+        ["钛铂钒合金"] = "tpvalloy",
+        ["中立合金"] = "churitsu",
+    },
+}
+]====],
     ["/home/tools/pattern-merge.lua"] = [====[
 local component = require("component")
 local fs = require("filesystem")
@@ -666,26 +1008,10 @@ local function collectSide(list)
     end
     return out
 end
-local CN_MATERIAL = {
-    ["玄钢"] = "darksteel",
-    ["觉醒龙"] = "draconiumawakened",
-    ["通流琥珀金"] = "electrumflux",
-    ["镀铑钯"] = "rhodium-plated palladium",
-    ["高耐久性复合钢"] = "high durability compound steel",
-    ["精金合金"] = "adamantium alloy",
-    ["富集硅岩合金"] = "enriched naquadah alloy",
-    ["MAR-M200特种钢"] = "mar-m200 steel",
-    ["MAR-Ce-M200特种钢"] = "mar-ce-m200 steel",
-    ["阿瑟锡"] = "artherium-sn",
-    ["MV超导粗胚"] = "pentacadmiummagnesiumhexaoxid",
-    ["高速钢-S"] = "hsss",
-    ["稀有金属合金"] = "precious metals alloy",
-    ["原子分离催化剂"] = "atomic separation catalyst",
-    ["钛铂钒合金"] = "tpvalloy",
-    ["中立合金"] = "churitsu",
-}
-local CN_FLUID_RAW = [[BArTiMaEuSNeK=molten.bartimaeusnek,EV超导粗胚=molten.uraniumtriplatinid,HS188-A=molten.hs188a,HV超导粗胚=molten.titaniumonabariumdecacoppereikosaoxid,HeLiCoPtEr=molten.helicopter,Hg-1223=molten.hg1223,IV超导粗胚=molten.vanadiumtriindinid,LuV超导粗胚=molten.tetraindiumditindibariumtitaniumheptacoppertetrakaidekaoxid,MV超导粗胚=molten.pentacadmiummagnesiumhexaoxid,UEV超导粗胚=molten.superconductoruevbase,UHV超导粗胚=molten.longasssuperconductornameforuhvwire,UIV超导粗胚=molten.superconductoruivbase,UMV超导粗胚=molten.superconductorumvbase,UV超导粗胚=molten.longasssuperconductornameforuvwire,ZPM超导粗胚=molten.tetranaquadahdiindiumhexaplatiumosminid,丁苯橡胶=molten.styrenebutadienerubber,三元硅岩合金=molten.triniumnaquadahalloy,三元金属=molten.trinium,三元钛合金=molten.triniumtitaniumalloy,三钛=molten.tritanium,不锈钢=molten.stainlesssteel,中子=molten.neutronium,二氧化铬=molten.chromiumdioxide,信素=molten.signalium,充能合金=molten.energeticalloy,充能银=molten.energeticsilver,光素=molten.hikarium,八角铁=molten.octiron,六氟化钍=molten.thoriumhexafluoride,六氟化铀=molten.uraniumhexafluoride,六相铜=molten.sixphasedcopper,凯芙拉=molten.kevlar,创律合金=molten.creon,力量=molten.force,劳伦姆合金=molten.laurenium,博特姆合金=molten.botmium,古花岗岩=molten.ancientgranite,合成玉=molten.orundum,哈斯特洛依合金-C276=molten.hastelloyc276,哈斯特洛依合金-N=molten.hastelloyn,哈斯特洛依合金-W=molten.hastelloyw,哈斯特洛依合金-X=molten.hastelloyx,哈氏合金=molten.ultimet,四氟化钍=molten.thoriumtetrafluoride,四氟化铀=molten.uraniumtetrafluoride,地狱金属=molten.hellishmetal,坎塔尔合金=molten.kanthal,埃格林钢=molten.eglinsteel,基岩=molten.bedrockium,塞龙-100=molten.zeron100,复合黏土=molten.crudesteel,大力合金=molten.dalisenite,大马士革钢=molten.damascussteel,天体钨=molten.celestialtungsten,太阳能级硅(多晶硅)=molten.siliconsolargrade,奥利哈钢=molten.oriharukon,奥金=molten.arcanite,奶酪=molten.cheese,宇宙中子态素=molten.cosmicneutronium,宇宙素=molten.universium,富集硅岩=molten.naquadahenriched,富集钬=molten.enrichedholmium,对立合金=molten.tairitsu,导电铁=molten.conductiveiron,山铜=molten.orichalcum,巴氏合金=molten.babbitalloy,幽冥剧毒结晶=molten.vyroxeres,强化混合晶锭=molten.enhancedgalgadorian,强化金属=molten.reinforced,彩色玻璃=molten.chromaticglass,恒星合金=molten.stellaralloy,戴斯=molten.desh,拉多X聚合物=molten.radoxpoly,掺碳三元硅岩合金=molten.triniumnaquadahcarbonite,旋律合金=molten.melodicalloy,无尽=molten.infinity,无尽催化剂=molten.infinitycatalyst,时空=molten.spacetime,星体钛=molten.astraltitanium,星辰银=molten.astralsilver,晶化合金=molten.crystallinealloy,晶化粉红史莱姆=molten.crystallinepinkslime,暗影秘银=molten.ceruclase,暗影金属=molten.shadow,暗影钢=molten.shadowsteel,暗影铁=molten.shadowiron,木卫四冰=molten.callistoice,末影粗胚=molten.enderiumbase,末影钢=molten.endsteel,末影锭=molten.enderium,标准纯银=molten.sterlingsilver,橡胶=molten.rubber,殷钢=molten.invar,氟化氢铵=molten.ammoniumbifluoride,氟化铍=molten.berylliumfluoride,氟化锂=molten.lithiumfluoride,氢氧化铍=molten.berylliumhydroxide,氧化镁=molten.magnesia,氮化铌=molten.niobiumnitride,永恒=molten.eternity,注血铁=molten.bloodinfusediron,注魔金=molten.infusedgold,泰坦精钢=molten.titansteel,泰拉钢=molten.terrasteel,流明=molten.lumiium,海晶硅岩=molten.prismaticnaquadah,海珀珍=molten.hypogen,液态氟钍反应堆燃料1=molten.lftrfuel1,液态氟钍反应堆燃料2=molten.lftrfuel2,液态氟钍反应堆燃料3=molten.lftrfuel3,深渊合金=molten.abyssalalloy,深渊铁=molten.deepiron,深空秘银=molten.mytryl,深铅=molten.ledox,混合晶锭=molten.galgadorian,温特姆=molten.vinteum,源质钢=molten.elvenelementium,灰钛合金=molten.grisium,灵宝=molten.ichorium,灿茶合金=molten.mellion,炽热的钢=fieryblood,烈焰=molten.blaze,焊锡=molten.solderingalloy,熔火之石=molten.tartarite,玄钢=molten.darksteel,玄铁=molten.darkiron,玛玉灵=molten.manyullyn,玫瑰金=molten.rosegold,环氧树脂=molten.epoxid,玻璃=molten.glass,琥珀金=molten.electrum,生动合金=molten.vividalloy,生硅=molten.silicon,生铁=molten.pigiron,电池合金=molten.batteryalloy,白矮星物质=molten.whitedwarfmatter,白铜=molten.cupronickel,皮卡优合金64B=molten.pikyonium64b,盖亚之魂=molten.gaiaspirit,石棉=molten.chrysotile,砷=molten.arsenic,砷化镓=molten.galliumarsenide,硅岩=molten.naquadah,硅岩合金=molten.naquadahalloy,硅橡胶=molten.silicone,硒=molten.selenium,硬铝=molten.duralumin,硼=molten.boron,硼玻璃=molten.borosilicateglass,碘=molten.iodine,碲=molten.tellurium,碳化硅=molten.siliconcarbide,碳化钨=molten.tungstencarbide,碳化钨钛合金=molten.tungstentitaniumcarbide,碳化钽=molten.tantalumcarbide,碳化铌=molten.niobiumcarbide,碳化锆=molten.zirconiumcarbide,磁物质=molten.magmatter,磁钢=molten.electricalsteel,磷化铟镓=molten.indiumgalliumphosphide,神秘水晶=molten.mysteriouscrystal,神秘蓝金=molten.alduorite,神秘锭=molten.thaumium,秘银=molten.mithril,粗青铜合金=molten.potin,精金=molten.adamantium,红石=molten.redstone,红石合金=molten.redstonealloy,红色合金=molten.redalloy,红花岗岩=molten.granitered,红钢=molten.redsteel,纤维强化的环氧树脂=molten.epoxidfiberreinforced,纯镃=molten.tengampurified,终末=molten.heeendium,耐热铬铁合金-020=molten.incoloy020,耐热铬铁合金-903=molten.incoloy-903,耐热铬铁合金-DS=molten.incoloyds,耐热铬铁合金-MA956=molten.incoloyma956,聚乙烯=molten.plastic,聚四氟乙烯=molten.polytetrafluoroethylene,聚己内酰胺=molten.polycaprolactam,聚氯乙烯=molten.polyvinylchloride,聚苯乙烯=molten.polystyrene,聚苯并咪唑=molten.polybenzimidazole,聚苯硫醚=molten.polyphenylenesulfide,胶木=molten.vulcanite,能量水晶=molten.energycrystal,脉冲合金=molten.vibrantalloy,脉冲铁=molten.pulsatingiron,荧石=molten.glowstone,蓝石=molten.electrotine,蓝色合金=molten.bluealloy,蓝钢=molten.bluesteel,虚恩=molten.runite,虚空=molten.void,血钢=molten.bloodsteel,褐铜=molten.rubracium,西诺柏A243=molten.cinobitea243,觉醒龙锭=molten.draconiumawakened,调律源金=molten.shirabon,谐镃=molten.tengamattuned,贫铀合金=molten.staballoy,超时空金属=molten.transcendentmetal,超能硅岩=molten.naquadria,路菲恩化合物=molten.lafiumcompound,退火铜=molten.annealedcopper,通流琥珀金=molten.electrumflux,量子=molten.quantium,量子合金=molten.quantum,金=molten.gold,钆=molten.gadolinium,钇=molten.yttrium,钇钡铜氧合金=molten.yttriumbariumcuprate,钋=molten.polonium,钌=molten.ruthenium,钌铱合金=molten.ruridit,钍=molten.thorium,钐=molten.samarium,钒=molten.vanadium,钒钢=molten.vanadiumsteel,钒镓合金=molten.vanadiumgallium,钕=molten.neodymium,钙=molten.calcium,钚-238=molten.plutonium238,钚-239=molten.plutonium,钚-241=molten.plutonium241,钛=molten.titanium,钛铂钒合金=molten.tpvalloy,钡=molten.barium,钢=molten.steel,钨=molten.tungsten,钨钢=molten.tungstensteel,钪=molten.scandium,钬=molten.holmium,钯=molten.palladium,钴=molten.cobalt,钴黄铜=molten.cobaltbrass,钷=molten.promethium,钼=molten.molybdenum,钽=molten.tantalum,钽钨合金-60=molten.tantalloy60,钽钨合金-61=molten.tantalloy61,钾=molten.potassium,铀-232=molten.uranium232,铀-233=molten.uranium233,铀-235=molten.uranium235,铀-238=molten.uranium,铁=molten.iron,铁木=molten.ironwood,铂=molten.platinum,铅=molten.lead,铈=molten.cerium,铊=molten.thallium,铋=molten.bismuth,铋铅合金140=molten.indalloy140,铋青铜=molten.bismuthbronze,铌=molten.niobium,铌钛合金=molten.niobiumtitanium,铍=molten.beryllium,铑=molten.rhodium,铒=molten.erbium,铕=molten.europium,铜=molten.copper,铜金合金=molten.tumbaga,铝=molten.aluminium,铝化镍=molten.nickelaluminide,铝黄铜=molten.aluminiumbrass,铟=molten.indium,铥=molten.thulium,铬=molten.chrome,铬钴磷酸盐合金=molten.talonite,铬钴锰钛合金=molten.stellite,铯=molten.caesium,铱=molten.iridium,铱锇合金=molten.osmiridium,银=molten.silver,铷=molten.rubidium,铼=molten.rhenium,铽=molten.terbium,铿铀=molten.duranium,锂=molten.lithium,锂-7=molten.lithium7,锆锡合金-2=molten.zircaloy-2,锆锡合金-4=molten.zircaloy-4,锇=molten.osmium,锌=molten.zinc,锌曜钢=molten.alumite,锎=molten.californium,锑=molten.antimony,锔=molten.curium,锗=molten.germanium,锝=molten.technetium,锡=molten.tin,锡铁合金=molten.tinalloy,锰=molten.manganese,锶=molten.strontium,镁=molten.magnesium,镁铝合金=molten.magnalium,镄=molten.fermium,镅=molten.americium,镍=molten.nickel,镍钛诺60=molten.nitinol60,镍铬合金=molten.nichrome,镍铬基合金-625=molten.inconel625,镍铬基合金-690=molten.inconel690,镍铬基合金-792=molten.inconel792,镍锌铁氧体=molten.nickelzincferrite,镎=molten.neptunium,镓=molten.gallium,镝=molten.dysprosium,镤=molten.protactinium,镥=molten.lutetium,镧=molten.lanthanum,镨=molten.praseodymium,镭=molten.radium,镱=molten.ytterbium,防水钢=molten.watertightsteel,防爆玻璃=molten.reinforcedglass,阳光化合物=molten.sunnarium,阿尔宙斯合金2B=molten.arceusalloy2b,阿瑟锡=molten.artherium-sn,阿迪特=molten.ardite,陨钢=molten.meteoricsteel,陨铁=molten.meteoriciron,雄黄=molten.realgar,青铜=molten.bronze,马氏体时效钢250=molten.maragingsteel250,马氏体时效钢300=molten.maragingsteel300,马氏体时效钢350=molten.maragingsteel350,骑士金属=molten.knightmetal,高级镍钛诺=molten.advancednitinol,高速钢-E=molten.hsse,高速钢-G=molten.hssg,高速钢-S=molten.hsss,魂金=molten.soularium,魔力钢=molten.manasteel,鲁格诺=molten.rhugnor,黄铜=molten.brass,黑曜石=molten.obsidian,黑物质=molten.blackmetal,黑矮星物质=molten.blackdwarfmatter,黑花岗岩=molten.graniteblack,黑钚=molten.blackplutonium,黑钛=molten.blacktitanium,黑钢=molten.blacksteel,黑青铜=molten.blackbronze,龙血=molten.dragonblood,龙锭=molten.draconium,=molten.flerovium_gt5u,焦硫酸钾=molten.potassium disulfate,镀铑钯=molten.rhodium-plated palladium,高耐久性复合钢=molten.high durability compound steel,阿岱姆钢=molten.ademic steel,碳化钽铪=molten.tantalum hafnium carbide,苦土=molten.magnesia,原子分离催化剂=molten.atomic separation catalyst,极不稳定硅岩=molten.extremely unstable naquadah,锌钍合金=molten.zn-th alloy,精金合金=molten.adamantium alloy,MAR-M200特种钢=molten.mar-m200 steel,MAR-Ce-M200特种钢=molten.mar-ce-m200 steel,氯化锂=molten.lithium chloride,钛钼合金β-C=molten.tanmolyium beta-c,稀有金属合金=molten.precious metals alloy,富集硅岩合金=molten.enriched naquadah alloy,亚稳态鿫=molten.metastable oganesson,氯酸钾=molten.potassium chlorate,氯化钐（III）=molten.samarium(iii)-chloride,掺铈镥铝氧混合物=molten.cerium-doped lutetium aluminium oxygen blend,神秘=molten.thaumium,任意青铜=molten.bronze,任意铜=molten.copper,任意铁=molten.iron,任意橡胶=molten.silicone,任意合成橡胶=molten.silicone,龙=molten.draconium,觉醒龙=molten.draconiumawakened,虚空金属=molten.void,强化=molten.reinforced,太阳能级硅（多晶硅）=molten.siliconsolargrade,铸铁=molten.castiron,白石棉=molten.chrysotile,糖=molten.sugar,混合晶=molten.galgadorian,强化混合晶=molten.enhancedgalgadorian,末影（te）=molten.enderium,磁流体约束恒星物质=molten.magnetohydrodynamicallyconstrainedstarmatter,静寂合金=molten.shijima,中立合金=molten.churitsu,水=ic2steam,混凝土=wet.concrete]]
+local CN_MATERIAL = (GT_SHARED and GT_SHARED.cn_material) or {}
+local CN_FLUID_RAW = (GT_SHARED and GT_SHARED.cn_fluid_raw) or ""
 local CN_FLUID = {}
+local EN_FLUID = (GT_SHARED and GT_SHARED.en_fluid) or {}
 for k, v in CN_FLUID_RAW:gmatch("([^=,]+)=([^,]+)") do CN_FLUID[k] = v end
 local function materialFromLabel(lb)
     lb = tostring(lb or "")
@@ -695,6 +1021,8 @@ local function materialFromLabel(lb)
         mat = mat:lower()
         mat = mat:gsub("%s+", "")
         if mat == "" then return nil end
+        local en = EN_FLUID[mat]
+        if en then return en end
         return "molten." .. mat
     end
     if lb:sub(-3) == "锭" then
@@ -1102,6 +1430,114 @@ local BY_ID = {}
 for _, g in ipairs(GASES) do
     BY_ID[g.id] = g
 end
+local PROTECTED_INPUTS = {
+    ["TConstruct:materials:12"] = true,
+    ["bartworks:gt.bwMetaGenerateddust:10054"] = true,
+    ["bartworks:gt.bwMetaGenerateddust:10063"] = true,
+    ["bartworks:gt.bwMetaGenerateddust:10082"] = true,
+    ["bartworks:gt.bwMetaGenerateddust:10083"] = true,
+    ["bartworks:gt.bwMetaGenerateddust:10084"] = true,
+    ["bartworks:gt.bwMetaGenerateddust:10085"] = true,
+    ["bartworks:gt.bwMetaGenerateddust:10096"] = true,
+    ["bartworks:gt.bwMetaGenerateddust:10098"] = true,
+    ["bartworks:gt.bwMetaGenerateddust:10099"] = true,
+    ["bartworks:gt.bwMetaGenerateddust:10101"] = true,
+    ["bartworks:gt.bwMetaGenerateddust:10102"] = true,
+    ["bartworks:gt.bwMetaGenerateddust:10103"] = true,
+    ["bartworks:gt.bwMetaGenerateddust:10104"] = true,
+    ["bartworks:gt.bwMetaGenerateddust:10105"] = true,
+    ["bartworks:gt.bwMetaGenerateddust:10106"] = true,
+    ["bartworks:gt.bwMetaGenerateddust:10109"] = true,
+    ["bartworks:gt.bwMetaGenerateddust:10110"] = true,
+    ["bartworks:gt.bwMetaGenerateddust:10111"] = true,
+    ["bartworks:gt.bwMetaGenerateddust:10112"] = true,
+    ["bartworks:gt.bwMetaGenerateddust:88"] = true,
+    ["bartworks:gt.bwMetaGenerateddust:90"] = true,
+    ["bartworks:gt.bwMetaGenerateddust:92"] = true,
+    ["bartworks:gt.bwMetaGenerateddust:96"] = true,
+    ["bartworks:gt.bwMetaGeneratedingot:10053"] = true,
+    ["dreamcraft:RawNeutronium:0"] = true,
+    ["dreamcraft:UncookedSlush:0"] = true,
+    ["gregtech:gt.blockmetal9:1"] = true,
+    ["gregtech:gt.metaitem.01:11070"] = true,
+    ["gregtech:gt.metaitem.01:11103"] = true,
+    ["gregtech:gt.metaitem.01:11324"] = true,
+    ["gregtech:gt.metaitem.01:17501"] = true,
+    ["gregtech:gt.metaitem.01:17505"] = true,
+    ["gregtech:gt.metaitem.01:2019"] = true,
+    ["gregtech:gt.metaitem.01:2021"] = true,
+    ["gregtech:gt.metaitem.01:2028"] = true,
+    ["gregtech:gt.metaitem.01:2033"] = true,
+    ["gregtech:gt.metaitem.01:2080"] = true,
+    ["gregtech:gt.metaitem.01:2081"] = true,
+    ["gregtech:gt.metaitem.01:2083"] = true,
+    ["gregtech:gt.metaitem.01:2084"] = true,
+    ["gregtech:gt.metaitem.01:2131"] = true,
+    ["gregtech:gt.metaitem.01:2134"] = true,
+    ["gregtech:gt.metaitem.01:2189"] = true,
+    ["gregtech:gt.metaitem.01:2190"] = true,
+    ["gregtech:gt.metaitem.01:2243"] = true,
+    ["gregtech:gt.metaitem.01:2311"] = true,
+    ["gregtech:gt.metaitem.01:2316"] = true,
+    ["gregtech:gt.metaitem.01:2317"] = true,
+    ["gregtech:gt.metaitem.01:2318"] = true,
+    ["gregtech:gt.metaitem.01:2320"] = true,
+    ["gregtech:gt.metaitem.01:2321"] = true,
+    ["gregtech:gt.metaitem.01:2324"] = true,
+    ["gregtech:gt.metaitem.01:2325"] = true,
+    ["gregtech:gt.metaitem.01:2326"] = true,
+    ["gregtech:gt.metaitem.01:2327"] = true,
+    ["gregtech:gt.metaitem.01:2329"] = true,
+    ["gregtech:gt.metaitem.01:2331"] = true,
+    ["gregtech:gt.metaitem.01:2336"] = true,
+    ["gregtech:gt.metaitem.01:2357"] = true,
+    ["gregtech:gt.metaitem.01:2360"] = true,
+    ["gregtech:gt.metaitem.01:2370"] = true,
+    ["gregtech:gt.metaitem.01:2372"] = true,
+    ["gregtech:gt.metaitem.01:2373"] = true,
+    ["gregtech:gt.metaitem.01:2374"] = true,
+    ["gregtech:gt.metaitem.01:2379"] = true,
+    ["gregtech:gt.metaitem.01:2380"] = true,
+    ["gregtech:gt.metaitem.01:2388"] = true,
+    ["gregtech:gt.metaitem.01:2391"] = true,
+    ["gregtech:gt.metaitem.01:2393"] = true,
+    ["gregtech:gt.metaitem.01:2394"] = true,
+    ["gregtech:gt.metaitem.01:2395"] = true,
+    ["gregtech:gt.metaitem.01:2397"] = true,
+    ["gregtech:gt.metaitem.01:2398"] = true,
+    ["gregtech:gt.metaitem.01:2401"] = true,
+    ["gregtech:gt.metaitem.01:2403"] = true,
+    ["gregtech:gt.metaitem.01:2404"] = true,
+    ["gregtech:gt.metaitem.01:2405"] = true,
+    ["gregtech:gt.metaitem.01:2406"] = true,
+    ["gregtech:gt.metaitem.01:2485"] = true,
+    ["gregtech:gt.metaitem.01:2489"] = true,
+    ["gregtech:gt.metaitem.01:2576"] = true,
+    ["gregtech:gt.metaitem.01:2829"] = true,
+    ["gregtech:gt.metaitem.01:2856"] = true,
+    ["gregtech:gt.metaitem.01:2868"] = true,
+    ["gregtech:gt.metaitem.01:2912"] = true,
+    ["gregtech:gt.metaitem.01:2951"] = true,
+    ["gregtech:gt.metaitem.01:2952"] = true,
+    ["gregtech:gt.metaitem.01:2956"] = true,
+    ["gregtech:gt.metaitem.01:2966"] = true,
+    ["gregtech:gt.metaitem.01:2974"] = true,
+    ["gregtech:gt.metaitem.01:2976"] = true,
+    ["gregtech:gt.metaitem.01:2982"] = true,
+    ["gregtech:gt.metaitem.01:2985"] = true,
+    ["gregtech:gt.metaitem.01:2986"] = true,
+    ["gregtech:gt.metaitem.01:2987"] = true,
+    ["gregtech:gt.metaitem.01:2988"] = true,
+    ["gregtech:gt.metaitem.01:2989"] = true,
+    ["gregtech:gt.metaitem.01:2990"] = true,
+    ["gregtech:gt.metaitem.01:2991"] = true,
+    ["gregtech:gt.metaitem.01:2992"] = true,
+    ["gregtech:gt.metaitem.03:32069"] = true,
+    ["gregtech:gt.metaitem.03:32190"] = true,
+    ["gregtech:gt.metaitem.03:32191"] = true,
+    ["gtnhlanth:item.masked_mask_substrate:0"] = true,
+    ["miscutils:itemDustSiliconCarbide:0"] = true,
+}
 local function findIface()
     for addr in component.list("fluid_interface") do
         return component.proxy(addr), "fluid_interface"
@@ -1138,6 +1574,16 @@ local function listPatterns(iface)
     end
     return out
 end
+local function patternCanGas(p)
+    for _, e in pairs(p.inputs or {}) do
+        local dmg = tonumber(e.damage) or 0
+        local key = tostring(e.name or "") .. ":" .. tostring(dmg)
+        if PROTECTED_INPUTS[key] then
+            return true
+        end
+    end
+    return false
+end
 function M.run(ctx, args)
     local iface, ifaceKind = findIface()
     if not iface then
@@ -1161,6 +1607,21 @@ function M.run(ctx, args)
             ctx.write("接口里没有样板")
         end
         return false
+    end
+    local checkMode = false
+    if ctx.select then
+        local m = ctx.select({
+            { label = "识别样板", desc = "先查配方池，只改输入能加保护气的样板", value = "check" },
+            { label = "不识别样板", desc = "不查配方池，所有样板都改", value = "all" },
+        }, {
+            title = string.format("识别样板？（接口里 %d 个样板）", #patterns),
+            footer = "识别 = 只改输入粉能加保护气的样板   Q 返回",
+        })
+        if m == nil then return true end
+        checkMode = (m == "check")
+    else
+        local ans = ctx.ask("识别样板？1=识别 2=不识别 > ", "2")
+        checkMode = (ans == "1")
     end
     local items = {}
     for _, g in ipairs(GASES) do
@@ -1213,6 +1674,10 @@ function M.run(ctx, args)
     for _, item in ipairs(patterns) do
         local slot = item.slot
         local p = item.pat
+        if checkMode and not patternCanGas(p) then
+            nSkip = nSkip + 1
+            ctx.write(string.format("槽 %d: 跳过（输入不能加保护气）", slot))
+        else
         local nIn = countInputs(p)
         local mult = patternMultiplier(p)
         local gasAmount = gas and math.floor(gas.amount * mult) or 0
@@ -1261,9 +1726,11 @@ function M.run(ctx, args)
                 end
             end
         end
+        end
         os.sleep(0)
     end
     ctx.write("")
+    ctx.write(checkMode and "模式：识别样板（只改能加保护气的）" or "模式：不识别样板（全部改）")
     ctx.write(string.format("完成：加 %d，改 %d，清 %d，跳过 %d，失败 %d",
         nAdd, nChange, nClear, nSkip, nFail))
     if ctx.select then
@@ -1297,23 +1764,8 @@ local SHAPE_WORDS = {
     "Plate", "Ring", "Screw", "Bolt", "Round", "Ingot", "Nugget",
     "Block", "Casing", "Stick",
 }
-local CN_MATERIAL = {
-    ["玄钢"] = "darksteel",
-    ["觉醒龙"] = "draconiumawakened",
-    ["通流琥珀金"] = "electrumflux",
-    ["镀铑钯"] = "rhodium-plated palladium",
-    ["高耐久性复合钢"] = "high durability compound steel",
-    ["精金合金"] = "adamantium alloy",
-    ["富集硅岩合金"] = "enriched naquadah alloy",
-    ["MAR-M200特种钢"] = "mar-m200 steel",
-    ["MAR-Ce-M200特种钢"] = "mar-ce-m200 steel",
-    ["阿瑟锡"] = "artherium-sn",
-    ["MV超导粗胚"] = "pentacadmiummagnesiumhexaoxid",
-    ["高速钢-S"] = "hsss",
-    ["稀有金属合金"] = "precious metals alloy",
-    ["原子分离催化剂"] = "atomic separation catalyst",
-}
-local CN_FLUID_RAW = [[BArTiMaEuSNeK=molten.bartimaeusnek,EV超导粗胚=molten.uraniumtriplatinid,HS188-A=molten.hs188a,HV超导粗胚=molten.titaniumonabariumdecacoppereikosaoxid,HeLiCoPtEr=molten.helicopter,Hg-1223=molten.hg1223,IV超导粗胚=molten.vanadiumtriindinid,LuV超导粗胚=molten.tetraindiumditindibariumtitaniumheptacoppertetrakaidekaoxid,MV超导粗胚=molten.pentacadmiummagnesiumhexaoxid,UEV超导粗胚=molten.superconductoruevbase,UHV超导粗胚=molten.longasssuperconductornameforuhvwire,UIV超导粗胚=molten.superconductoruivbase,UMV超导粗胚=molten.superconductorumvbase,UV超导粗胚=molten.longasssuperconductornameforuvwire,ZPM超导粗胚=molten.tetranaquadahdiindiumhexaplatiumosminid,丁苯橡胶=molten.styrenebutadienerubber,三元硅岩合金=molten.triniumnaquadahalloy,三元金属=molten.trinium,三元钛合金=molten.triniumtitaniumalloy,三钛=molten.tritanium,不锈钢=molten.stainlesssteel,中子=molten.neutronium,二氧化铬=molten.chromiumdioxide,信素=molten.signalium,充能合金=molten.energeticalloy,充能银=molten.energeticsilver,光素=molten.hikarium,八角铁=molten.octiron,六氟化钍=molten.thoriumhexafluoride,六氟化铀=molten.uraniumhexafluoride,六相铜=molten.sixphasedcopper,凯芙拉=molten.kevlar,创律合金=molten.creon,力量=molten.force,劳伦姆合金=molten.laurenium,博特姆合金=molten.botmium,古花岗岩=molten.ancientgranite,合成玉=molten.orundum,哈斯特洛依合金-C276=molten.hastelloyc276,哈斯特洛依合金-N=molten.hastelloyn,哈斯特洛依合金-W=molten.hastelloyw,哈斯特洛依合金-X=molten.hastelloyx,哈氏合金=molten.ultimet,四氟化钍=molten.thoriumtetrafluoride,四氟化铀=molten.uraniumtetrafluoride,地狱金属=molten.hellishmetal,坎塔尔合金=molten.kanthal,埃格林钢=molten.eglinsteel,基岩=molten.bedrockium,塞龙-100=molten.zeron100,复合黏土=molten.crudesteel,大力合金=molten.dalisenite,大马士革钢=molten.damascussteel,天体钨=molten.celestialtungsten,太阳能级硅(多晶硅)=molten.siliconsolargrade,奥利哈钢=molten.oriharukon,奥金=molten.arcanite,奶酪=molten.cheese,宇宙中子态素=molten.cosmicneutronium,宇宙素=molten.universium,富集硅岩=molten.naquadahenriched,富集钬=molten.enrichedholmium,对立合金=molten.tairitsu,导电铁=molten.conductiveiron,山铜=molten.orichalcum,巴氏合金=molten.babbitalloy,幽冥剧毒结晶=molten.vyroxeres,强化混合晶锭=molten.enhancedgalgadorian,强化金属=molten.reinforced,彩色玻璃=molten.chromaticglass,恒星合金=molten.stellaralloy,戴斯=molten.desh,拉多X聚合物=molten.radoxpoly,掺碳三元硅岩合金=molten.triniumnaquadahcarbonite,旋律合金=molten.melodicalloy,无尽=molten.infinity,无尽催化剂=molten.infinitycatalyst,时空=molten.spacetime,星体钛=molten.astraltitanium,星辰银=molten.astralsilver,晶化合金=molten.crystallinealloy,晶化粉红史莱姆=molten.crystallinepinkslime,暗影秘银=molten.ceruclase,暗影金属=molten.shadow,暗影钢=molten.shadowsteel,暗影铁=molten.shadowiron,木卫四冰=molten.callistoice,末影粗胚=molten.enderiumbase,末影钢=molten.endsteel,末影锭=molten.enderium,标准纯银=molten.sterlingsilver,橡胶=molten.rubber,殷钢=molten.invar,氟化氢铵=molten.ammoniumbifluoride,氟化铍=molten.berylliumfluoride,氟化锂=molten.lithiumfluoride,氢氧化铍=molten.berylliumhydroxide,氧化镁=molten.magnesia,氮化铌=molten.niobiumnitride,永恒=molten.eternity,注血铁=molten.bloodinfusediron,注魔金=molten.infusedgold,泰坦精钢=molten.titansteel,泰拉钢=molten.terrasteel,流明=molten.lumiium,海晶硅岩=molten.prismaticnaquadah,海珀珍=molten.hypogen,液态氟钍反应堆燃料1=molten.lftrfuel1,液态氟钍反应堆燃料2=molten.lftrfuel2,液态氟钍反应堆燃料3=molten.lftrfuel3,深渊合金=molten.abyssalalloy,深渊铁=molten.deepiron,深空秘银=molten.mytryl,深铅=molten.ledox,混合晶锭=molten.galgadorian,温特姆=molten.vinteum,源质钢=molten.elvenelementium,灰钛合金=molten.grisium,灵宝=molten.ichorium,灿茶合金=molten.mellion,炽热的钢=fieryblood,烈焰=molten.blaze,焊锡=molten.solderingalloy,熔火之石=molten.tartarite,玄钢=molten.darksteel,玄铁=molten.darkiron,玛玉灵=molten.manyullyn,玫瑰金=molten.rosegold,环氧树脂=molten.epoxid,玻璃=molten.glass,琥珀金=molten.electrum,生动合金=molten.vividalloy,生硅=molten.silicon,生铁=molten.pigiron,电池合金=molten.batteryalloy,白矮星物质=molten.whitedwarfmatter,白铜=molten.cupronickel,皮卡优合金64B=molten.pikyonium64b,盖亚之魂=molten.gaiaspirit,石棉=molten.chrysotile,砷=molten.arsenic,砷化镓=molten.galliumarsenide,硅岩=molten.naquadah,硅岩合金=molten.naquadahalloy,硅橡胶=molten.silicone,硒=molten.selenium,硬铝=molten.duralumin,硼=molten.boron,硼玻璃=molten.borosilicateglass,碘=molten.iodine,碲=molten.tellurium,碳化硅=molten.siliconcarbide,碳化钨=molten.tungstencarbide,碳化钨钛合金=molten.tungstentitaniumcarbide,碳化钽=molten.tantalumcarbide,碳化铌=molten.niobiumcarbide,碳化锆=molten.zirconiumcarbide,磁物质=molten.magmatter,磁钢=molten.electricalsteel,磷化铟镓=molten.indiumgalliumphosphide,神秘水晶=molten.mysteriouscrystal,神秘蓝金=molten.alduorite,神秘锭=molten.thaumium,秘银=molten.mithril,粗青铜合金=molten.potin,精金=molten.adamantium,红石=molten.redstone,红石合金=molten.redstonealloy,红色合金=molten.redalloy,红花岗岩=molten.granitered,红钢=molten.redsteel,纤维强化的环氧树脂=molten.epoxidfiberreinforced,纯镃=molten.tengampurified,终末=molten.heeendium,耐热铬铁合金-020=molten.incoloy020,耐热铬铁合金-903=molten.incoloy-903,耐热铬铁合金-DS=molten.incoloyds,耐热铬铁合金-MA956=molten.incoloyma956,聚乙烯=molten.plastic,聚四氟乙烯=molten.polytetrafluoroethylene,聚己内酰胺=molten.polycaprolactam,聚氯乙烯=molten.polyvinylchloride,聚苯乙烯=molten.polystyrene,聚苯并咪唑=molten.polybenzimidazole,聚苯硫醚=molten.polyphenylenesulfide,胶木=molten.vulcanite,能量水晶=molten.energycrystal,脉冲合金=molten.vibrantalloy,脉冲铁=molten.pulsatingiron,荧石=molten.glowstone,蓝石=molten.electrotine,蓝色合金=molten.bluealloy,蓝钢=molten.bluesteel,虚恩=molten.runite,虚空=molten.void,血钢=molten.bloodsteel,褐铜=molten.rubracium,西诺柏A243=molten.cinobitea243,觉醒龙锭=molten.draconiumawakened,调律源金=molten.shirabon,谐镃=molten.tengamattuned,贫铀合金=molten.staballoy,超时空金属=molten.transcendentmetal,超能硅岩=molten.naquadria,路菲恩化合物=molten.lafiumcompound,退火铜=molten.annealedcopper,通流琥珀金=molten.electrumflux,量子=molten.quantium,量子合金=molten.quantum,金=molten.gold,钆=molten.gadolinium,钇=molten.yttrium,钇钡铜氧合金=molten.yttriumbariumcuprate,钋=molten.polonium,钌=molten.ruthenium,钌铱合金=molten.ruridit,钍=molten.thorium,钐=molten.samarium,钒=molten.vanadium,钒钢=molten.vanadiumsteel,钒镓合金=molten.vanadiumgallium,钕=molten.neodymium,钙=molten.calcium,钚-238=molten.plutonium238,钚-239=molten.plutonium,钚-241=molten.plutonium241,钛=molten.titanium,钛铂钒合金=molten.tpvalloy,钡=molten.barium,钢=molten.steel,钨=molten.tungsten,钨钢=molten.tungstensteel,钪=molten.scandium,钬=molten.holmium,钯=molten.palladium,钴=molten.cobalt,钴黄铜=molten.cobaltbrass,钷=molten.promethium,钼=molten.molybdenum,钽=molten.tantalum,钽钨合金-60=molten.tantalloy60,钽钨合金-61=molten.tantalloy61,钾=molten.potassium,铀-232=molten.uranium232,铀-233=molten.uranium233,铀-235=molten.uranium235,铀-238=molten.uranium,铁=molten.iron,铁木=molten.ironwood,铂=molten.platinum,铅=molten.lead,铈=molten.cerium,铊=molten.thallium,铋=molten.bismuth,铋铅合金140=molten.indalloy140,铋青铜=molten.bismuthbronze,铌=molten.niobium,铌钛合金=molten.niobiumtitanium,铍=molten.beryllium,铑=molten.rhodium,铒=molten.erbium,铕=molten.europium,铜=molten.copper,铜金合金=molten.tumbaga,铝=molten.aluminium,铝化镍=molten.nickelaluminide,铝黄铜=molten.aluminiumbrass,铟=molten.indium,铥=molten.thulium,铬=molten.chrome,铬钴磷酸盐合金=molten.talonite,铬钴锰钛合金=molten.stellite,铯=molten.caesium,铱=molten.iridium,铱锇合金=molten.osmiridium,银=molten.silver,铷=molten.rubidium,铼=molten.rhenium,铽=molten.terbium,铿铀=molten.duranium,锂=molten.lithium,锂-7=molten.lithium7,锆锡合金-2=molten.zircaloy-2,锆锡合金-4=molten.zircaloy-4,锇=molten.osmium,锌=molten.zinc,锌曜钢=molten.alumite,锎=molten.californium,锑=molten.antimony,锔=molten.curium,锗=molten.germanium,锝=molten.technetium,锡=molten.tin,锡铁合金=molten.tinalloy,锰=molten.manganese,锶=molten.strontium,镁=molten.magnesium,镁铝合金=molten.magnalium,镄=molten.fermium,镅=molten.americium,镍=molten.nickel,镍钛诺60=molten.nitinol60,镍铬合金=molten.nichrome,镍铬基合金-625=molten.inconel625,镍铬基合金-690=molten.inconel690,镍铬基合金-792=molten.inconel792,镍锌铁氧体=molten.nickelzincferrite,镎=molten.neptunium,镓=molten.gallium,镝=molten.dysprosium,镤=molten.protactinium,镥=molten.lutetium,镧=molten.lanthanum,镨=molten.praseodymium,镭=molten.radium,镱=molten.ytterbium,防水钢=molten.watertightsteel,防爆玻璃=molten.reinforcedglass,阳光化合物=molten.sunnarium,阿尔宙斯合金2B=molten.arceusalloy2b,阿瑟锡=molten.artherium-sn,阿迪特=molten.ardite,陨钢=molten.meteoricsteel,陨铁=molten.meteoriciron,雄黄=molten.realgar,青铜=molten.bronze,马氏体时效钢250=molten.maragingsteel250,马氏体时效钢300=molten.maragingsteel300,马氏体时效钢350=molten.maragingsteel350,骑士金属=molten.knightmetal,高级镍钛诺=molten.advancednitinol,高速钢-E=molten.hsse,高速钢-G=molten.hssg,高速钢-S=molten.hsss,魂金=molten.soularium,魔力钢=molten.manasteel,鲁格诺=molten.rhugnor,黄铜=molten.brass,黑曜石=molten.obsidian,黑物质=molten.blackmetal,黑矮星物质=molten.blackdwarfmatter,黑花岗岩=molten.graniteblack,黑钚=molten.blackplutonium,黑钛=molten.blacktitanium,黑钢=molten.blacksteel,黑青铜=molten.blackbronze,龙血=molten.dragonblood,龙锭=molten.draconium,=molten.flerovium_gt5u,中立合金=molten.churitsu,焦硫酸钾=molten.potassium disulfate,镀铑钯=molten.rhodium-plated palladium,高耐久性复合钢=molten.high durability compound steel,阿岱姆钢=molten.ademic steel,碳化钽铪=molten.tantalum hafnium carbide,苦土=molten.magnesia,原子分离催化剂=molten.atomic separation catalyst,极不稳定硅岩=molten.extremely unstable naquadah,锌钍合金=molten.zn-th alloy,精金合金=molten.adamantium alloy,MAR-M200特种钢=molten.mar-m200 steel,MAR-Ce-M200特种钢=molten.mar-ce-m200 steel,氯化锂=molten.lithium chloride,钛钼合金β-C=molten.tanmolyium beta-c,稀有金属合金=molten.precious metals alloy,富集硅岩合金=molten.enriched naquadah alloy,亚稳态鿫=molten.metastable oganesson,氯酸钾=molten.potassium chlorate,氯化钐（III）=molten.samarium(iii)-chloride,掺铈镥铝氧混合物=molten.cerium-doped lutetium aluminium oxygen blend,神秘=molten.thaumium,任意青铜=molten.bronze,任意铜=molten.copper,任意铁=molten.iron,任意橡胶=molten.silicone,任意合成橡胶=molten.silicone,龙=molten.draconium,觉醒龙=molten.draconiumawakened,虚空金属=molten.void,强化=molten.reinforced,太阳能级硅（多晶硅）=molten.siliconsolargrade,铸铁=molten.castiron,白石棉=molten.chrysotile,糖=molten.sugar,混合晶=molten.galgadorian,强化混合晶=molten.enhancedgalgadorian,末影（te）=molten.enderium,磁流体约束恒星物质=molten.magnetohydrodynamicallyconstrainedstarmatter,静寂合金=molten.shijima,水=ic2steam,混凝土=wet.concrete]]
+local CN_MATERIAL = (GT_SHARED and GT_SHARED.cn_material) or {}
+local CN_FLUID_RAW = (GT_SHARED and GT_SHARED.cn_fluid_raw) or ""
 local CN_FLUID = {}
 for k, v in CN_FLUID_RAW:gmatch("([^=,]+)=([^,]+)") do CN_FLUID[k] = v end
 local CN_SHAPES = {
@@ -1457,11 +1909,17 @@ local ALIASES = {
     ["highdurabilitycompoundsteel"] = "molten.high durability compound steel",
     ["atomicseparationcatalyst"] = "molten.atomic separation catalyst",
 }
+local EN_FLUID = (GT_SHARED and GT_SHARED.en_fluid) or {}
 local function fluidCandidates(mat)
     local out = {}
     local direct = CN_FLUID[mat]
     if direct then
         out[#out + 1] = direct    -- CN_FLUID 的值已经是完整流体名（含 molten. 前缀或 fieryblood 这种）
+        return out
+    end
+    local en = EN_FLUID[tostring(mat):lower():gsub("%s+", "")]
+    if en then
+        out[#out + 1] = en
         return out
     end
     local key = mat:lower():gsub("[^%w]", "")
@@ -1777,7 +2235,7 @@ local RECIPES = {
 }
 local ELEMENTS = {
     { kind = "dust", cn = "铍", en = "beryllium", weight = 2, reg = "gregtech:gt.metaitem.01", meta = 2008, cell = "gregtech:gt.metaitem.01", cellMeta = 31008 },
-    { kind = "dust", cn = "锔", en = "curium", weight = 10, reg = "miscutils:itemDustCurium", meta = 2, cell = "miscutils:itemCellPlasmaCurium", cellMeta = 0 },
+    { kind = "dust", cn = "锔", en = "curium", weight = 10, reg = "miscutils:itemDustCurium", meta = 0, cell = "miscutils:itemCellPlasmaCurium", cellMeta = 0 },
     { kind = "dust", cn = "铈", en = "cerium", weight = 2, reg = "gregtech:gt.metaitem.01", meta = 2065, cell = "gregtech:gt.metaitem.01", cellMeta = 31065 },
     { kind = "dust", cn = "铝", en = "aluminium", weight = 6, reg = "gregtech:gt.metaitem.01", meta = 2019, cell = "gregtech:gt.metaitem.01", cellMeta = 31019 },
     { kind = "dust", cn = "铪", en = "hafnium", weight = 6, reg = "bartworks:gt.bwMetaGenerateddust", meta = 11000, cell = "miscutils:itemCellPlasmaHafnium", cellMeta = 0 },
@@ -1806,7 +2264,7 @@ local ELEMENTS = {
     { kind = "dust", cn = "锗", en = "germanium", weight = 2, reg = "miscutils:itemDustGermanium", meta = 0, cell = "miscutils:itemCellPlasmaGermanium", cellMeta = 0 },
     { kind = "dust", cn = "钴", en = "cobalt", weight = 6, reg = "gregtech:gt.metaitem.01", meta = 2033, cell = "gregtech:gt.metaitem.01", cellMeta = 31033 },
     { kind = "dust", cn = "锡", en = "tin", weight = 10, reg = "gregtech:gt.metaitem.01", meta = 2057, cell = "gregtech:gt.metaitem.01", cellMeta = 31057 },
-    { kind = "dust", cn = "铼", en = "rhenium", weight = 2, reg = "miscutils:itemDustRhenium", meta = 31, cell = "miscutils:itemCellPlasmaRhenium", cellMeta = 0 },
+    { kind = "dust", cn = "铼", en = "rhenium", weight = 2, reg = "miscutils:itemDustRhenium", meta = 0, cell = "miscutils:itemCellPlasmaRhenium", cellMeta = 0 },
     { kind = "dust", cn = "铥", en = "thulium", weight = 6, reg = "gregtech:gt.metaitem.01", meta = 2076, cell = "gregtech:gt.metaitem.01", cellMeta = 31076 },
     { kind = "dust", cn = "锆", en = "zirconium", weight = 6, reg = "bartworks:gt.bwMetaGenerateddust", meta = 3, cell = "miscutils:itemCellPlasmaZirconium", cellMeta = 0 },
     { kind = "dust", cn = "铀-235", en = "uranium235", weight = 6, reg = "gregtech:gt.metaitem.01", meta = 2097, cell = "gregtech:gt.metaitem.01", cellMeta = 31097 },
@@ -1816,7 +2274,7 @@ local ELEMENTS = {
     { kind = "dust", cn = "钬", en = "holmium", weight = 6, reg = "gregtech:gt.metaitem.01", meta = 2074, cell = "gregtech:gt.metaitem.01", cellMeta = 31074 },
     { kind = "dust", cn = "铟", en = "indium", weight = 6, reg = "gregtech:gt.metaitem.01", meta = 2056, cell = "gregtech:gt.metaitem.01", cellMeta = 31056 },
     { kind = "dust", cn = "钷", en = "promethium", weight = 2, reg = "gregtech:gt.metaitem.01", meta = 2068, cell = "gregtech:gt.metaitem.01", cellMeta = 31068 },
-    { kind = "dust", cn = "铊", en = "thallium", weight = 2, reg = "miscutils:itemDustThallium", meta = 41, cell = "miscutils:itemCellPlasmaThallium", cellMeta = 0 },
+    { kind = "dust", cn = "铊", en = "thallium", weight = 2, reg = "miscutils:itemDustThallium", meta = 0, cell = "miscutils:itemCellPlasmaThallium", cellMeta = 0 },
     { kind = "dust", cn = "铀-238", en = "uranium", weight = 6, reg = "gregtech:gt.metaitem.01", meta = 2098, cell = "gregtech:gt.metaitem.01", cellMeta = 31098 },
     { kind = "dust", cn = "钇", en = "yttrium", weight = 6, reg = "gregtech:gt.metaitem.01", meta = 2045, cell = "gregtech:gt.metaitem.01", cellMeta = 31045 },
     { kind = "dust", cn = "戴斯", en = "desh", weight = 6, reg = "gregtech:gt.metaitem.01", meta = 2884, cell = "gregtech:gt.metaitem.01", cellMeta = 31884 },
@@ -1859,7 +2317,7 @@ local ELEMENTS = {
 }
 local CI_ITEMS = {
     { cn = "基岩", en = "bedrockium", reg = "gregtech:gt.metaitem.01", meta = 2395, cell = "gregtech:gt.metaitem.01", cellMeta = 31395, plasma = "plasma.bedrockium" , ingot = "gregtech:gt.metaitem.01", ingotMeta = 11395 },
-    { cn = "龙", en = "draconium", reg = "draconicevolution:draconiumDust", meta = 0, cell = "gregtech:gt.metaitem.01", cellMeta = 31975, plasma = "plasma.draconium" , ingot = "gregtech:gt.metaitem.01", ingotMeta = 11975 },
+    { cn = "龙", en = "draconium", reg = "DraconicEvolution:draconiumDust", meta = 0, cell = "gregtech:gt.metaitem.01", cellMeta = 31975, plasma = "plasma.draconium" , ingot = "gregtech:gt.metaitem.01", ingotMeta = 11975 },
     { cn = "三钛", en = "tritanium", reg = "gregtech:gt.metaitem.01", meta = 2329, cell = "gregtech:gt.metaitem.01", cellMeta = 31329, plasma = "plasma.tritanium" , ingot = "gregtech:gt.metaitem.01", ingotMeta = 11329 },
     { cn = "海珀珍", en = "hypogen", reg = "miscutils:itemDustHypogen", meta = 0, cell = "miscutils:itemCellPlasmaHypogen", cellMeta = 0, plasma = "plasma.hypogen" , ingot = "miscutils:itemIngotHypogen", ingotMeta = 0 },
     { cn = "龙血", en = "dragonblood", reg = "miscutils:itemDustDragonblood", meta = 0, cell = "miscutils:itemCellPlasmaDragonblood", cellMeta = 0, plasma = "plasma.dragonblood" , ingot = "miscutils:itemIngotDragonblood", ingotMeta = 0 },
@@ -2572,6 +3030,8 @@ local ETERNAL = {
             { name = "universalsingularities:universal.general.singularity", damage = 20, size = 1 },
         },
     },
+}
+local ULTIMATE = {
     {
         ins = {
             { name = "Avaritia:Resource_Block", damage = 0, size = 10 },
@@ -2715,13 +3175,184 @@ local ETERNAL = {
         },
     },
 }
+local IMPLOSION = {
+    {
+        ins = {
+            { name = "gregtech:gt.metaitem.01", damage = 11395, size = 9, label = "基岩锭" },
+            { name = "IC2:blockITNT", damage = 0, size = 2, label = "工业TNT" },
+        },
+        outs = {
+            { name = "ExtraUtilities:block_bedrockium", damage = 0, size = 1, label = "基岩块" },
+        },
+    },
+}
 local COMPRESSOR = {
+    {
+        ins = {
+            { name = "Avaritia:Resource", damage = 4, size = 9, label = "宇宙中子态素锭" },
+        },
+        outs = {
+            { name = "Avaritia:Resource_Block", damage = 0, size = 1, label = "宇宙中子态素块" },
+        },
+    },
+    {
+        ins = {
+            { name = "minecraft:gold_ingot", damage = 0, size = 9, label = "金锭" },
+        },
+        outs = {
+            { name = "minecraft:gold_block", damage = 0, size = 1, label = "金块" },
+        },
+    },
+    {
+        ins = {
+            { name = "gregtech:gt.metaitem.01", damage = 11057, size = 9, label = "锡锭" },
+        },
+        outs = {
+            { name = "gregtech:gt.blockmetal7", damage = 7, size = 1, label = "锡块" },
+        },
+    },
+    {
+        ins = {
+            { name = "IC2:itemPartIndustrialDiamond", damage = 0, size = 9, label = "工业钻石" },
+        },
+        outs = {
+            { name = "minecraft:diamond_block", damage = 0, size = 1, label = "钻石块" },
+        },
+    },
+    {
+        ins = {
+            { name = "gregtech:gt.metaitem.01", damage = 11305, size = 9, label = "钢锭" },
+        },
+        outs = {
+            { name = "gregtech:gt.blockmetal6", damage = 13, size = 1, label = "钢块" },
+        },
+    },
+    {
+        ins = {
+            { name = "gregtech:gt.metaitem.01", damage = 11084, size = 9, label = "铱锭" },
+        },
+        outs = {
+            { name = "gregtech:gt.blockmetal3", damage = 12, size = 1, label = "铱块" },
+        },
+    },
+    {
+        ins = {
+            { name = "minecraft:dye", damage = 4, size = 9, label = "青金石" },
+        },
+        outs = {
+            { name = "minecraft:lapis_block", damage = 0, size = 1, label = "青金石块" },
+        },
+    },
+    {
+        ins = {
+            { name = "minecraft:redstone", damage = 0, size = 9, label = "红石粉" },
+        },
+        outs = {
+            { name = "minecraft:redstone_block", damage = 0, size = 1, label = "红石块" },
+        },
+    },
+    {
+        ins = {
+            { name = "gregtech:gt.metaitem.01", damage = 11976, size = 9, label = "觉醒龙锭" },
+        },
+        outs = {
+            { name = "DraconicEvolution:draconicBlock", damage = 0, size = 1, label = "觉醒龙块" },
+        },
+    },
+    {
+        ins = {
+            { name = "gregtech:gt.metaitem.01", damage = 11975, size = 9, label = "龙锭" },
+        },
+        outs = {
+            { name = "DraconicEvolution:draconium", damage = 0, size = 1, label = "龙块" },
+        },
+    },
+    {
+        ins = {
+            { name = "minecraft:iron_ingot", damage = 0, size = 9, label = "铁锭" },
+        },
+        outs = {
+            { name = "minecraft:iron_block", damage = 0, size = 1, label = "铁块" },
+        },
+    },
+    {
+        ins = {
+            { name = "Thaumcraft:ItemResource", damage = 3, size = 9, label = "水银" },
+        },
+        outs = {
+            { name = "thaumicbases:quicksilverBlock", damage = 0, size = 1, label = "水银块" },
+        },
+    },
+    {
+        ins = {
+            { name = "gregtech:gt.metaitem.01", damage = 11388, size = 9, label = "黑钚锭" },
+        },
+        outs = {
+            { name = "dreamcraft:BlackPlutonium", damage = 0, size = 1, label = "黑钚块" },
+        },
+    },
+    {
+        ins = {
+            { name = "gregtech:gt.metaitem.01", damage = 11320, size = 9, label = "通流琥珀金锭" },
+        },
+        outs = {
+            { name = "gregtech:gt.blockmetal3", damage = 0, size = 1, label = "通流琥珀金块" },
+        },
+    },
+    {
+        ins = {
+            { name = "gregtech:gt.metaitem.01", damage = 11035, size = 9, label = "铜锭" },
+        },
+        outs = {
+            { name = "gregtech:gt.blockmetal2", damage = 7, size = 1, label = "铜块" },
+        },
+    },
+    {
+        ins = {
+            { name = "minecraft:quartz", damage = 0, size = 4, label = "下界石英" },
+        },
+        outs = {
+            { name = "minecraft:quartz_block", damage = 0, size = 1, label = "石英块" },
+        },
+    },
+    {
+        ins = {
+            { name = "minecraft:coal", damage = 0, size = 9, label = "煤炭" },
+        },
+        outs = {
+            { name = "minecraft:coal_block", damage = 0, size = 1, label = "煤炭块" },
+        },
+    },
+    {
+        ins = {
+            { name = "gregtech:gt.metaitem.01", damage = 11365, size = 9, label = "磁钢锭" },
+        },
+        outs = {
+            { name = "EnderIO:blockIngotStorage", damage = 0, size = 1, label = "磁钢块" },
+        },
+    },
+    {
+        ins = {
+            { name = "gregtech:gt.metaitem.01", damage = 11300, size = 9, label = "青铜锭" },
+        },
+        outs = {
+            { name = "gregtech:gt.blockmetal2", damage = 0, size = 1, label = "青铜块" },
+        },
+    },
+    {
+        ins = {
+            { name = "minecraft:emerald", damage = 0, size = 9, label = "绿宝石" },
+        },
+        outs = {
+            { name = "minecraft:emerald_block", damage = 0, size = 1, label = "绿宝石块" },
+        },
+    },
     {
         ins = {
             { name = "gregtech:gt.metaitem.01", damage = 11303, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal2", damage = 15, size = 1 },
+            { name = "gregtech:gt.blockmetal2", damage = 15, size = 1, label = "琥珀金块" },
         },
     },
     {
@@ -2729,7 +3360,7 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11301, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal1", damage = 15, size = 1 },
+            { name = "gregtech:gt.blockmetal1", damage = 15, size = 1, label = "黄铜块" },
         },
     },
     {
@@ -2737,15 +3368,15 @@ local COMPRESSOR = {
             { name = "minecraft:coal", damage = 1, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockgem3", damage = 4, size = 1 },
+            { name = "gregtech:gt.blockgem3", damage = 4, size = 1, label = "木炭块" },
         },
     },
     {
         ins = {
-            { name = "#ingotLead", fluid = true, size = 9 },
+            { name = "gregtech:gt.metaitem.01", damage = 11089, size = 9, label = "铅锭" },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal4", damage = 2, size = 1 },
+            { name = "gregtech:gt.blockmetal4", damage = 2, size = 1, label = "铅块" },
         },
     },
     {
@@ -2753,23 +3384,23 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11034, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal5", damage = 4, size = 1 },
+            { name = "gregtech:gt.blockmetal5", damage = 4, size = 1, label = "镍块" },
         },
     },
     {
         ins = {
-            { name = "#ingotRedstoneAlloy", fluid = true, size = 9 },
+            { name = "gregtech:gt.metaitem.01", damage = 11381, size = 9, label = "红石合金锭" },
         },
         outs = {
-            { name = "EnderIO:blockIngotStorage", damage = 3, size = 1 },
+            { name = "EnderIO:blockIngotStorage", damage = 3, size = 1, label = "红石合金块" },
         },
     },
     {
         ins = {
-            { name = "#gemSapphire", fluid = true, size = 9 },
+            { name = "gregtech:gt.metaitem.01", damage = 8503, size = 9, label = "蓝宝石" },
         },
         outs = {
-            { name = "gregtech:gt.blockgem2", damage = 12, size = 1 },
+            { name = "gregtech:gt.blockgem2", damage = 12, size = 1, label = "蓝宝石块" },
         },
     },
     {
@@ -2777,15 +3408,15 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11100, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal5", damage = 13, size = 1 },
+            { name = "gregtech:gt.blockmetal5", damage = 13, size = 1, label = "钚-239块" },
         },
     },
     {
         ins = {
-            { name = "#ingotSilver", fluid = true, size = 9 },
+            { name = "gregtech:gt.metaitem.01", damage = 11054, size = 9, label = "银锭" },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal6", damage = 10, size = 1 },
+            { name = "gregtech:gt.blockmetal6", damage = 10, size = 1, label = "银块" },
         },
     },
     {
@@ -2793,31 +3424,31 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11334, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal1", damage = 12, size = 1 },
+            { name = "gregtech:gt.blockmetal1", damage = 12, size = 1, label = "黑钢块" },
         },
     },
     {
         ins = {
-            { name = "ExtraUtilities:unstableingot", damage = 2, size = 9 },
+            { name = "ExtraUtilities:unstableingot", damage = 0, size = 9, label = "不稳定金属锭" },
         },
         outs = {
-            { name = "ExtraUtilities:decorativeBlock1", damage = 5, size = 1 },
+            { name = "ExtraUtilities:decorativeBlock1", damage = 5, size = 1, label = "不稳定金属方块" },
         },
     },
     {
         ins = {
-            { name = "#dustElectrotine", fluid = true, size = 9 },
+            { name = "gregtech:gt.metaitem.01", damage = 2812, size = 9, label = "蓝石粉" },
         },
         outs = {
-            { name = "ProjRed|Exploration:projectred.exploration.stone", damage = 11, size = 1 },
+            { name = "ProjRed|Exploration:projectred.exploration.stone", damage = 11, size = 1, label = "蓝石块" },
         },
     },
     {
         ins = {
-            { name = "#ingotDarkSteel", fluid = true, size = 9 },
+            { name = "EnderIO:itemAlloy", damage = 6, size = 9, label = "玄钢锭" },
         },
         outs = {
-            { name = "EnderIO:blockIngotStorage", damage = 6, size = 1 },
+            { name = "EnderIO:blockIngotStorage", damage = 6, size = 1, label = "玄钢块" },
         },
     },
     {
@@ -2825,15 +3456,15 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11033, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal2", damage = 5, size = 1 },
+            { name = "gregtech:gt.blockmetal2", damage = 5, size = 1, label = "钴块" },
         },
     },
     {
         ins = {
-            { name = "#ingotVibrantAlloy", fluid = true, size = 9 },
+            { name = "gregtech:gt.metaitem.01", damage = 11367, size = 9, label = "脉冲合金锭" },
         },
         outs = {
-            { name = "EnderIO:blockIngotStorage", damage = 2, size = 1 },
+            { name = "EnderIO:blockIngotStorage", damage = 2, size = 1, label = "脉冲合金块" },
         },
     },
     {
@@ -2841,31 +3472,31 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11382, size = 9 },
         },
         outs = {
-            { name = "TConstruct:MetalBlock", damage = 1, size = 1 },
+            { name = "TConstruct:MetalBlock", damage = 1, size = 1, label = "阿迪特块" },
         },
     },
     {
         ins = {
-            { name = "#ingotSoularium", fluid = true, size = 9 },
+            { name = "gregtech:gt.metaitem.01", damage = 11379, size = 9, label = "魂金锭" },
         },
         outs = {
-            { name = "EnderIO:blockIngotStorage", damage = 7, size = 1 },
+            { name = "EnderIO:blockIngotStorage", damage = 7, size = 1, label = "魂金块" },
         },
     },
     {
         ins = {
-            { name = "#ingotConductiveIron", fluid = true, size = 9 },
+            { name = "gregtech:gt.metaitem.01", damage = 11369, size = 9, label = "导电铁锭" },
         },
         outs = {
-            { name = "EnderIO:blockIngotStorage", damage = 4, size = 1 },
+            { name = "EnderIO:blockIngotStorage", damage = 4, size = 1, label = "导电铁块" },
         },
     },
     {
         ins = {
-            { name = "#ingotEnergeticAlloy", fluid = true, size = 9 },
+            { name = "gregtech:gt.metaitem.01", damage = 11366, size = 9, label = "充能合金锭" },
         },
         outs = {
-            { name = "EnderIO:blockIngotStorage", damage = 1, size = 1 },
+            { name = "EnderIO:blockIngotStorage", damage = 1, size = 1, label = "充能合金块" },
         },
     },
     {
@@ -2873,7 +3504,7 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11386, size = 9 },
         },
         outs = {
-            { name = "TConstruct:MetalBlock", damage = 2, size = 1 },
+            { name = "TConstruct:MetalBlock", damage = 2, size = 1, label = "玛玉灵块" },
         },
     },
     {
@@ -2881,15 +3512,15 @@ local COMPRESSOR = {
             { name = "minecraft:ender_pearl", damage = 0, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockgem1", damage = 8, size = 1 },
+            { name = "gregtech:gt.blockgem1", damage = 8, size = 1, label = "末影珍珠块" },
         },
     },
     {
         ins = {
-            { name = "#ingotPulsatingIron", fluid = true, size = 9 },
+            { name = "gregtech:gt.metaitem.01", damage = 11378, size = 9, label = "脉冲铁锭" },
         },
         outs = {
-            { name = "EnderIO:blockIngotStorage", damage = 5, size = 1 },
+            { name = "EnderIO:blockIngotStorage", damage = 5, size = 1, label = "脉冲铁块" },
         },
     },
     {
@@ -2897,7 +3528,7 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11351, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal6", damage = 3, size = 1 },
+            { name = "gregtech:gt.blockmetal6", damage = 3, size = 1, label = "玫瑰金块" },
         },
     },
     {
@@ -2905,7 +3536,7 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11036, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal8", damage = 6, size = 1 },
+            { name = "gregtech:gt.blockmetal8", damage = 6, size = 1, label = "锌块" },
         },
     },
     {
@@ -2913,7 +3544,7 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11400, size = 9 },
         },
         outs = {
-            { name = "TConstruct:MetalBlock", damage = 8, size = 1 },
+            { name = "TConstruct:MetalBlock", damage = 8, size = 1, label = "耐酸铝块" },
         },
     },
     {
@@ -2921,7 +3552,7 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 8534, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockgem2", damage = 8, size = 1 },
+            { name = "gregtech:gt.blockgem2", damage = 8, size = 1, label = "磷酸三钙块" },
         },
     },
     {
@@ -2929,7 +3560,7 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11337, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal6", damage = 8, size = 1 },
+            { name = "gregtech:gt.blockmetal6", damage = 8, size = 1, label = "暗影钢块" },
         },
     },
     {
@@ -2937,15 +3568,15 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11302, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal3", damage = 11, size = 1 },
+            { name = "gregtech:gt.blockmetal3", damage = 11, size = 1, label = "殷钢块" },
         },
     },
     {
         ins = {
-            { name = "#gemRuby", fluid = true, size = 9 },
+            { name = "gregtech:gt.metaitem.01", damage = 8502, size = 9, label = "红宝石" },
         },
         outs = {
-            { name = "gregtech:gt.blockgem2", damage = 11, size = 1 },
+            { name = "gregtech:gt.blockgem2", damage = 11, size = 1, label = "红宝石块" },
         },
     },
     {
@@ -2953,7 +3584,7 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11028, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal7", damage = 9, size = 1 },
+            { name = "gregtech:gt.blockmetal7", damage = 9, size = 1, label = "钛块" },
         },
     },
     {
@@ -2961,7 +3592,7 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11070, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal3", damage = 3, size = 1 },
+            { name = "gregtech:gt.blockmetal3", damage = 3, size = 1, label = "铕块" },
         },
     },
     {
@@ -2969,7 +3600,7 @@ local COMPRESSOR = {
             { name = "minecraft:nether_star", damage = 0, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockgem3", damage = 3, size = 1 },
+            { name = "gregtech:gt.blockgem3", damage = 3, size = 1, label = "下界之星块" },
         },
     },
     {
@@ -2977,7 +3608,7 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11340, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal4", damage = 7, size = 1 },
+            { name = "gregtech:gt.blockmetal4", damage = 7, size = 1, label = "陨铁块" },
         },
     },
     {
@@ -2985,7 +3616,7 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11327, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal4", damage = 15, size = 1 },
+            { name = "gregtech:gt.blockmetal4", damage = 15, size = 1, label = "超能硅岩块" },
         },
     },
     {
@@ -2993,7 +3624,7 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11884, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal2", damage = 12, size = 1 },
+            { name = "gregtech:gt.blockmetal2", damage = 12, size = 1, label = "戴斯块" },
         },
     },
     {
@@ -3001,7 +3632,7 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11052, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal5", damage = 10, size = 1 },
+            { name = "gregtech:gt.blockmetal5", damage = 10, size = 1, label = "钯块" },
         },
     },
     {
@@ -3009,7 +3640,7 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11083, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal5", damage = 9, size = 1 },
+            { name = "gregtech:gt.blockmetal5", damage = 9, size = 1, label = "锇块" },
         },
     },
     {
@@ -3017,7 +3648,7 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 8505, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockgem2", damage = 4, size = 1 },
+            { name = "gregtech:gt.blockgem2", damage = 4, size = 1, label = "橄榄石块" },
         },
     },
     {
@@ -3025,15 +3656,7 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11335, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal2", damage = 9, size = 1 },
-        },
-    },
-    {
-        ins = {
-            { name = "#ingotIridium", fluid = true, size = 9 },
-        },
-        outs = {
-            { name = "gregtech:gt.blockmetal3", damage = 12, size = 1 },
+            { name = "gregtech:gt.blockmetal2", damage = 9, size = 1, label = "大马士革钢块" },
         },
     },
     {
@@ -3041,7 +3664,7 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11018, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal4", damage = 5, size = 1 },
+            { name = "gregtech:gt.blockmetal4", damage = 5, size = 1, label = "镁块" },
         },
     },
     {
@@ -3049,7 +3672,7 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11321, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal3", damage = 1, size = 1 },
+            { name = "gregtech:gt.blockmetal3", damage = 1, size = 1, label = "末影（te）块" },
         },
     },
     {
@@ -3057,7 +3680,7 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11085, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal5", damage = 12, size = 1 },
+            { name = "gregtech:gt.blockmetal5", damage = 12, size = 1, label = "铂块" },
         },
     },
     {
@@ -3065,7 +3688,7 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11081, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal7", damage = 11, size = 1 },
+            { name = "gregtech:gt.blockmetal7", damage = 11, size = 1, label = "钨块" },
         },
     },
     {
@@ -3073,19 +3696,21 @@ local COMPRESSOR = {
             { name = "gregtech:gt.metaitem.01", damage = 11019, size = 9 },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal1", damage = 1, size = 1 },
+            { name = "gregtech:gt.blockmetal1", damage = 1, size = 1, label = "铝块" },
         },
     },
     {
         ins = {
-            { name = "#ingotUranium", fluid = true, size = 9 },
+            { name = "gregtech:gt.metaitem.01", damage = 11098, size = 9, label = "铀-238锭" },
         },
         outs = {
-            { name = "gregtech:gt.blockmetal7", damage = 14, size = 1 },
+            { name = "gregtech:gt.blockmetal7", damage = 14, size = 1, label = "铀-238块" },
         },
     },
 }
 local function genEternal() return ETERNAL end
+local function genUltimate() return ULTIMATE end
+local function genImplosion() return IMPLOSION end
 local function genCompressor() return COMPRESSOR end
 local BOARDS = {
     optical = {
@@ -3106,18 +3731,18 @@ local BOARDS = {
         },
         {
             out = {
-            { name = "gregtech:gt.metaitem.03", damage = 32155, size = 1 },
+            { name = "gregtech:gt.metaitem.03", damage = 32155, size = 1, label = "光学集群" },
             },
             ins = {
-            { name = "gregtech:gt.metaitem.03", damage = 32154, size = 2 },
-            { name = "gregtech:gt.metaitem.03", damage = 32728, size = 1 },
-            { name = "gregtech:gt.metaitem.03", damage = 32184, size = 16 },
-            { name = "gregtech:gt.metaitem.03", damage = 32181, size = 20 },
-            { name = "gregtech:gt.metaitem.03", damage = 32178, size = 20 },
-            { name = "gregtech:gt.metaitem.03", damage = 32043, size = 32 },
-            { name = "gregtech:gt.metaitem.03", damage = 32039, size = 64 },
-            { name = "bartworks:gt.bwMetaGeneratedwireFine", damage = 10101, size = 24 },
-            { name = "gregtech:gt.metaitem.01", damage = 29471, size = 64 },
+            { name = "gregtech:gt.metaitem.03", damage = 32154, size = 2, label = "光学处理器" },
+            { name = "gregtech:gt.metaitem.03", damage = 32728, size = 1, label = "光学电路基板" },
+            { name = "gregtech:gt.metaitem.03", damage = 32184, size = 16, label = "光学贴片电感" },
+            { name = "gregtech:gt.metaitem.03", damage = 32181, size = 20, label = "光学贴片电容" },
+            { name = "gregtech:gt.metaitem.03", damage = 32178, size = 20, label = "光学贴片电阻" },
+            { name = "gregtech:gt.metaitem.03", damage = 32043, size = 32, label = "NOR存储器芯片" },
+            { name = "gregtech:gt.metaitem.03", damage = 32039, size = 64, label = "RAM芯片" },
+            { name = "bartworks:gt.bwMetaGeneratedwireFine", damage = 10101, size = 24, label = "细流明导线" },
+            { name = "gregtech:gt.metaitem.01", damage = 29471, size = 64, label = "哈基米", rename = true, renameTo = "hjm" },
             { name = "molten.mutatedlivingsolder", fluid = true, size = 1440 },
             { name = "plasma.radon", fluid = true, size = 1440 },
             { name = "supercoolant", fluid = true, size = 10000 },
@@ -3127,20 +3752,20 @@ local BOARDS = {
         },
         {
             out = {
-            { name = "gregtech:gt.metaitem.03", damage = 32156, size = 1 },
+            { name = "gregtech:gt.metaitem.03", damage = 32156, size = 1, label = "光学超级计算机" },
             },
             ins = {
-            { name = "gregtech:gt.metaitem.03", damage = 32155, size = 2 },
-            { name = "gregtech:gt.metaitem.03", damage = 32728, size = 2 },
-            { name = "gregtech:gt.metaitem.03", damage = 32180, size = 24 },
-            { name = "gregtech:gt.metaitem.03", damage = 32178, size = 24 },
-            { name = "gregtech:gt.metaitem.03", damage = 32181, size = 24 },
-            { name = "gregtech:gt.metaitem.03", damage = 32179, size = 24 },
-            { name = "gregtech:gt.metaitem.03", damage = 32043, size = 64 },
-            { name = "gregtech:gt.metaitem.03", damage = 32049, size = 32 },
-            { name = "bartworks:gt.bwMetaGeneratedwireFine", damage = 10101, size = 32 },
-            { name = "gregtech:gt.metaitem.01", damage = 29471, size = 64 },
-            { name = "gregtech:gt.metaitem.01", damage = 29599, size = 64 },
+            { name = "gregtech:gt.metaitem.03", damage = 32155, size = 2, label = "光学集群" },
+            { name = "gregtech:gt.metaitem.03", damage = 32728, size = 2, label = "光学电路基板" },
+            { name = "gregtech:gt.metaitem.03", damage = 32180, size = 24, label = "光学贴片晶体管" },
+            { name = "gregtech:gt.metaitem.03", damage = 32178, size = 24, label = "光学贴片电阻" },
+            { name = "gregtech:gt.metaitem.03", damage = 32181, size = 24, label = "光学贴片电容" },
+            { name = "gregtech:gt.metaitem.03", damage = 32179, size = 24, label = "光学贴片二极管" },
+            { name = "gregtech:gt.metaitem.03", damage = 32043, size = 64, label = "NOR存储器芯片" },
+            { name = "gregtech:gt.metaitem.03", damage = 32049, size = 32, label = "ASoC" },
+            { name = "bartworks:gt.bwMetaGeneratedwireFine", damage = 10101, size = 32, label = "细流明导线" },
+            { name = "gregtech:gt.metaitem.01", damage = 29471, size = 64, label = "哈基米", rename = true, renameTo = "hjm" },
+            { name = "gregtech:gt.metaitem.01", damage = 29599, size = 64, label = "哈基米", rename = true, renameTo = "hjm" },
             { name = "molten.mutatedlivingsolder", fluid = true, size = 2880 },
             { name = "plasma.radon", fluid = true, size = 2880 },
             { name = "supercoolant", fluid = true, size = 20000 },
@@ -3205,19 +3830,19 @@ local BOARDS = {
         },
         {
             out = {
-            { name = "gregtech:gt.metaitem.03", damage = 32099, size = 1 },
+            { name = "gregtech:gt.metaitem.03", damage = 32099, size = 1, label = "生物超级计算机" },
             },
             ins = {
-            { name = "gregtech:gt.metaitem.03", damage = 32107, size = 2 },
-            { name = "gregtech:gt.metaitem.03", damage = 32098, size = 2 },
-            { name = "gregtech:gt.metaitem.03", damage = 32180, size = 4 },
-            { name = "gregtech:gt.metaitem.03", damage = 32178, size = 4 },
-            { name = "gregtech:gt.metaitem.03", damage = 32181, size = 4 },
-            { name = "gregtech:gt.metaitem.03", damage = 32179, size = 4 },
-            { name = "gregtech:gt.metaitem.03", damage = 32043, size = 32 },
-            { name = "gregtech:gt.metaitem.03", damage = 32039, size = 64 },
-            { name = "gregtech:gt.metaitem.02", damage = 19360, size = 32 },
-            { name = "gregtech:gt.metaitem.01", damage = 29471, size = 64 },
+            { name = "gregtech:gt.metaitem.03", damage = 32107, size = 2, label = "超生物突变电路基板" },
+            { name = "gregtech:gt.metaitem.03", damage = 32098, size = 2, label = "生物集群" },
+            { name = "gregtech:gt.metaitem.03", damage = 32180, size = 4, label = "光学贴片晶体管" },
+            { name = "gregtech:gt.metaitem.03", damage = 32178, size = 4, label = "光学贴片电阻" },
+            { name = "gregtech:gt.metaitem.03", damage = 32181, size = 4, label = "光学贴片电容" },
+            { name = "gregtech:gt.metaitem.03", damage = 32179, size = 4, label = "光学贴片二极管" },
+            { name = "gregtech:gt.metaitem.03", damage = 32043, size = 32, label = "NOR存储器芯片" },
+            { name = "gregtech:gt.metaitem.03", damage = 32039, size = 64, label = "RAM芯片" },
+            { name = "gregtech:gt.metaitem.02", damage = 19360, size = 32, label = "细铌钛合金导线" },
+            { name = "gregtech:gt.metaitem.01", damage = 29471, size = 64, label = "哈基米", rename = true, renameTo = "hjm" },
             { name = "lubricant", fluid = true, size = 4800 },
             { name = "molten.mutatedlivingsolder", fluid = true, size = 1440 },
             { name = "biohmediumsterilized", fluid = true, size = 720 },
@@ -3295,20 +3920,20 @@ local BOARDS = {
         },
         {
             out = {
-            { name = "gregtech:gt.metaitem.03", damage = 32095, size = 1 },
+            { name = "gregtech:gt.metaitem.03", damage = 32095, size = 1, label = "湿件主机" },
             },
             ins = {
-            { name = "gregtech:gt.blockframes", damage = 329, size = 2 },
-            { name = "gregtech:gt.metaitem.01", damage = 29471, size = 32 },
-            { name = "gregtech:gt.metaitem.01", damage = 29599, size = 32 },
-            { name = "gregtech:gt.metaitem.03", damage = 32094, size = 2 },
-            { name = "gregtech:gt.metaitem.03", damage = 32184, size = 4 },
-            { name = "gregtech:gt.metaitem.03", damage = 32181, size = 4 },
-            { name = "gregtech:gt.metaitem.03", damage = 32178, size = 4 },
-            { name = "gregtech:gt.metaitem.03", damage = 32180, size = 4 },
-            { name = "gregtech:gt.metaitem.03", damage = 32179, size = 4 },
-            { name = "gregtech:gt.metaitem.03", damage = 32039, size = 48 },
-            { name = "gregtech:gt.blockmachines", damage = 2020, size = 64 },
+            { name = "gregtech:gt.blockframes", damage = 329, size = 2, label = "三钛框架" },
+            { name = "gregtech:gt.metaitem.01", damage = 29471, size = 32, label = "薄硅橡胶片" },
+            { name = "gregtech:gt.metaitem.01", damage = 29599, size = 32, label = "薄聚苯并咪唑片" },
+            { name = "gregtech:gt.metaitem.03", damage = 32094, size = 2, label = "湿件超级计算机" },
+            { name = "gregtech:gt.metaitem.03", damage = 32184, size = 4, label = "光学贴片电感" },
+            { name = "gregtech:gt.metaitem.03", damage = 32181, size = 4, label = "光学贴片电容" },
+            { name = "gregtech:gt.metaitem.03", damage = 32178, size = 4, label = "光学贴片电阻" },
+            { name = "gregtech:gt.metaitem.03", damage = 32180, size = 4, label = "光学贴片晶体管" },
+            { name = "gregtech:gt.metaitem.03", damage = 32179, size = 4, label = "光学贴片二极管" },
+            { name = "gregtech:gt.metaitem.03", damage = 32039, size = 48, label = "RAM芯片" },
+            { name = "gregtech:gt.blockmachines", damage = 2420, size = 64, label = "1xZPM超导导线" },
             { name = "grade4purifiedwater", fluid = true, size = 500 },
             { name = "lubricant", fluid = true, size = 2400 },
             { name = "molten.indalloy140", fluid = true, size = 288 },
@@ -3378,18 +4003,143 @@ local BOARDS = {
             },
         },
     },
+    raw = {
+        {
+            out = {
+            { name = "gregtech:gt.metaitem.03", damage = 32075, size = 64, label = "NAND芯片" },
+            },
+            ins = {
+            { name = "gregtech:gt.metaitem.02", damage = 18765, size = 1, label = "凯芙拉外壳" },
+            { name = "gregtech:gt.metaitem.03", damage = 32049, size = 1, label = "ASoC" },
+            { name = "gregtech:gt.metaitem.01", damage = 26308, size = 16, label = "红色合金螺栓" },
+            { name = "gregtech:gt.metaitem.02", damage = 19035, size = 16, label = "细铜导线" },
+            { name = "gregtech:gt.metaitem.03", damage = 32184, size = 4, label = "光学贴片电感" },
+            { name = "gregtech:gt.metaitem.03", damage = 32181, size = 4, label = "光学贴片电容" },
+            { name = "gregtech:gt.metaitem.03", damage = 32178, size = 4, label = "光学贴片电阻" },
+            { name = "gregtech:gt.metaitem.03", damage = 32180, size = 4, label = "光学贴片晶体管" },
+            { name = "gregtech:gt.metaitem.03", damage = 32179, size = 4, label = "光学贴片二极管" },
+            { name = "gregtech:gt.metaitem.01", damage = 26982, size = 2, label = "宇宙中子态素螺栓" },
+            { name = "gregtech:gt.metaitem.03", damage = 32104, size = 1, label = "精英电路基板" },
+            { name = "molten.lead", fluid = true, size = 16 },
+            { name = "molten.mutatedlivingsolder", fluid = true, size = 20 },
+            { name = "molten.void", fluid = true, size = 144 },
+            { name = "lubricant", fluid = true, size = 170 },
+            { name = "biohmediumsterilized", fluid = true, size = 20 },
+            },
+        },
+        {
+            out = {
+            { name = "gregtech:gt.metaitem.03", damage = 32078, size = 32, label = "微型处理器" },
+            },
+            ins = {
+            { name = "gregtech:gt.metaitem.02", damage = 18765, size = 1, label = "凯芙拉外壳" },
+            { name = "gregtech:gt.metaitem.03", damage = 32049, size = 1, label = "ASoC" },
+            { name = "gregtech:gt.metaitem.01", damage = 26035, size = 16, label = "铜螺栓" },
+            { name = "gregtech:gt.metaitem.02", damage = 19035, size = 16, label = "细铜导线" },
+            { name = "gregtech:gt.metaitem.03", damage = 32184, size = 4, label = "光学贴片电感" },
+            { name = "gregtech:gt.metaitem.03", damage = 32181, size = 4, label = "光学贴片电容" },
+            { name = "gregtech:gt.metaitem.03", damage = 32178, size = 4, label = "光学贴片电阻" },
+            { name = "gregtech:gt.metaitem.03", damage = 32180, size = 4, label = "光学贴片晶体管" },
+            { name = "gregtech:gt.metaitem.03", damage = 32179, size = 4, label = "光学贴片二极管" },
+            { name = "gregtech:gt.metaitem.01", damage = 26982, size = 2, label = "宇宙中子态素螺栓" },
+            { name = "gregtech:gt.metaitem.03", damage = 32104, size = 1, label = "精英电路基板" },
+            { name = "molten.tin", fluid = true, size = 8 },
+            { name = "molten.mutatedlivingsolder", fluid = true, size = 20 },
+            { name = "molten.void", fluid = true, size = 144 },
+            { name = "lubricant", fluid = true, size = 170 },
+            { name = "biohmediumsterilized", fluid = true, size = 20 },
+            },
+        },
+        {
+            out = {
+            { name = "gregtech:gt.metaitem.03", damage = 32080, size = 16, label = "集成处理器" },
+            },
+            ins = {
+            { name = "gregtech:gt.metaitem.02", damage = 18765, size = 1, label = "凯芙拉外壳" },
+            { name = "gregtech:gt.metaitem.03", damage = 32049, size = 1, label = "ASoC" },
+            { name = "gregtech:gt.metaitem.01", damage = 26035, size = 16, label = "铜螺栓" },
+            { name = "gregtech:gt.metaitem.02", damage = 19308, size = 16, label = "细红色合金导线" },
+            { name = "gregtech:gt.metaitem.03", damage = 32184, size = 4, label = "光学贴片电感" },
+            { name = "gregtech:gt.metaitem.03", damage = 32181, size = 4, label = "光学贴片电容" },
+            { name = "gregtech:gt.metaitem.03", damage = 32178, size = 4, label = "光学贴片电阻" },
+            { name = "gregtech:gt.metaitem.03", damage = 32180, size = 4, label = "光学贴片晶体管" },
+            { name = "gregtech:gt.metaitem.03", damage = 32179, size = 4, label = "光学贴片二极管" },
+            { name = "gregtech:gt.metaitem.01", damage = 26982, size = 2, label = "宇宙中子态素螺栓" },
+            { name = "gregtech:gt.metaitem.03", damage = 32104, size = 1, label = "精英电路基板" },
+            { name = "molten.tin", fluid = true, size = 8 },
+            { name = "molten.mutatedlivingsolder", fluid = true, size = 20 },
+            { name = "molten.void", fluid = true, size = 144 },
+            { name = "lubricant", fluid = true, size = 170 },
+            { name = "biohmediumsterilized", fluid = true, size = 20 },
+            },
+        },
+        {
+            out = {
+            { name = "gregtech:gt.metaitem.03", damage = 32082, size = 8, label = "纳米处理器" },
+            },
+            ins = {
+            { name = "gregtech:gt.metaitem.02", damage = 18765, size = 1, label = "凯芙拉外壳" },
+            { name = "gregtech:gt.metaitem.03", damage = 32049, size = 1, label = "ASoC" },
+            { name = "gregtech:gt.metaitem.01", damage = 26085, size = 16, label = "铂螺栓" },
+            { name = "gregtech:gt.metaitem.02", damage = 19303, size = 16, label = "细琥珀金导线" },
+            { name = "gregtech:gt.metaitem.03", damage = 32184, size = 4, label = "光学贴片电感" },
+            { name = "gregtech:gt.metaitem.03", damage = 32181, size = 4, label = "光学贴片电容" },
+            { name = "gregtech:gt.metaitem.03", damage = 32178, size = 4, label = "光学贴片电阻" },
+            { name = "gregtech:gt.metaitem.03", damage = 32180, size = 4, label = "光学贴片晶体管" },
+            { name = "gregtech:gt.metaitem.03", damage = 32179, size = 4, label = "光学贴片二极管" },
+            { name = "gregtech:gt.metaitem.01", damage = 26982, size = 2, label = "宇宙中子态素螺栓" },
+            { name = "gregtech:gt.metaitem.03", damage = 32104, size = 1, label = "精英电路基板" },
+            { name = "molten.indalloy140", fluid = true, size = 8 },
+            { name = "molten.mutatedlivingsolder", fluid = true, size = 20 },
+            { name = "molten.void", fluid = true, size = 144 },
+            { name = "lubricant", fluid = true, size = 170 },
+            { name = "biohmediumsterilized", fluid = true, size = 20 },
+            },
+        },
+        {
+            out = {
+            { name = "gregtech:gt.metaitem.03", damage = 32085, size = 4, label = "量子处理器" },
+            },
+            ins = {
+            { name = "gregtech:gt.metaitem.02", damage = 18765, size = 1, label = "凯芙拉外壳" },
+            { name = "gregtech:gt.metaitem.03", damage = 32049, size = 1, label = "ASoC" },
+            { name = "gregtech:gt.metaitem.01", damage = 26360, size = 16, label = "铌钛合金螺栓" },
+            { name = "gregtech:gt.metaitem.02", damage = 19085, size = 16, label = "细铂导线" },
+            { name = "gregtech:gt.metaitem.03", damage = 32184, size = 4, label = "光学贴片电感" },
+            { name = "gregtech:gt.metaitem.03", damage = 32181, size = 4, label = "光学贴片电容" },
+            { name = "gregtech:gt.metaitem.03", damage = 32178, size = 4, label = "光学贴片电阻" },
+            { name = "gregtech:gt.metaitem.03", damage = 32180, size = 4, label = "光学贴片晶体管" },
+            { name = "gregtech:gt.metaitem.03", damage = 32179, size = 4, label = "光学贴片二极管" },
+            { name = "gregtech:gt.metaitem.01", damage = 26982, size = 2, label = "宇宙中子态素螺栓" },
+            { name = "gregtech:gt.metaitem.03", damage = 32104, size = 1, label = "精英电路基板" },
+            { name = "molten.mutatedlivingsolder", fluid = true, size = 28 },
+            { name = "molten.void", fluid = true, size = 144 },
+            { name = "lubricant", fluid = true, size = 170 },
+            { name = "biohmediumsterilized", fluid = true, size = 20 },
+            },
+        },
+    },
 }
-local function genBoards(which)
+local function genBoards(which, renameTo)
     local list = {}
     for _, b in ipairs(BOARDS[which] or {}) do
         local ins = {}
         for _, e in ipairs(b.ins) do
-            ins[#ins + 1] = { name = e.name, damage = e.damage, size = e.size,
-                              fluid = e.fluid, rename = e.rename }
+            local t = { name = e.name, damage = e.damage, size = e.size, fluid = e.fluid }
+            if e.rename then
+                t.rename = true
+                t.renameTo = renameTo or e.renameTo or e.label
+            end
+            ins[#ins + 1] = t
         end
         local outs = {}
         for _, e in ipairs(b.out) do
-            outs[#outs + 1] = { name = e.name, damage = e.damage, size = e.size, rename = e.rename }
+            local t = { name = e.name, damage = e.damage, size = e.size }
+            if e.rename then
+                t.rename = true
+                t.renameTo = renameTo or e.renameTo or e.label
+            end
+            outs[#outs + 1] = t
         end
         list[#list + 1] = { ins = ins, outs = outs }
     end
@@ -3466,6 +4216,88 @@ local function genPlasma()
     end
     return list
 end
+local REFILL_AMOUNTS = {
+    ["beryllium"] = 266875,
+    ["curium"] = 431805,
+    ["cerium"] = 268960,
+    ["aluminium"] = 265049,
+    ["hafnium"] = 264957,
+    ["praseodymium"] = 266766,
+    ["sodium"] = 265969,
+    ["arsenic"] = 265557,
+    ["strontium"] = 90599,
+    ["neodymium"] = 264346,
+    ["titanium"] = 435435,
+    ["barium"] = 264516,
+    ["gallium"] = 265828,
+    ["lithium"] = 266736,
+    ["niobium"] = 437086,
+    ["vanadium"] = 263792,
+    ["carbon"] = 266611,
+    ["meteoriciron"] = 265791,
+    ["rubidium"] = 91263,
+    ["europium"] = 266426,
+    ["palladium"] = 266662,
+    ["copper"] = 267024,
+    ["ardite"] = 266809,
+    ["nickel"] = 432992,
+    ["silicon"] = 264182,
+    ["thorium232"] = 263172,
+    ["ruthenium"] = 265689,
+    ["germanium"] = 90257,
+    ["cobalt"] = 265281,
+    ["tin"] = 437431,
+    ["rhenium"] = 88335,
+    ["thulium"] = 267080,
+    ["zirconium"] = 267155,
+    ["uranium235"] = 264353,
+    ["lutetium"] = 266719,
+    ["iodine"] = 268030,
+    ["rhodium"] = 265510,
+    ["holmium"] = 265769,
+    ["indium"] = 266749,
+    ["promethium"] = 89276,
+    ["thallium"] = 91225,
+    ["uranium"] = 266608,
+    ["yttrium"] = 265321,
+    ["desh"] = 265382,
+    ["gadolinium"] = 89911,
+    ["zinc"] = 266354,
+    ["tantalum"] = 266878,
+    ["silver"] = 434090,
+    ["dysprosium"] = 92184,
+    ["gold"] = 264959,
+    ["antimony"] = 265539,
+    ["tungsten"] = 266355,
+    ["lanthanum"] = 264683,
+    ["phosphorus"] = 266739,
+    ["terbium"] = 46090,
+    ["magnesium"] = 267383,
+    ["manganese"] = 265869,
+    ["americium"] = 435521,
+    ["erbium"] = 91527,
+    ["samarium"] = 265727,
+    ["iron"] = 431183,
+    ["tellurium"] = 89773,
+    ["cadmium"] = 265855,
+    ["oriharukon"] = 265719,
+    ["potassium"] = 266585,
+    ["caesium"] = 264317,
+    ["calcium"] = 435385,
+    ["sulfur"] = 434603,
+    ["molybdenum"] = 267973,
+    ["ytterbium"] = 90848,
+    ["helium"] = 11848107,
+    ["hydrogen"] = 11888145,
+    ["chlorine"] = 8061298,
+    ["nitrogen"] = 11831815,
+    ["mercury"] = 8097830,
+    ["deuterium"] = 8084468,
+    ["radon"] = 11860630,
+    ["argon"] = 8087171,
+    ["tritium"] = 8060772,
+    ["fluorine"] = 8080431,
+}
 local function genQuark(which)
     local list = {}
     if which == "fapei" then
@@ -3498,7 +4330,8 @@ local function genQuark(which)
         local ins = {}
         for _, e in ipairs(ELEMENTS) do
             local per = (e.kind == "gas") and 1000 or 1296
-            ins[#ins + 1] = fluid("plasma." .. e.en, e.weight * per)
+            local amt = REFILL_AMOUNTS[e.en] or (e.weight * per)
+            ins[#ins + 1] = fluid("plasma." .. e.en, amt)
         end
         list[1] = {
             tag = "夸克等离子补货",
@@ -3656,39 +4489,41 @@ function M.run(ctx, args)
     local head = string.format("样板生成：%d 个接口 / %d 个可用槽", #ifaces, #slots)
     while true do
         local cat = menu(ctx, {
-            { label = "NAC", desc = "生成特殊\\光学\\生物\\湿件\\晶体 全套样板", value = "nac" },
+            { label = "NAC", desc = "生成特殊\\光学\\生物\\湿件\\晶体\\原始 全套样板", value = "nac" },
+            { label = "永恒奇点", desc = "中子态素压缩机 / 压缩机 两个配方池", value = "eternal" },
             { label = "神锻等离子", desc = "生成神锻等离子样板", value = "plasma" },
-            { label = "永恒奇点", desc = "71 个方块 → 奇点样板", value = "eternal" },
-            { label = "材料块", desc = "46 个 9 锭 → 1 块的压缩机样板", value = "compressor" },
             { label = "夸克", desc = "发配 / 汇总 / 补货样板", value = "quark" },
             { label = "磁物质", desc = "发配 / 纯粉 / 汇总 / 补货样板", value = "ci" },
         }, head)
         if not cat then return true end
         do
             local list
-            if cat == "eternal" then
-                list = genEternal()
-            elseif cat == "compressor" then
-                list = genCompressor()
-            end
             local pick
             if not list and cat == "plasma" then
                 pick = "plasma:x"
+            elseif cat == "eternal" then
+                pick = menu(ctx, {
+                    { label = "中子态素压缩机", desc = "63 个方块 → 奇点样板", value = "eternal:singularity" },
+                    { label = "有序终极合成", desc = "8 个组合奇点样板", value = "eternal:ultimate" },
+                    { label = "聚爆压缩机", desc = "基岩块样板", value = "eternal:implosion" },
+                    { label = "压缩机", desc = "65 个 9 锭 → 1 块样板", value = "eternal:compressor" },
+                }, "样板生成 / 永恒奇点", "Q 返回上一层")
             elseif cat == "nac" then
                 pick = menu(ctx, {
+                    { label = "原始电路板", desc = "NAND / 微型 / 集成 / 纳米 / 量子处理器", value = "nac:board_raw" },
+                    { label = "晶体电路板", desc = "处理器 / 装配 / 超级计算机 / 主机", value = "nac:board_crystal" },
+                    { label = "湿件电路板", desc = "处理器 / 装配 / 超级计算机 / 主机", value = "nac:board_wetware" },
+                    { label = "生物电路板", desc = "处理器 / 装配 / 超级计算机 / 主机", value = "nac:board_bio" },
+                    { label = "光学电路板", desc = "处理器 / 装配 / 超级计算机 / 主机", value = "nac:board_optical" },
                     { label = "皮米电路", desc = "NAC · 31 项输入", value = "nac:1" },
                     { label = "量子电路", desc = "NAC · 36 项输入", value = "nac:2" },
                     { label = "普朗克电路", desc = "NAC · 3 个样板一次生成", value = "nac:planck" },
-                    { label = "光学电路板", desc = "处理器 / 装配 / 超级计算机 / 主机", value = "nac:board_optical" },
-                    { label = "生物电路板", desc = "处理器 / 装配 / 超级计算机 / 主机", value = "nac:board_bio" },
-                    { label = "湿件电路板", desc = "处理器 / 装配 / 超级计算机 / 主机", value = "nac:board_wetware" },
-                    { label = "晶体电路板", desc = "处理器 / 装配 / 超级计算机 / 主机", value = "nac:board_crystal" },
                 }, "样板生成 / NAC", "Q 返回上一层")
             elseif cat == "quark" then
                 pick = menu(ctx, {
                     { label = "发配样板", desc = "粉+1296 / 气体+1000 → 单元", value = "quark:fapei" },
                     { label = "汇总下单", desc = "80 单元 ×2e9 → 铁剑", value = "quark:sum" },
-                    { label = "等离子补货", desc = "80 等离子×权重 → 生鳕鱼", value = "quark:refill" },
+                    { label = "等离子补货", desc = "80 等离子（按 1000 次消耗）→ 生鳕鱼", value = "quark:refill" },
                 }, "样板生成 / 夸克", "Q 返回上一层")
             elseif cat == "ci" then
                 pick = menu(ctx, {
@@ -3702,7 +4537,25 @@ function M.run(ctx, args)
                 local group, key = pick:match("^([^:]+):(.+)$")
                 if group == "nac" then
                     if key:sub(1, 6) == "board_" then
-                        list = genBoards(key:sub(7))
+                        local which = key:sub(7)
+                        local hasRename = false
+                        for _, b in ipairs(BOARDS[which] or {}) do
+                            for _, e in ipairs(b.ins) do if e.rename then hasRename = true end end
+                            for _, e in ipairs(b.out) do if e.rename then hasRename = true end end
+                        end
+                        local renameTo = nil
+                        if hasRename then
+                            ctx.clear()
+                            ctx.write("重命名物品")
+                            ctx.write("")
+                            ctx.write("这个样板里有几个物品需要统一改名，输入名字就行。")
+                            ctx.write("回车确定，留空默认 hjm")
+                            ctx.write("")
+                            renameTo = ctx.ask("名字> ", "")
+                            if renameTo == "" then renameTo = nil end
+                            ctx.clear()
+                        end
+                        list = genBoards(which, renameTo)
                     else
                         local targets
                         if key == "planck" then
@@ -3737,6 +4590,16 @@ function M.run(ctx, args)
                     end
                 elseif group == "plasma" then
                     list = genPlasma()
+                elseif group == "eternal" then
+                    if key == "singularity" then
+                        list = genEternal()
+                    elseif key == "ultimate" then
+                        list = genUltimate()
+                    elseif key == "implosion" then
+                        list = genImplosion()
+                    else
+                        list = genCompressor()
+                    end
                 elseif group == "quark" then
                     list = genQuark(key)
                 elseif group == "ci" then
@@ -4252,6 +5115,28 @@ end
 local function labelOf(e)
     return tostring(e.label or "")
 end
+local function isIngot(e)
+    local lb = labelOf(e)
+    if endsWith(lb, "锭") or endsWith(lb, "条") then return true end
+    if endsWith(lb, "Ingot") then return true end
+    local dmg = tonumber(e.damage) or 0
+    return dmg >= 11000 and dmg < 12000
+end
+local function isFoil(e)
+    local lb = labelOf(e)
+    if endsWith(lb, "箔") then return true end
+    if endsWith(lb, "Foil") then return true end
+    local dmg = tonumber(e.damage) or 0
+    if dmg >= 29000 and dmg < 30000 then return true end
+    return lb:find("^薄") ~= nil and endsWith(lb, "片")
+end
+local function plateMaterial(e)
+    local lb = labelOf(e)
+    if endsWith(lb, "板") then return lb:sub(1, #lb - #"板") end
+    if endsWith(lb, "片") and not lb:find("^薄") then return lb:sub(1, #lb - #"片") end
+    if endsWith(lb, " Plate") then return lb:sub(1, #lb - #" Plate") end
+    return nil
+end
 local function listPatterns(iface)
     local out = {}
     for slot = 1, 36 do
@@ -4267,12 +5152,9 @@ local function learnPlates(patterns)
     local plates = {}
     local function scan(list)
         for _, e in pairs(list or {}) do
-            local lb = labelOf(e)
-            if endsWith(lb, "板") then
-                local mat = lb:sub(1, #lb - #"板")
-                if mat ~= "" and not plates[mat] then
-                    plates[mat] = { name = e.name, damage = tonumber(e.damage) or 0 }
-                end
+            local mat = plateMaterial(e)
+            if mat and mat ~= "" and not plates[mat] then
+                plates[mat] = { name = e.name, damage = tonumber(e.damage) or 0 }
             end
         end
     end
@@ -4282,10 +5164,304 @@ local function learnPlates(patterns)
     end
     return plates
 end
+local PLATE_OREDICT = {
+["plateAdamantium"] = { name = "gregtech:gt.metaitem.01", damage = 17319 },
+    ["plateAdamantiumAlloy"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10085 },
+    ["plateAdemicSteel"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 96 },
+    ["plateAlduorite"] = { name = "gregtech:gt.metaitem.01", damage = 17485 },
+    ["plateAluminium"] = { name = "gregtech:gt.metaitem.01", damage = 17019 },
+    ["plateAlumite"] = { name = "gregtech:gt.metaitem.01", damage = 17400 },
+    ["plateAmericium"] = { name = "gregtech:gt.metaitem.01", damage = 17103 },
+    ["plateAnnealedCopper"] = { name = "gregtech:gt.metaitem.01", damage = 17345 },
+    ["plateAntimony"] = { name = "gregtech:gt.metaitem.01", damage = 17058 },
+    ["plateAnyCarbon"] = { name = "gregtech:gt.metaitem.01", damage = 17010 },
+    ["plateAnyCopper"] = { name = "gregtech:gt.metaitem.01", damage = 17345 },
+    ["plateAnyIron"] = { name = "gregtech:gt.metaitem.01", damage = 17307 },
+    ["plateAnyRubber"] = { name = "gregtech:gt.metaitem.01", damage = 17880 },
+    ["plateAnySyntheticRubber"] = { name = "gregtech:gt.metaitem.01", damage = 17635 },
+    ["plateArdite"] = { name = "gregtech:gt.metaitem.01", damage = 17382 },
+    ["plateArsenic"] = { name = "gregtech:gt.metaitem.01", damage = 17039 },
+    ["plateArtherium-Sn"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10102 },
+    ["plateAstralSilver"] = { name = "gregtech:gt.metaitem.01", damage = 17333 },
+    ["plateAtomicSeparationCatalyst"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10022 },
+    ["plateBarium"] = { name = "gregtech:gt.metaitem.01", damage = 17063 },
+    ["plateBatteryAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17315 },
+    ["plateBedrockium"] = { name = "gregtech:gt.metaitem.01", damage = 17395 },
+    ["plateBeryllium"] = { name = "gregtech:gt.metaitem.01", damage = 17008 },
+    ["plateBismuth"] = { name = "gregtech:gt.metaitem.01", damage = 17090 },
+    ["plateBismuthBronze"] = { name = "gregtech:gt.metaitem.01", damage = 17353 },
+    ["plateBlackBronze"] = { name = "gregtech:gt.metaitem.01", damage = 17352 },
+    ["plateBlackDwarfMatter"] = { name = "gregtech:gt.metaitem.01", damage = 17586 },
+    ["plateBlackPlutonium"] = { name = "gregtech:gt.metaitem.01", damage = 17388 },
+    ["plateBlackSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17334 },
+    ["plateBloodInfusedIron"] = { name = "gregtech:gt.metaitem.01", damage = 17977 },
+    ["plateBlueAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17309 },
+    ["plateBlueSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17349 },
+    ["plateBorosilicateGlass"] = { name = "gregtech:gt.metaitem.01", damage = 17611 },
+    ["plateBrass"] = { name = "gregtech:gt.metaitem.01", damage = 17301 },
+    ["plateCaesium"] = { name = "gregtech:gt.metaitem.01", damage = 17062 },
+    ["plateCalcium"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 40 },
+    ["plateCalifornium"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 39 },
+    ["plateCallistoIce"] = { name = "gregtech:gt.metaitem.01", damage = 17389 },
+    ["plateCarbon"] = { name = "gregtech:gt.metaitem.01", damage = 17010 },
+    ["plateCastIron"] = { name = "gregtech:gt.metaitem.01", damage = 17304 },
+    ["plateCerium"] = { name = "gregtech:gt.metaitem.01", damage = 17065 },
+    ["plateCeruclase"] = { name = "gregtech:gt.metaitem.01", damage = 17952 },
+    ["plateChrome"] = { name = "gregtech:gt.metaitem.01", damage = 17030 },
+    ["plateChromiumDioxide"] = { name = "gregtech:gt.metaitem.01", damage = 17361 },
+    ["plateChrysotile"] = { name = "gregtech:gt.metaitem.01", damage = 17912 },
+    ["plateChuritsu"] = { name = "gregtech:gt.metaitem.01", damage = 17190 },
+    ["plateCobalt"] = { name = "gregtech:gt.metaitem.01", damage = 17033 },
+    ["plateCobaltBrass"] = { name = "gregtech:gt.metaitem.01", damage = 17343 },
+    ["plateConductiveIron"] = { name = "gregtech:gt.metaitem.01", damage = 17369 },
+    ["plateCosmicNeutronium"] = { name = "gregtech:gt.metaitem.01", damage = 17982 },
+    ["plateCreon"] = { name = "gregtech:gt.metaitem.01", damage = 17149 },
+    ["plateCrudeSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17402 },
+    ["plateCrystallineAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17403 },
+    ["plateCrystallinePinkSlime"] = { name = "gregtech:gt.metaitem.01", damage = 17406 },
+    ["plateCupronickel"] = { name = "gregtech:gt.metaitem.01", damage = 17310 },
+    ["plateDalisenite"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10104 },
+    ["plateDamascusSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17335 },
+    ["plateDarkIron"] = { name = "gregtech:gt.metaitem.01", damage = 17342 },
+    ["plateDarkSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17364 },
+    ["plateDeepIron"] = { name = "gregtech:gt.metaitem.01", damage = 17829 },
+    ["plateDesh"] = { name = "gregtech:gt.metaitem.01", damage = 17884 },
+    ["plateDraconium"] = { name = "gregtech:gt.metaitem.01", damage = 17975 },
+    ["plateDraconiumAwakened"] = { name = "gregtech:gt.metaitem.01", damage = 17976 },
+    ["plateDreamwood"] = { name = "gregtech:gt.metaitem.01", damage = 17207 },
+    ["plateDuralumin"] = { name = "gregtech:gt.metaitem.01", damage = 17392 },
+    ["plateDuranium"] = { name = "gregtech:gt.metaitem.01", damage = 17328 },
+    ["plateDysprosium"] = { name = "gregtech:gt.metaitem.01", damage = 17073 },
+    ["plateElectricalSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17365 },
+    ["plateElectrum"] = { name = "gregtech:gt.metaitem.01", damage = 17303 },
+    ["plateElectrumFlux"] = { name = "gregtech:gt.metaitem.01", damage = 17320 },
+    ["plateElvenElementium"] = { name = "gregtech:gt.metaitem.01", damage = 17203 },
+    ["plateEndSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17401 },
+    ["plateEnderium"] = { name = "gregtech:gt.metaitem.01", damage = 17321 },
+    ["plateEnderiumBase"] = { name = "gregtech:gt.metaitem.01", damage = 17380 },
+    ["plateEnergeticAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17366 },
+    ["plateEnergeticSilver"] = { name = "gregtech:gt.metaitem.01", damage = 17407 },
+    ["plateEnhancedGalgadorian"] = { name = "gregtech:gt.metaitem.01", damage = 17385 },
+    ["plateEnrichedHolmium"] = { name = "gregtech:gt.metaitem.01", damage = 17582 },
+    ["plateEnrichedNaquadahAlloy"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10110 },
+    ["plateEpoxid"] = { name = "gregtech:gt.metaitem.01", damage = 17470 },
+    ["plateEpoxidFiberReinforced"] = { name = "gregtech:gt.metaitem.01", damage = 17610 },
+    ["plateErbium"] = { name = "gregtech:gt.metaitem.01", damage = 17075 },
+    ["plateEternity"] = { name = "gregtech:gt.metaitem.01", damage = 17141 },
+    ["plateEuropium"] = { name = "gregtech:gt.metaitem.01", damage = 17070 },
+    ["plateExtremelyUnstableNaquadah"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10024 },
+    ["plateFierySteel"] = { name = "gregtech:gt.metaitem.01", damage = 17346 },
+    ["plateFlerovium_GT5U"] = { name = "gregtech:gt.metaitem.01", damage = 17984 },
+    ["plateFluorophlogopite"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 104 },
+    ["plateForce"] = { name = "gregtech:gt.metaitem.01", damage = 17521 },
+    ["plateGadolinium"] = { name = "gregtech:gt.metaitem.01", damage = 17071 },
+    ["plateGaiaSpirit"] = { name = "gregtech:gt.metaitem.01", damage = 17205 },
+    ["plateGalgadorian"] = { name = "gregtech:gt.metaitem.01", damage = 17384 },
+    ["plateGallium"] = { name = "gregtech:gt.metaitem.01", damage = 17037 },
+    ["plateGalliumArsenide"] = { name = "gregtech:gt.metaitem.01", damage = 17980 },
+    ["plateHSSE"] = { name = "gregtech:gt.metaitem.01", damage = 17373 },
+    ["plateHSSG"] = { name = "gregtech:gt.metaitem.01", damage = 17372 },
+    ["plateHSSS"] = { name = "gregtech:gt.metaitem.01", damage = 17374 },
+    ["plateHafnium"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 11000 },
+    ["plateHeeEndium"] = { name = "gregtech:gt.metaitem.01", damage = 17770 },
+    ["plateHellishMetal"] = { name = "gregtech:gt.metaitem.01", damage = 17125 },
+    ["plateHighDurabilityCompoundSteel"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 92 },
+    ["plateHikarium"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10105 },
+    ["plateHolmium"] = { name = "gregtech:gt.metaitem.01", damage = 17074 },
+    ["plateIchorium"] = { name = "gregtech:gt.metaitem.01", damage = 17978 },
+    ["plateIncoloy-903"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10084 },
+    ["plateIndium"] = { name = "gregtech:gt.metaitem.01", damage = 17056 },
+    ["plateIndiumGalliumPhosphide"] = { name = "gregtech:gt.metaitem.01", damage = 17981 },
+    ["plateInfinity"] = { name = "gregtech:gt.metaitem.01", damage = 17397 },
+    ["plateInfinityCatalyst"] = { name = "gregtech:gt.metaitem.01", damage = 17394 },
+    ["plateInfusedGold"] = { name = "gregtech:gt.metaitem.01", damage = 17323 },
+    ["plateInvar"] = { name = "gregtech:gt.metaitem.01", damage = 17302 },
+    ["plateIridium"] = { name = "gregtech:gt.metaitem.01", damage = 17084 },
+    ["plateIronMagnetic"] = { name = "gregtech:gt.metaitem.01", damage = 17354 },
+    ["plateIronWood"] = { name = "gregtech:gt.metaitem.01", damage = 17338 },
+    ["plateKanthal"] = { name = "gregtech:gt.metaitem.01", damage = 17312 },
+    ["plateKevlar"] = { name = "gregtech:gt.metaitem.01", damage = 17765 },
+    ["plateKnightmetal"] = { name = "gregtech:gt.metaitem.01", damage = 17362 },
+    ["plateLanthanum"] = { name = "gregtech:gt.metaitem.01", damage = 17064 },
+    ["plateLedox"] = { name = "gregtech:gt.metaitem.01", damage = 17390 },
+    ["plateLithium"] = { name = "gregtech:gt.metaitem.01", damage = 17006 },
+    ["plateLithiumChloride"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10098 },
+    ["plateLivingwood"] = { name = "gregtech:gt.metaitem.01", damage = 17206 },
+    ["plateLongasssuperconductornameforuhvwire"] = { name = "gregtech:gt.metaitem.01", damage = 17985 },
+    ["plateLongasssuperconductornameforuvwire"] = { name = "gregtech:gt.metaitem.01", damage = 17986 },
+    ["plateLumiium"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10101 },
+    ["plateLutetium"] = { name = "gregtech:gt.metaitem.01", damage = 17078 },
+    ["plateMAR-Ce-M200Steel"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10097 },
+    ["plateMAR-M200Steel"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10096 },
+    ["plateMagmatter"] = { name = "gregtech:gt.metaitem.01", damage = 17143 },
+    ["plateMagnalium"] = { name = "gregtech:gt.metaitem.01", damage = 17313 },
+    ["plateMagnesia"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 32237 },
+    ["plateMagnesium"] = { name = "gregtech:gt.metaitem.01", damage = 17018 },
+    ["plateManasteel"] = { name = "gregtech:gt.metaitem.01", damage = 17201 },
+    ["plateManganese"] = { name = "gregtech:gt.metaitem.01", damage = 17031 },
+    ["plateManyullyn"] = { name = "gregtech:gt.metaitem.01", damage = 17386 },
+    ["plateMellion"] = { name = "gregtech:gt.metaitem.01", damage = 17148 },
+    ["plateMelodicAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17404 },
+    ["plateMetastableOganesson"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10111 },
+    ["plateMeteoricIron"] = { name = "gregtech:gt.metaitem.01", damage = 17340 },
+    ["plateMeteoricSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17341 },
+    ["plateMithril"] = { name = "gregtech:gt.metaitem.01", damage = 17331 },
+    ["plateMolybdenum"] = { name = "gregtech:gt.metaitem.01", damage = 17048 },
+    ["plateMu-metal"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 11351 },
+    ["plateMysteriousCrystal"] = { name = "gregtech:gt.metaitem.01", damage = 17398 },
+    ["plateMytryl"] = { name = "gregtech:gt.metaitem.01", damage = 17387 },
+    ["plateNaquadah"] = { name = "gregtech:gt.metaitem.01", damage = 17324 },
+    ["plateNaquadahAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17325 },
+    ["plateNaquadahEnriched"] = { name = "gregtech:gt.metaitem.01", damage = 17326 },
+    ["plateNaquadria"] = { name = "gregtech:gt.metaitem.01", damage = 17327 },
+    ["plateNeodymium"] = { name = "gregtech:gt.metaitem.01", damage = 17067 },
+    ["plateNeodymiumMagnetic"] = { name = "gregtech:gt.metaitem.01", damage = 17356 },
+    ["plateNeutronium"] = { name = "gregtech:gt.metaitem.01", damage = 17129 },
+    ["plateNichrome"] = { name = "gregtech:gt.metaitem.01", damage = 17311 },
+    ["plateNickel"] = { name = "gregtech:gt.metaitem.01", damage = 17034 },
+    ["plateNickelAluminide"] = { name = "gregtech:gt.metaitem.01", damage = 17772 },
+    ["plateNickelZincFerrite"] = { name = "gregtech:gt.metaitem.01", damage = 17613 },
+    ["plateNiobium"] = { name = "gregtech:gt.metaitem.01", damage = 17047 },
+    ["plateNiobiumNitride"] = { name = "gregtech:gt.metaitem.01", damage = 17359 },
+    ["plateNiobiumTitanium"] = { name = "gregtech:gt.metaitem.01", damage = 17360 },
+    ["plateOrichalcum"] = { name = "gregtech:gt.metaitem.01", damage = 17966 },
+    ["plateOriharukon"] = { name = "gregtech:gt.metaitem.01", damage = 17393 },
+    ["plateOsmiridium"] = { name = "gregtech:gt.metaitem.01", damage = 17317 },
+    ["plateOsmium"] = { name = "gregtech:gt.metaitem.01", damage = 17083 },
+    ["platePalladium"] = { name = "gregtech:gt.metaitem.01", damage = 17052 },
+    ["platePentacadmiummagnesiumhexaoxid"] = { name = "gregtech:gt.metaitem.01", damage = 17987 },
+    ["platePermalloy"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 11350 },
+    ["platePigIron"] = { name = "gregtech:gt.metaitem.01", damage = 17307 },
+    ["platePlastic"] = { name = "gregtech:gt.metaitem.01", damage = 17874 },
+    ["platePlatinum"] = { name = "gregtech:gt.metaitem.01", damage = 17085 },
+    ["platePlutonium"] = { name = "gregtech:gt.metaitem.01", damage = 17100 },
+    ["platePlutonium241"] = { name = "gregtech:gt.metaitem.01", damage = 17101 },
+    ["platePolybenzimidazole"] = { name = "gregtech:gt.metaitem.01", damage = 17599 },
+    ["platePolycaprolactam"] = { name = "gregtech:gt.metaitem.01", damage = 17472 },
+    ["platePolyphenyleneSulfide"] = { name = "gregtech:gt.metaitem.01", damage = 17631 },
+    ["platePolystyrene"] = { name = "gregtech:gt.metaitem.01", damage = 17636 },
+    ["platePolytetrafluoroethylene"] = { name = "gregtech:gt.metaitem.01", damage = 17473 },
+    ["platePolyvinylChloride"] = { name = "gregtech:gt.metaitem.01", damage = 17649 },
+    ["platePotassium"] = { name = "gregtech:gt.metaitem.01", damage = 17025 },
+    ["platePraseodymium"] = { name = "gregtech:gt.metaitem.01", damage = 17066 },
+    ["platePreciousMetalsAlloy"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10109 },
+    ["platePromethium"] = { name = "gregtech:gt.metaitem.01", damage = 17068 },
+    ["platePulsatingIron"] = { name = "gregtech:gt.metaitem.01", damage = 17378 },
+    ["plateQuantium"] = { name = "gregtech:gt.metaitem.01", damage = 17391 },
+    ["plateRadoxPoly"] = { name = "gregtech:gt.metaitem.01", damage = 17979 },
+    ["plateRealgar"] = { name = "gregtech:gt.metaitem.01", damage = 17913 },
+    ["plateRedAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17308 },
+    ["plateRedSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17348 },
+    ["plateRedstoneAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17381 },
+    ["plateReinforced"] = { name = "gregtech:gt.metaitem.01", damage = 17383 },
+    ["plateRhodium"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 78 },
+    ["plateRhodium-PlatedPalladium"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 88 },
+    ["plateRockSalt"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 22 },
+    ["plateRoseGold"] = { name = "gregtech:gt.metaitem.01", damage = 17351 },
+    ["plateRubber"] = { name = "gregtech:gt.metaitem.01", damage = 17880 },
+    ["plateRubidium"] = { name = "gregtech:gt.metaitem.01", damage = 17043 },
+    ["plateRubracium"] = { name = "gregtech:gt.metaitem.01", damage = 17488 },
+    ["plateRuridit"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 90 },
+    ["plateRuthenium"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 64 },
+    ["plateSalt"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 20 },
+    ["plateSamarium"] = { name = "gregtech:gt.metaitem.01", damage = 17069 },
+    ["plateSamariumMagnetic"] = { name = "gregtech:gt.metaitem.01", damage = 17399 },
+    ["plateScandium"] = { name = "gregtech:gt.metaitem.01", damage = 17027 },
+    ["plateShadow"] = { name = "gregtech:gt.metaitem.01", damage = 17368 },
+    ["plateShadowIron"] = { name = "gregtech:gt.metaitem.01", damage = 17336 },
+    ["plateShadowSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17337 },
+    ["plateShijima"] = { name = "gregtech:gt.metaitem.01", damage = 17189 },
+    ["plateShirabon"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10112 },
+    ["plateSignalium"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10099 },
+    ["plateSilicon"] = { name = "gregtech:gt.metaitem.01", damage = 17020 },
+    ["plateSiliconNitride"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 11353 },
+    ["plateSiliconSolarGrade"] = { name = "gregtech:gt.metaitem.01", damage = 17856 },
+    ["plateSilicone"] = { name = "gregtech:gt.metaitem.01", damage = 17471 },
+    ["plateSilver"] = { name = "gregtech:gt.metaitem.01", damage = 17054 },
+    ["plateSixPhasedCopper"] = { name = "gregtech:gt.metaitem.01", damage = 17147 },
+    ["plateSolderingAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17314 },
+    ["plateSoularium"] = { name = "gregtech:gt.metaitem.01", damage = 17379 },
+    ["plateSpaceTime"] = { name = "gregtech:gt.metaitem.01", damage = 17588 },
+    ["plateSpodumene"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 21 },
+    ["plateStainlessSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17306 },
+    ["plateSteelMagnetic"] = { name = "gregtech:gt.metaitem.01", damage = 17355 },
+    ["plateSteeleaf"] = { name = "gregtech:gt.metaitem.01", damage = 17339 },
+    ["plateStellarAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17405 },
+    ["plateSterlingSilver"] = { name = "gregtech:gt.metaitem.01", damage = 17350 },
+    ["plateStrontium"] = { name = "gregtech:gt.metaitem.01", damage = 17044 },
+    ["plateStyreneButadieneRubber"] = { name = "gregtech:gt.metaitem.01", damage = 17635 },
+    ["plateSunnarium"] = { name = "gregtech:gt.metaitem.01", damage = 17318 },
+    ["plateSuperconductorUEVBase"] = { name = "gregtech:gt.metaitem.01", damage = 17974 },
+    ["plateSuperconductorUIVBase"] = { name = "gregtech:gt.metaitem.01", damage = 17131 },
+    ["plateSuperconductorUMVBase"] = { name = "gregtech:gt.metaitem.01", damage = 17134 },
+    ["plateTPVAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17576 },
+    ["plateTairitsu"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10106 },
+    ["plateTanmolyiumBeta-C"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10103 },
+    ["plateTantalum"] = { name = "gregtech:gt.metaitem.01", damage = 17080 },
+    ["plateTantalumHafniumCarbide"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 11503 },
+    ["plateTartarite"] = { name = "gregtech:gt.metaitem.01", damage = 17956 },
+    ["plateTellurium"] = { name = "gregtech:gt.metaitem.01", damage = 17059 },
+    ["plateTengamAttuned"] = { name = "gregtech:gt.metaitem.01", damage = 17112 },
+    ["plateTengamPurified"] = { name = "gregtech:gt.metaitem.01", damage = 17111 },
+    ["plateTerbium"] = { name = "gregtech:gt.metaitem.01", damage = 17072 },
+    ["plateTerrasteel"] = { name = "gregtech:gt.metaitem.01", damage = 17202 },
+    ["plateTetraindiumditindibariumtitaniumheptacoppertetrakaidekaoxid"] = { name = "gregtech:gt.metaitem.01", damage = 17991 },
+    ["plateTetranaquadahdiindiumhexaplatiumosminid"] = { name = "gregtech:gt.metaitem.01", damage = 17992 },
+    ["plateThorium"] = { name = "gregtech:gt.metaitem.01", damage = 17096 },
+    ["plateThorium232"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 30 },
+    ["plateThulium"] = { name = "gregtech:gt.metaitem.01", damage = 17076 },
+    ["plateTinAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17363 },
+    ["plateTitanium"] = { name = "gregtech:gt.metaitem.01", damage = 17028 },
+    ["plateTitaniumonabariumdecacoppereikosaoxid"] = { name = "gregtech:gt.metaitem.01", damage = 17988 },
+    ["plateTranscendentMetal"] = { name = "gregtech:gt.metaitem.01", damage = 17581 },
+    ["plateTrinium"] = { name = "gregtech:gt.metaitem.01", damage = 17868 },
+    ["plateTritanium"] = { name = "gregtech:gt.metaitem.01", damage = 17329 },
+    ["plateTungsten"] = { name = "gregtech:gt.metaitem.01", damage = 17081 },
+    ["plateTungstenCarbide"] = { name = "gregtech:gt.metaitem.01", damage = 17370 },
+    ["plateTungstenSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17316 },
+    ["plateUltimet"] = { name = "gregtech:gt.metaitem.01", damage = 17344 },
+    ["plateUniversium"] = { name = "gregtech:gt.metaitem.01", damage = 17139 },
+    ["plateUranium"] = { name = "gregtech:gt.metaitem.01", damage = 17098 },
+    ["plateUranium235"] = { name = "gregtech:gt.metaitem.01", damage = 17097 },
+    ["plateUraniumtriplatinid"] = { name = "gregtech:gt.metaitem.01", damage = 17989 },
+    ["plateVanadium"] = { name = "gregtech:gt.metaitem.01", damage = 17029 },
+    ["plateVanadiumGallium"] = { name = "gregtech:gt.metaitem.01", damage = 17357 },
+    ["plateVanadiumSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17371 },
+    ["plateVanadiumtriindinid"] = { name = "gregtech:gt.metaitem.01", damage = 17990 },
+    ["plateVibrantAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17367 },
+    ["plateVinteum"] = { name = "gregtech:gt.metaitem.01", damage = 17529 },
+    ["plateVividAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17408 },
+    ["plateVoid"] = { name = "gregtech:gt.metaitem.01", damage = 17970 },
+    ["plateVulcanite"] = { name = "gregtech:gt.metaitem.01", damage = 17489 },
+    ["plateVyroxeres"] = { name = "gregtech:gt.metaitem.01", damage = 17951 },
+    ["plateWhiteDwarfMatter"] = { name = "gregtech:gt.metaitem.01", damage = 17585 },
+    ["plateWood"] = { name = "gregtech:gt.metaitem.01", damage = 17809 },
+    ["plateWoodSealed"] = { name = "gregtech:gt.metaitem.01", damage = 17889 },
+    ["plateYtterbium"] = { name = "gregtech:gt.metaitem.01", damage = 17077 },
+    ["plateYttrium"] = { name = "gregtech:gt.metaitem.01", damage = 17045 },
+    ["plateYttriumBariumCuprate"] = { name = "gregtech:gt.metaitem.01", damage = 17358 },
+    ["plateZinc"] = { name = "gregtech:gt.metaitem.01", damage = 17036 },
+    ["plateZircaloy-2"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10083 },
+    ["plateZircaloy-4"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10082 },
+    ["plateZirconium"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 3 },
+    ["plateZn-ThAlloy"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10053 },
+    ["plateprismaticnaquadah"] = { name = "gregtech:gt.metaitem.01", damage = 17163 },
+}
+local SPECIAL_PLATES = {
+    ["minecraft:gold_ingot:0"] = { name = "gregtech:gt.metaitem.01", damage = 17086 },
+    ["minecraft:iron_ingot:0"] = { name = "gregtech:gt.metaitem.01", damage = 17032 },
+}
 local function guessPlate(e)
     local name = tostring(e.name or "")
     local dmg = tonumber(e.damage) or 0
-    local plateName = name:gsub("[Ii]ngot", "plate")
+    local sp = SPECIAL_PLATES[name .. ":" .. tostring(dmg)]
+    if sp then
+        return { name = sp.name, damage = sp.damage }
+    end
+    local plateName = name:gsub("Ingot", "Plate")
+    if plateName == name then
+        plateName = name:gsub("ingot", "plate")
+    end
     if plateName ~= name then
         return { name = plateName, damage = dmg }
     end
@@ -4294,6 +5470,26 @@ local function guessPlate(e)
     end
     if dmg >= 11000 and dmg < 12000 then
         return { name = name, damage = dmg + 6000 }
+    end
+    return nil
+end
+local function stripIngotSuffix(lb)
+    for _, suf in ipairs({ "锭", "条", " Ingot", " Stick" }) do
+        if endsWith(lb, suf) then return lb:sub(1, #lb - #suf) end
+    end
+    return lb
+end
+local function findPlate(e, plates)
+    local lb = labelOf(e)
+    local mat = stripIngotSuffix(lb)
+    local p = plates[mat]
+    if p then return p end
+    p = guessPlate(e)
+    if p then return p end
+    local od = tostring(e.oreDict or "")
+    if od:sub(1, 5) == "ingot" then
+        local want = "plate" .. od:sub(6)
+        if PLATE_OREDICT[want] then return PLATE_OREDICT[want] end
     end
     return nil
 end
@@ -4340,7 +5536,7 @@ function M.run(ctx, args)
         local pat = item.pat
         local hasFoil = false
         for _, e in pairs(pat.outputs or {}) do
-            if endsWith(labelOf(e), "箔") then
+            if isFoil(e) then
                 hasFoil = true
                 break
             end
@@ -4348,10 +5544,10 @@ function M.run(ctx, args)
         if hasFoil then
             local changed = 0
             for idx, e in pairs(pat.inputs or {}) do
-                local lb = labelOf(e)
-                if endsWith(lb, "锭") then
-                    local mat = lb:sub(1, #lb - #"锭")
-                    local plate = plates[mat] or guessPlate(e)
+                if isIngot(e) then
+                    local lb = labelOf(e)
+                    local mat = stripIngotSuffix(lb)
+                    local plate = findPlate(e, plates)
                     if plate then
                         local ok, err = pcall(item.iface.setInterfacePatternInput, item.slot, idx,
                             { name = plate.name, damage = plate.damage, size = e.size }, "item")
@@ -4841,7 +6037,31 @@ local function doConfirm(question, yesHint, noHint)
 end
 local COLS = 2
 local CARD_H = 5
-local UPDATE_URL = "https://gist.githubusercontent.com/kAGuyAk/45f36eeca31fb2fc536a000d5d9d3a80/raw/gistfile1.txt"
+local UPDATE_URLS = {
+    "https://gist.githubusercontent.com/kAGuyAk/45f36eeca31fb2fc536a000d5d9d3a80/raw/gistfile1.txt",
+    "https://raw.githubusercontent.com/gist/kAGuyAk/45f36eeca31fb2fc536a000d5d9d3a80/raw/gistfile1.txt",
+}
+local function fetchToolbox(net)
+    for _, base in ipairs(UPDATE_URLS) do
+        local ok, data = pcall(function()
+            local url = base .. "?_=" .. tostring(os.time())
+            local handle = net.request(url)
+            if not handle then return nil end
+            local chunks = {}
+            while true do
+                local chunk = handle.read(8192)
+                if not chunk then break end
+                chunks[#chunks + 1] = chunk
+            end
+            pcall(function() handle.close() end)
+            return table.concat(chunks)
+        end)
+        if ok and type(data) == "string" and #data >= 10000 then
+            return data
+        end
+    end
+    return nil
+end
 local function doUpdate()
     local addr
     for a in component.list("internet") do
@@ -4852,20 +6072,8 @@ local function doUpdate()
         return nil, "需要因特网卡"
     end
     local net = component.proxy(addr)
-    local ok, data = pcall(function()
-        local url = UPDATE_URL .. "?_=" .. tostring(os.time())
-        local handle = net.request(url)
-        if not handle then return nil end
-        local chunks = {}
-        while true do
-            local chunk = handle.read(8192)
-            if not chunk then break end
-            chunks[#chunks + 1] = chunk
-        end
-        pcall(function() handle.close() end)
-        return table.concat(chunks)
-    end)
-    if not ok or type(data) ~= "string" or #data < 10000 then
+    local data = fetchToolbox(net)
+    if type(data) ~= "string" or #data < 10000 then
         return nil, "下载失败（检查网络）"
     end
     local newVer = data:match('local VERSION = "([^"]+)"')
@@ -5204,9 +6412,20 @@ local function printList(tools, bad)
         end
     end
 end
+local function loadShared()
+    local ok, data = pcall(function()
+        local chunk = loadfile(TOOL_DIR .. "/_shared.lua")
+        if not chunk then return nil end
+        return chunk()
+    end)
+    if ok and type(data) == "table" then
+        GT_SHARED = data
+    end
+end
 local argv = { ... }
 local cmd = argv[1]
 local booted, nBoot = bootstrapTools()
+loadShared()
 local tools, bad, dirErr = loadTools()
 if booted and nBoot > 0 then
     print(string.format("首次运行：已自动补齐 %d 个工具文件到 %s", nBoot, TOOL_DIR))
