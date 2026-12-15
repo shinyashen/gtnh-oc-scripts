@@ -3,7 +3,7 @@ local fs = require("filesystem")
 local term = require("term")
 local event = require("event")
 local TOOL_DIR = "/home/tools"
-local VERSION = "1206-7eefce"
+local VERSION = "1213-4c41e8"
 local W, H = 80, 25
 local gpu = component.gpu
 if gpu then
@@ -1023,6 +1023,11 @@ local function materialFromLabel(lb)
         if mat == "" then return nil end
         local en = EN_FLUID[mat]
         if en then return en end
+        local mat2 = mat:gsub("-", "")
+        if mat2 ~= mat then
+            local en2 = EN_FLUID[mat2]
+            if en2 then return en2 end
+        end
         return "molten." .. mat
     end
     if lb:sub(-3) == "锭" then
@@ -1781,6 +1786,11 @@ local function matchShape(label)
     if has("Turbine Blade") then return { key = "Turbine Blade", l = 864, cn = "涡轮扇叶" } end
     if has("Drill Tip") then return { key = "Drill Tip", l = 576, cn = "钻头" } end
     if has("Drill Head") then return { key = "Drill Head", l = 576, cn = "钻头" } end
+    if has("微型") and has("管道") then return { key = "Tiny Pipe", l = 72, cn = "微型管道" } end
+    if has("小型") and has("管道") then return { key = "Small Pipe", l = 144, cn = "小型管道" } end
+    if has("巨型") and has("管道") then return { key = "Huge Pipe", l = 1728, cn = "巨型管道" } end
+    if has("大型") and has("管道") then return { key = "Large Pipe", l = 864, cn = "大型管道" } end
+    if has("小型") and has("齿轮") then return { key = "Small Gear", l = 144, cn = "小型齿轮" } end
     if has("微型管道") then return { key = "Tiny Pipe", l = 72, cn = "微型管道" } end
     if has("小型管道") then return { key = "Small Pipe", l = 144, cn = "小型管道" } end
     if has("巨型管道") then return { key = "Huge Pipe", l = 1728, cn = "巨型管道" } end
@@ -1836,21 +1846,25 @@ local function materialOf(label)
     local m = label
     m = m:gsub("^Tiny%s+", ""):gsub("^Small%s+", ""):gsub("^Large%s+", "")
     m = m:gsub("^Huge%s+", ""):gsub("^Medium%s+", ""):gsub("^Long%s+", "")
+    m = m:gsub("^Quadruple%s+", ""):gsub("^Nonuple%s+", ""):gsub("^Restrictive%s+", "")
     m = m:gsub("^Hot%s+", "")
     for _, w in ipairs(SHAPE_WORDS) do
         m = m:gsub("%s*" .. w .. "$", "")
     end
     m = m:gsub("^热", "")
+    m = m:gsub("^微型", ""):gsub("^小型", ""):gsub("^大型", ""):gsub("^巨型", "")
+    m = m:gsub("^四联", ""):gsub("^九联", ""):gsub("^低优先", "")
     for _, w in ipairs(CN_SHAPES) do
         if #m >= #w and m:sub(-#w) == w then
             m = m:sub(1, #m - #w)
             break
         end
     end
+    m = m:gsub("流体$", ""):gsub("物品$", "")
     m = m:gsub("^Block%s+of%s+", "")
     m = m:gsub("^Block%s+", "")
     m = m:gsub("^of%s+", "")
-    m = m:gsub("%s*Fluid$", "")
+    m = m:gsub("%s*Fluid$", ""):gsub("%s*Item$", "")
     m = m:gsub("^%s+", ""):gsub("%s+$", "")
     if m == "" then return nil, nil end
     return CN_MATERIAL[m] or m, m
@@ -1920,6 +1934,12 @@ local function fluidCandidates(mat)
     local en = EN_FLUID[tostring(mat):lower():gsub("%s+", "")]
     if en then
         out[#out + 1] = en
+        return out
+    end
+    local mat2 = tostring(mat):lower():gsub("%s+", ""):gsub("-", "")
+    local en2 = EN_FLUID[mat2]
+    if en2 then
+        out[#out + 1] = en2
         return out
     end
     local key = mat:lower():gsub("[^%w]", "")
@@ -4176,42 +4196,53 @@ local function genNAC(idx, renameTo)
     end
     return { { tag = r.name, outs = outs, ins = ins } }
 end
-local function genPlasma()
+local PLASMA_EXCEPT = {
+    nitrogen = true, radon = true, helium = true,
+    celestialtungsten = true,
+    calcium = true, sulfur = true, iron = true, americium = true,
+    zinc = true, silver = true, nickel = true, tin = true,
+    niobium = true, titanium = true,
+}
+local function genPlasma(exceptSome)
     local list = {}
     for _, e in ipairs(ELEMENTS) do
-        if e.kind == "gas" then
-            list[#list + 1] = {
-                tag = e.cn .. " 气体→等离子",
-                outs = { fluid("plasma." .. e.en, 500) },
-                ins = { fluid(e.en, 500) },
-            }
-        elseif MOLTEN[e.en] then
-            list[#list + 1] = {
-                tag = e.cn .. " 熔融→等离子",
-                outs = { plasmaOf(e, 144) },
-                ins = { fluid(moltenName(e.en), 144) },
-            }
-        else
-            list[#list + 1] = {
-                tag = e.cn .. " 粉→等离子",
-                outs = { plasmaOf(e, 144) },
-                ins = { powderOf(e) },
-            }
+        if not (exceptSome and PLASMA_EXCEPT[e.en]) then
+            if e.kind == "gas" then
+                list[#list + 1] = {
+                    tag = e.cn .. " 气体→等离子",
+                    outs = { fluid("plasma." .. e.en, 500) },
+                    ins = { fluid(e.en, 500) },
+                }
+            elseif MOLTEN[e.en] then
+                list[#list + 1] = {
+                    tag = e.cn .. " 熔融→等离子",
+                    outs = { plasmaOf(e, 144) },
+                    ins = { fluid(moltenName(e.en), 144) },
+                }
+            else
+                list[#list + 1] = {
+                    tag = e.cn .. " 粉→等离子",
+                    outs = { plasmaOf(e, 144) },
+                    ins = { powderOf(e) },
+                }
+            end
         end
     end
     for _, e in ipairs(CI_ITEMS) do
-        if MOLTEN[e.en] then
-            list[#list + 1] = {
-                tag = e.cn .. " 熔融→等离子（磁物质）",
-                outs = { fluid(e.plasma, 144) },
-                ins = { fluid(moltenName(e.en), 144) },
-            }
-        else
-            list[#list + 1] = {
-                tag = e.cn .. " 粉→等离子（磁物质）",
-                outs = { fluid(e.plasma, 144) },
-                ins = { powderOf(e) },
-            }
+        if not (exceptSome and PLASMA_EXCEPT[e.en]) then
+            if MOLTEN[e.en] then
+                list[#list + 1] = {
+                    tag = e.cn .. " 熔融→等离子（磁物质）",
+                    outs = { fluid(e.plasma, 144) },
+                    ins = { fluid(moltenName(e.en), 144) },
+                }
+            else
+                list[#list + 1] = {
+                    tag = e.cn .. " 粉→等离子（磁物质）",
+                    outs = { fluid(e.plasma, 144) },
+                    ins = { powderOf(e) },
+                }
+            end
         end
     end
     return list
@@ -4500,7 +4531,10 @@ function M.run(ctx, args)
             local list
             local pick
             if not list and cat == "plasma" then
-                pick = "plasma:x"
+                pick = menu(ctx, {
+                    { label = "生成全部等离子样板", desc = "94 个（80 种元素 + 14 种磁物质）", value = "plasma:all" },
+                    { label = "除去有其他来源的等离子样板", desc = "80 个（跳过氮/氡/氦/天体钨/钙/硫/铁/镅/锌/银/镍/锡/铌/钛）", value = "plasma:except" },
+                }, "样板生成 / 神锻等离子", "Q 返回上一层")
             elseif cat == "eternal" then
                 pick = menu(ctx, {
                     { label = "中子态素压缩机", desc = "63 个方块 → 奇点样板", value = "eternal:singularity" },
@@ -4589,7 +4623,7 @@ function M.run(ctx, args)
                         end
                     end
                 elseif group == "plasma" then
-                    list = genPlasma()
+                    list = genPlasma(key == "except")
                 elseif group == "eternal" then
                     if key == "singularity" then
                         list = genEternal()
@@ -5593,6 +5627,156 @@ function M.run(ctx, args)
 end
 return M
 ]====],
+    ["/home/tools/clear-explosives.lua"] = [====[
+local component = require("component")
+local M = {
+    id = "clear-explosives",
+    name = "清除聚爆输入炸药",
+    group = "AE2 样板",
+    order = 55,
+    desc = "清掉样板输入里的工业TNT、炸药、TNT、火药桶",
+}
+local EXPLOSIVES = {
+    ["IC2:blockITNT"] = true,
+    ["IC2:itemDynamite"] = true,
+    ["minecraft:tnt"] = true,
+}
+local function isExplosive(e)
+    if not e then return false end
+    local nm = tostring(e.name or "")
+    if EXPLOSIVES[nm] then return true end
+    if nm == "gregtech:gt.blockreinforced" and (tonumber(e.damage) or 0) == 5 then
+        return true
+    end
+    return false
+end
+local function findIface()
+    for addr in component.list("fluid_interface") do
+        return component.proxy(addr)
+    end
+    for addr in component.list("me_interface") do
+        return component.proxy(addr)
+    end
+    return nil
+end
+local function listPatterns(iface)
+    local out = {}
+    for slot = 1, 36 do
+        local ok, p = pcall(iface.getInterfacePattern, slot)
+        if ok and p then
+            out[#out + 1] = { slot = slot, pat = p }
+        end
+    end
+    return out
+end
+function M.run(ctx, args)
+    local iface = findIface()
+    if not iface then
+        if ctx.select then
+            ctx.select({ { label = "知道了", value = 1 } }, {
+                title = "找不到ME接口",
+                footer = "检查适配器是否紧贴方块",
+            })
+        else
+            ctx.write("找不到ME接口")
+        end
+        return false
+    end
+    local patterns = listPatterns(iface)
+    if #patterns == 0 then
+        if ctx.select then
+            ctx.select({ { label = "知道了", value = 1 } }, {
+                title = "接口里没有样板", footer = "先把样板插进接口",
+            })
+        else
+            ctx.write("接口里没有样板")
+        end
+        return false
+    end
+    local hits = {}
+    local total, nPat = 0, 0
+    for _, item in ipairs(patterns) do
+        local idxs = {}
+        for idx, e in pairs(item.pat.inputs or {}) do
+            if isExplosive(e) then
+                idxs[#idxs + 1] = idx
+                total = total + 1
+            end
+        end
+        if #idxs > 0 then
+            table.sort(idxs, function(a, b) return a > b end)
+            hits[item.slot] = idxs
+            nPat = nPat + 1
+        end
+        os.sleep(0)
+    end
+    if total == 0 then
+        ctx.clear()
+        ctx.write("没有找到炸药")
+        ctx.write(string.rep("-", 50))
+        ctx.write("扫描了 " .. #patterns .. " 个样板，输入里没有：")
+        ctx.write("  工业TNT  IC2:blockITNT")
+        ctx.write("  炸药     IC2:itemDynamite")
+        ctx.write("  TNT      minecraft:tnt")
+        ctx.write("  火药桶   gregtech:gt.blockreinforced:5")
+        if ctx.select then
+            ctx.select({ { label = "好了", value = 1 } }, {
+                title = "没有找到炸药", footer = "回到主菜单",
+            })
+        end
+        return true
+    end
+    if ctx.select then
+        local go = ctx.select({
+            { label = "开始清除", desc = string.format("从 %d 个样板里清掉 %d 项", nPat, total), value = 1 },
+            { label = "取消", desc = "什么都不做", value = 2 },
+        }, {
+            title = string.format("找到 %d 项炸药（%d 个样板）", total, nPat),
+            footer = "确认后立即清除，不可撤销",
+        })
+        if go ~= 1 then
+            return true
+        end
+    end
+    local okCount, failCount = 0, 0
+    ctx.clear()
+    ctx.write("清除聚爆输入炸药")
+    ctx.write(string.rep("-", 50))
+    ctx.write(string.format("共 %d 个样板，其中 %d 个含炸药", #patterns, nPat))
+    ctx.write("")
+    for _, item in ipairs(patterns) do
+        local idxs = hits[item.slot]
+        if idxs then
+            for _, idx in ipairs(idxs) do
+                local pok, ok = pcall(iface.clearInterfacePatternInput, item.slot, idx)
+                if pok and ok then
+                    okCount = okCount + 1
+                else
+                    failCount = failCount + 1
+                end
+            end
+            ctx.write(string.format("槽 %d: 清除 %d 项", item.slot, #idxs))
+        end
+        os.sleep(0)
+    end
+    ctx.write("")
+    ctx.write(string.format("完成：清除 %d 项，失败 %d 项", okCount, failCount))
+    if ctx.select then
+        local again = ctx.select({
+            { label = "继续", desc = "重新扫描再跑一遍", value = 1 },
+            { label = "好了", desc = "回到主菜单", value = 2 },
+        }, {
+            title = string.format("清除聚爆输入炸药：清除 %d / 失败 %d", okCount, failCount),
+            footer = "可以再去游戏里看看样板",
+        })
+        if again == 1 then
+            return M.run(ctx, args)
+        end
+    end
+    return failCount == 0
+end
+return M
+]====],
     ["/home/tools/_template.lua"] = [====[
 local M = {
     id = "my-tool",              -- 命令用的短名，和文件名一致最省事
@@ -6041,26 +6225,93 @@ local UPDATE_URLS = {
     "https://gist.githubusercontent.com/kAGuyAk/45f36eeca31fb2fc536a000d5d9d3a80/raw/gistfile1.txt",
     "https://raw.githubusercontent.com/gist/kAGuyAk/45f36eeca31fb2fc536a000d5d9d3a80/raw/gistfile1.txt",
 }
-local function fetchToolbox(net)
+local function updateStatus(line1, line2, line3)
+    term.setCursorBlink(false)
+    term.clear()
+    useBg("canvas")
+    useFg("accent")
+    term.setCursor(1, 1)
+    term.write(line1 or "")
+    if line2 then
+        term.setCursor(1, 2)
+        useFg("text")
+        term.write(line2)
+    end
+    if line3 then
+        term.setCursor(1, 3)
+        useFg("muted")
+        term.write(line3)
+    end
+end
+local function openUpdateStream(net)
     for _, base in ipairs(UPDATE_URLS) do
-        local ok, data = pcall(function()
+        local ok, handle = pcall(function()
             local url = base .. "?_=" .. tostring(os.time())
-            local handle = net.request(url)
-            if not handle then return nil end
-            local chunks = {}
-            while true do
-                local chunk = handle.read(8192)
-                if not chunk then break end
-                chunks[#chunks + 1] = chunk
-            end
-            pcall(function() handle.close() end)
-            return table.concat(chunks)
+            return net.request(url)
         end)
-        if ok and type(data) == "string" and #data >= 10000 then
-            return data
+        if ok and handle then
+            return handle
         end
     end
     return nil
+end
+local function sizeOf(handle)
+    local okH, headers = pcall(function() return handle.response() end)
+    if okH and type(headers) == "table" then
+        for k, v in pairs(headers) do
+            if tostring(k):lower() == "content-length" then
+                return tonumber(v)
+            end
+        end
+    end
+    return nil
+end
+local function pollCancelKey()
+    local okE, e = pcall(function() return { event.pull(0) } end)
+    if not okE or not e or not e[1] then return false end
+    if e[1] == "key_down" then
+        local ch, code = e[3], e[4]
+        if ch == 113 or ch == 81 or code == 1 then return true end
+    end
+    return false
+end
+local function confirmNewVersion(newVer)
+    term.setCursorBlink(false)
+    term.clear()
+    useBg("canvas")
+    useFg("accent")
+    term.setCursor(1, 1)
+    term.write("发现新版本 " .. newVer)
+    useFg("text")
+    term.setCursor(1, 2)
+    term.write("当前版本 " .. VERSION)
+    local hits = {}
+    local y = 4
+    local x = 3
+    local t1 = " [更新] "
+    put(x, y, t1, "accent", "surface")
+    hits[#hits + 1] = { x1 = x, x2 = x + ulen(t1) - 1, y1 = y, y2 = y, ok = true }
+    x = x + ulen(t1) + 4
+    local t2 = " [取消] "
+    put(x, y, t2, "warn", "surface")
+    hits[#hits + 1] = { x1 = x, x2 = x + ulen(t2) - 1, y1 = y, y2 = y, ok = false }
+    put(1, y + 2, "鼠标点按钮，或按 Y 更新 / N 取消", "muted", "canvas")
+    while true do
+        local e = { event.pull() }
+        local name = e[1]
+        if name == "key_down" then
+            local ch, code = e[3], e[4]
+            if ch == 121 or ch == 89 then return true end
+            if ch == 110 or ch == 78 or ch == 113 or ch == 81 or code == 1 then return false end
+        elseif name == "touch" then
+            local a, b = e[3], e[4]
+            for _, h in ipairs(hits) do
+                if b >= h.y1 and b <= h.y2 and a >= h.x1 and a <= h.x2 then
+                    return h.ok
+                end
+            end
+        end
+    end
 end
 local function doUpdate()
     local addr
@@ -6072,40 +6323,95 @@ local function doUpdate()
         return nil, "需要因特网卡"
     end
     local net = component.proxy(addr)
-    local data = fetchToolbox(net)
-    if type(data) ~= "string" or #data < 10000 then
+    updateStatus("正在更新工具箱", "连接服务器…", "按 Q 可取消更新")
+    local handle = openUpdateStream(net)
+    if not handle then
+        updateStatus("更新失败", "下载失败（检查网络）", "")
         return nil, "下载失败（检查网络）"
     end
-    local newVer = data:match('local VERSION = "([^"]+)"')
+    local chunks = {}
+    local total = 0
+    while total < 8192 do
+        local chunk = handle.read(8192)
+        if not chunk then break end
+        chunks[#chunks + 1] = chunk
+        total = total + #chunk
+    end
+    local head = table.concat(chunks)
+    pcall(function() handle.close() end)
+    local newVer = head:match('local VERSION = "([^"]+)"')
     if not newVer then
+        updateStatus("更新失败", "下载内容不是工具箱", "")
         return nil, "下载内容不是工具箱"
     end
     if newVer == VERSION then
+        updateStatus("更新完成", "已是最新：" .. newVer, "")
         return newVer, "已是最新"
     end
+    if not confirmNewVersion(newVer) then
+        updateStatus("已取消更新", "没有改动任何文件", "")
+        return nil, "已取消"
+    end
+    updateStatus("正在更新工具箱", "下载中…", "按 Q 可取消更新")
+    local h2 = openUpdateStream(net)
+    if not h2 then
+        updateStatus("更新失败", "下载失败（检查网络）", "")
+        return nil, "下载失败（检查网络）"
+    end
+    local size = sizeOf(h2)
+    local all = {}
+    local got = 0
+    while true do
+        local chunk = h2.read(8192)
+        if not chunk then break end
+        all[#all + 1] = chunk
+        got = got + #chunk
+        local kb = math.floor(got / 1024)
+        local sizeTxt = size and string.format(" / %d KB", math.floor(size / 1024)) or ""
+        updateStatus("正在更新工具箱",
+            string.format("已下载 %d KB%s", kb, sizeTxt),
+            "按 Q 可取消更新")
+        if pollCancelKey() then
+            pcall(function() h2.close() end)
+            updateStatus("已取消更新", "没有改动任何文件", "")
+            return nil, "已取消"
+        end
+    end
+    pcall(function() h2.close() end)
+    local data = table.concat(all)
+    if #data < 10000 then
+        updateStatus("更新失败", "下载失败（检查网络）", "")
+        return nil, "下载失败（检查网络）"
+    end
+    updateStatus("正在更新工具箱", "写入文件…", "")
     local path = "/home/toolbox"
     local tmp = path .. ".new"
     local f = io.open(tmp, "w")
     if not f then
+        updateStatus("更新失败", "写文件失败", "")
         return nil, "写文件失败"
     end
     f:write(data)
     f:close()
     local rf = io.open(tmp, "r")
     if not rf then
+        updateStatus("更新失败", "写文件失败", "")
         return nil, "写文件失败"
     end
     local check = rf:read(200)
     rf:close()
     if not check or not check:find("local VERSION") then
         os.remove(tmp)
+        updateStatus("更新失败", "写入校验失败", "")
         return nil, "写入校验失败"
     end
     os.remove(path)
     local rok = os.rename(tmp, path)
     if not rok then
+        updateStatus("更新失败", "替换失败", "")
         return nil, "替换失败"
     end
+    updateStatus("更新完成", "已更新到 " .. newVer, "输入 toolbox 重新运行")
     return newVer, nil
 end
 local function drawMenu(tools, bad, sel, scroll, status)
@@ -6262,7 +6568,11 @@ local function runMenu(tools, bad)
                             status = "已更新到 " .. ver .. "，输入 toolbox 重新运行"
                         end
                     else
-                        status = "更新失败：" .. tostring(msg)
+                        if msg == "已取消" then
+                            status = "已取消更新"
+                        else
+                            status = "更新失败：" .. tostring(msg)
+                        end
                     end
                 elseif act.kind == "quit" then
                     term.clear()
