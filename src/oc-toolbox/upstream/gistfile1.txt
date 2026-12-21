@@ -3,7 +3,7 @@ local fs = require("filesystem")
 local term = require("term")
 local event = require("event")
 local TOOL_DIR = "/home/tools"
-local VERSION = "1213-4c41e8"
+local VERSION = "1221-b2f7e0"
 local W, H = 80, 25
 local gpu = component.gpu
 if gpu then
@@ -461,6 +461,111 @@ return {
         ["zircaloy2"] = "molten.zircaloy-2",
         ["zircaloy4"] = "molten.zircaloy-4",
         ["znthalloy"] = "molten.zn-th alloy",
+        ["abyssalalloy"] = "molten.abyssalalloy",
+        ["advancednitinol"] = "molten.advancednitinol",
+        ["aluminiumbrass"] = "molten.aluminiumbrass",
+        ["ammoniumbifluoride"] = "molten.ammoniumbifluoride",
+        ["ancientgranite"] = "molten.ancientgranite",
+        ["arcanite"] = "molten.arcanite",
+        ["arceusalloy2b"] = "molten.arceusalloy2b",
+        ["artherium-sn"] = "molten.artherium-sn",
+        ["asbestos"] = "molten.chrysotile",
+        ["astraltitanium"] = "molten.astraltitanium",
+        ["babbitalloy"] = "molten.babbitalloy",
+        ["berylliumfluoride"] = "molten.berylliumfluoride",
+        ["berylliumhydroxide"] = "molten.berylliumhydroxide",
+        ["blackmetal"] = "molten.blackmetal",
+        ["blacktitanium"] = "molten.blacktitanium",
+        ["bloodsteel"] = "molten.bloodsteel",
+        ["botmium"] = "molten.botmium",
+        ["celestialtungsten"] = "molten.celestialtungsten",
+        ["cerium-dopedlutetiumaluminiumoxygenblend"] = "molten.cerium-doped lutetium aluminium oxygen blend",
+        ["chromaticglass"] = "molten.chromaticglass",
+        ["cinobitea243"] = "molten.cinobitea243",
+        ["curium"] = "molten.curium",
+        ["dragonblood"] = "molten.dragonblood",
+        ["eglinsteel"] = "molten.eglinsteel",
+        ["energycrystal"] = "molten.energycrystal",
+        ["fermium"] = "molten.fermium",
+        ["flerovium_gt5u"] = "molten.flerovium_gt5u",
+        ["germanium"] = "molten.germanium",
+        ["graniteblack"] = "molten.graniteblack",
+        ["granitered"] = "molten.granitered",
+        ["grisium"] = "molten.grisium",
+        ["hastelloy-c276"] = "molten.hastelloyc276",
+        ["hastelloy-n"] = "molten.hastelloyn",
+        ["hastelloy-w"] = "molten.hastelloyw",
+        ["hastelloy-x"] = "molten.hastelloyx",
+        ["helicopter"] = "molten.helicopter",
+        ["hs188-a"] = "molten.hs188a",
+        ["hypogen"] = "molten.hypogen",
+        ["incoloy-020"] = "molten.incoloy020",
+        ["incoloy-903"] = "molten.incoloy-903",
+        ["incoloy-ds"] = "molten.incoloyds",
+        ["incoloy-ma956"] = "molten.incoloyma956",
+        ["inconel-625"] = "molten.inconel625",
+        ["inconel-690"] = "molten.inconel690",
+        ["inconel-792"] = "molten.inconel792",
+        ["indalloy140"] = "molten.indalloy140",
+        ["iodine"] = "molten.iodine",
+        ["lafiumcompound"] = "molten.lafiumcompound",
+        ["laurenium"] = "molten.laurenium",
+        ["lftrfuel1"] = "molten.lftrfuel1",
+        ["lftrfuel2"] = "molten.lftrfuel2",
+        ["lftrfuel3"] = "molten.lftrfuel3",
+        ["lithium7"] = "molten.lithium7",
+        ["lithiumfluoride"] = "molten.lithiumfluoride",
+        ["lumium"] = "molten.lumiium",
+        ["mar-ce-m200steel"] = "molten.mar-ce-m200 steel",
+        ["mar-m200steel"] = "molten.mar-m200 steel",
+        ["maragingsteel250"] = "molten.maragingsteel250",
+        ["maragingsteel300"] = "molten.maragingsteel300",
+        ["maragingsteel350"] = "molten.maragingsteel350",
+        ["neptunium"] = "molten.neptunium",
+        ["niobiumcarbide"] = "molten.niobiumcarbide",
+        ["nitinol60"] = "molten.nitinol60",
+        ["octiron"] = "molten.octiron",
+        ["pikyonium64b"] = "molten.pikyonium64b",
+        ["plutonium-238"] = "molten.plutonium238",
+        ["polonium"] = "molten.polonium",
+        ["protactinium"] = "molten.protactinium",
+        ["quantum"] = "molten.quantum",
+        ["radium"] = "molten.radium",
+        ["rhenium"] = "molten.rhenium",
+        ["rhodium-platedpalladium"] = "molten.rhodium-plated palladium",
+        ["rhugnor"] = "molten.rhugnor",
+        ["runite"] = "molten.runite",
+        ["samarium(iii)-chloride"] = "molten.samarium(iii)-chloride",
+        ["selenium"] = "molten.selenium",
+        ["signalum"] = "molten.signalium",
+        ["siliconcarbide"] = "molten.siliconcarbide",
+        ["staballoy"] = "molten.staballoy",
+        ["stellite"] = "molten.stellite",
+        ["talonite"] = "molten.talonite",
+        ["tanmolyiumbeta-c"] = "molten.tanmolyium beta-c",
+        ["tantalloy-60"] = "molten.tantalloy60",
+        ["tantalloy-61"] = "molten.tantalloy61",
+        ["tantalumcarbide"] = "molten.tantalumcarbide",
+        ["technetium"] = "molten.technetium",
+        ["thallium"] = "molten.thallium",
+        ["thoriumhexafluoride"] = "molten.thoriumhexafluoride",
+        ["thoriumtetrafluoride"] = "molten.thoriumtetrafluoride",
+        ["titansteel"] = "molten.titansteel",
+        ["triniumnaquadahalloy"] = "molten.triniumnaquadahalloy",
+        ["triniumnaquadahcarbonite"] = "molten.triniumnaquadahcarbonite",
+        ["triniumtitaniumalloy"] = "molten.triniumtitaniumalloy",
+        ["tumbaga"] = "molten.tumbaga",
+        ["tungstentitaniumcarbide"] = "molten.tungstentitaniumcarbide",
+        ["uranium232"] = "molten.uranium232",
+        ["uranium233"] = "molten.uranium233",
+        ["uraniumhexafluoride"] = "molten.uraniumhexafluoride",
+        ["uraniumtetrafluoride"] = "molten.uraniumtetrafluoride",
+        ["watertightsteel"] = "molten.watertightsteel",
+        ["zeron-100"] = "molten.zeron100",
+        ["zircaloy-2"] = "molten.zircaloy-2",
+        ["zircaloy-4"] = "molten.zircaloy-4",
+        ["zirconiumcarbide"] = "molten.zirconiumcarbide",
+        ["zn-thalloy"] = "molten.zn-th alloy",
     },
     cn_material = {
         ["玄钢"] = "darksteel",
@@ -1950,7 +2055,25 @@ local function fluidCandidates(mat)
     local b = mat:lower():gsub("%s+", "")
     out[#out + 1] = "molten." .. a
     if b ~= a then out[#out + 1] = "molten." .. b end
+    local c = mat:lower():gsub("[%s%-]", "")
+    if c ~= b and c ~= a then out[#out + 1] = "molten." .. c end
     return out
+end
+local INPUT_ALIASES = {
+    ["fierysteel"] = { "Fiery Ingot" },
+    ["elvenelementium"] = { "Elementium Ingot" },
+}
+local function inputLabelMatches(inLabel, mat, matCn)
+    local low = inLabel:lower()
+    if low:find(mat:lower(), 1, true) then return true end
+    if matCn and matCn ~= mat and inLabel:find(matCn, 1, true) then return true end
+    local pair = INPUT_ALIASES[mat:lower():gsub("%s+", "")]
+    if pair then
+        for _, alt in ipairs(pair) do
+            if low:find(alt:lower(), 1, true) then return true end
+        end
+    end
+    return false
 end
 local function findIface()
     for addr in component.list("fluid_interface") do
@@ -2004,8 +2127,7 @@ function M.run(ctx, args)
                     for idx, e in pairs(p.inputs) do
                         local inLabel = tostring(e.label or "")
                         local inName = tostring(e.name or ""):lower()
-                        if inLabel:lower():find(mat:lower(), 1, true)
-                            or (matCn and matCn ~= mat and inLabel:find(matCn, 1, true)) then
+                        if inputLabelMatches(inLabel, mat, matCn) then
                             if inName:find("molten") or inName:find("fluid") then
                                 alreadyFluid = true
                                 targetLabel = inLabel
@@ -5198,292 +5320,309 @@ local function learnPlates(patterns)
     end
     return plates
 end
-local PLATE_OREDICT = {
-["plateAdamantium"] = { name = "gregtech:gt.metaitem.01", damage = 17319 },
-    ["plateAdamantiumAlloy"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10085 },
-    ["plateAdemicSteel"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 96 },
-    ["plateAlduorite"] = { name = "gregtech:gt.metaitem.01", damage = 17485 },
-    ["plateAluminium"] = { name = "gregtech:gt.metaitem.01", damage = 17019 },
-    ["plateAlumite"] = { name = "gregtech:gt.metaitem.01", damage = 17400 },
-    ["plateAmericium"] = { name = "gregtech:gt.metaitem.01", damage = 17103 },
-    ["plateAnnealedCopper"] = { name = "gregtech:gt.metaitem.01", damage = 17345 },
-    ["plateAntimony"] = { name = "gregtech:gt.metaitem.01", damage = 17058 },
-    ["plateAnyCarbon"] = { name = "gregtech:gt.metaitem.01", damage = 17010 },
-    ["plateAnyCopper"] = { name = "gregtech:gt.metaitem.01", damage = 17345 },
-    ["plateAnyIron"] = { name = "gregtech:gt.metaitem.01", damage = 17307 },
-    ["plateAnyRubber"] = { name = "gregtech:gt.metaitem.01", damage = 17880 },
-    ["plateAnySyntheticRubber"] = { name = "gregtech:gt.metaitem.01", damage = 17635 },
-    ["plateArdite"] = { name = "gregtech:gt.metaitem.01", damage = 17382 },
-    ["plateArsenic"] = { name = "gregtech:gt.metaitem.01", damage = 17039 },
-    ["plateArtherium-Sn"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10102 },
-    ["plateAstralSilver"] = { name = "gregtech:gt.metaitem.01", damage = 17333 },
-    ["plateAtomicSeparationCatalyst"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10022 },
-    ["plateBarium"] = { name = "gregtech:gt.metaitem.01", damage = 17063 },
-    ["plateBatteryAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17315 },
-    ["plateBedrockium"] = { name = "gregtech:gt.metaitem.01", damage = 17395 },
-    ["plateBeryllium"] = { name = "gregtech:gt.metaitem.01", damage = 17008 },
-    ["plateBismuth"] = { name = "gregtech:gt.metaitem.01", damage = 17090 },
-    ["plateBismuthBronze"] = { name = "gregtech:gt.metaitem.01", damage = 17353 },
-    ["plateBlackBronze"] = { name = "gregtech:gt.metaitem.01", damage = 17352 },
-    ["plateBlackDwarfMatter"] = { name = "gregtech:gt.metaitem.01", damage = 17586 },
-    ["plateBlackPlutonium"] = { name = "gregtech:gt.metaitem.01", damage = 17388 },
-    ["plateBlackSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17334 },
-    ["plateBloodInfusedIron"] = { name = "gregtech:gt.metaitem.01", damage = 17977 },
-    ["plateBlueAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17309 },
-    ["plateBlueSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17349 },
-    ["plateBorosilicateGlass"] = { name = "gregtech:gt.metaitem.01", damage = 17611 },
-    ["plateBrass"] = { name = "gregtech:gt.metaitem.01", damage = 17301 },
-    ["plateCaesium"] = { name = "gregtech:gt.metaitem.01", damage = 17062 },
-    ["plateCalcium"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 40 },
-    ["plateCalifornium"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 39 },
-    ["plateCallistoIce"] = { name = "gregtech:gt.metaitem.01", damage = 17389 },
-    ["plateCarbon"] = { name = "gregtech:gt.metaitem.01", damage = 17010 },
-    ["plateCastIron"] = { name = "gregtech:gt.metaitem.01", damage = 17304 },
-    ["plateCerium"] = { name = "gregtech:gt.metaitem.01", damage = 17065 },
-    ["plateCeruclase"] = { name = "gregtech:gt.metaitem.01", damage = 17952 },
-    ["plateChrome"] = { name = "gregtech:gt.metaitem.01", damage = 17030 },
-    ["plateChromiumDioxide"] = { name = "gregtech:gt.metaitem.01", damage = 17361 },
-    ["plateChrysotile"] = { name = "gregtech:gt.metaitem.01", damage = 17912 },
-    ["plateChuritsu"] = { name = "gregtech:gt.metaitem.01", damage = 17190 },
-    ["plateCobalt"] = { name = "gregtech:gt.metaitem.01", damage = 17033 },
-    ["plateCobaltBrass"] = { name = "gregtech:gt.metaitem.01", damage = 17343 },
-    ["plateConductiveIron"] = { name = "gregtech:gt.metaitem.01", damage = 17369 },
-    ["plateCosmicNeutronium"] = { name = "gregtech:gt.metaitem.01", damage = 17982 },
-    ["plateCreon"] = { name = "gregtech:gt.metaitem.01", damage = 17149 },
-    ["plateCrudeSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17402 },
-    ["plateCrystallineAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17403 },
-    ["plateCrystallinePinkSlime"] = { name = "gregtech:gt.metaitem.01", damage = 17406 },
-    ["plateCupronickel"] = { name = "gregtech:gt.metaitem.01", damage = 17310 },
-    ["plateDalisenite"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10104 },
-    ["plateDamascusSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17335 },
-    ["plateDarkIron"] = { name = "gregtech:gt.metaitem.01", damage = 17342 },
-    ["plateDarkSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17364 },
-    ["plateDeepIron"] = { name = "gregtech:gt.metaitem.01", damage = 17829 },
-    ["plateDesh"] = { name = "gregtech:gt.metaitem.01", damage = 17884 },
-    ["plateDraconium"] = { name = "gregtech:gt.metaitem.01", damage = 17975 },
-    ["plateDraconiumAwakened"] = { name = "gregtech:gt.metaitem.01", damage = 17976 },
-    ["plateDreamwood"] = { name = "gregtech:gt.metaitem.01", damage = 17207 },
-    ["plateDuralumin"] = { name = "gregtech:gt.metaitem.01", damage = 17392 },
-    ["plateDuranium"] = { name = "gregtech:gt.metaitem.01", damage = 17328 },
-    ["plateDysprosium"] = { name = "gregtech:gt.metaitem.01", damage = 17073 },
-    ["plateElectricalSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17365 },
-    ["plateElectrum"] = { name = "gregtech:gt.metaitem.01", damage = 17303 },
-    ["plateElectrumFlux"] = { name = "gregtech:gt.metaitem.01", damage = 17320 },
-    ["plateElvenElementium"] = { name = "gregtech:gt.metaitem.01", damage = 17203 },
-    ["plateEndSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17401 },
-    ["plateEnderium"] = { name = "gregtech:gt.metaitem.01", damage = 17321 },
-    ["plateEnderiumBase"] = { name = "gregtech:gt.metaitem.01", damage = 17380 },
-    ["plateEnergeticAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17366 },
-    ["plateEnergeticSilver"] = { name = "gregtech:gt.metaitem.01", damage = 17407 },
-    ["plateEnhancedGalgadorian"] = { name = "gregtech:gt.metaitem.01", damage = 17385 },
-    ["plateEnrichedHolmium"] = { name = "gregtech:gt.metaitem.01", damage = 17582 },
-    ["plateEnrichedNaquadahAlloy"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10110 },
-    ["plateEpoxid"] = { name = "gregtech:gt.metaitem.01", damage = 17470 },
-    ["plateEpoxidFiberReinforced"] = { name = "gregtech:gt.metaitem.01", damage = 17610 },
-    ["plateErbium"] = { name = "gregtech:gt.metaitem.01", damage = 17075 },
-    ["plateEternity"] = { name = "gregtech:gt.metaitem.01", damage = 17141 },
-    ["plateEuropium"] = { name = "gregtech:gt.metaitem.01", damage = 17070 },
-    ["plateExtremelyUnstableNaquadah"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10024 },
-    ["plateFierySteel"] = { name = "gregtech:gt.metaitem.01", damage = 17346 },
-    ["plateFlerovium_GT5U"] = { name = "gregtech:gt.metaitem.01", damage = 17984 },
-    ["plateFluorophlogopite"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 104 },
-    ["plateForce"] = { name = "gregtech:gt.metaitem.01", damage = 17521 },
-    ["plateGadolinium"] = { name = "gregtech:gt.metaitem.01", damage = 17071 },
-    ["plateGaiaSpirit"] = { name = "gregtech:gt.metaitem.01", damage = 17205 },
-    ["plateGalgadorian"] = { name = "gregtech:gt.metaitem.01", damage = 17384 },
-    ["plateGallium"] = { name = "gregtech:gt.metaitem.01", damage = 17037 },
-    ["plateGalliumArsenide"] = { name = "gregtech:gt.metaitem.01", damage = 17980 },
-    ["plateHSSE"] = { name = "gregtech:gt.metaitem.01", damage = 17373 },
-    ["plateHSSG"] = { name = "gregtech:gt.metaitem.01", damage = 17372 },
-    ["plateHSSS"] = { name = "gregtech:gt.metaitem.01", damage = 17374 },
-    ["plateHafnium"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 11000 },
-    ["plateHeeEndium"] = { name = "gregtech:gt.metaitem.01", damage = 17770 },
-    ["plateHellishMetal"] = { name = "gregtech:gt.metaitem.01", damage = 17125 },
-    ["plateHighDurabilityCompoundSteel"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 92 },
-    ["plateHikarium"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10105 },
-    ["plateHolmium"] = { name = "gregtech:gt.metaitem.01", damage = 17074 },
-    ["plateIchorium"] = { name = "gregtech:gt.metaitem.01", damage = 17978 },
-    ["plateIncoloy-903"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10084 },
-    ["plateIndium"] = { name = "gregtech:gt.metaitem.01", damage = 17056 },
-    ["plateIndiumGalliumPhosphide"] = { name = "gregtech:gt.metaitem.01", damage = 17981 },
-    ["plateInfinity"] = { name = "gregtech:gt.metaitem.01", damage = 17397 },
-    ["plateInfinityCatalyst"] = { name = "gregtech:gt.metaitem.01", damage = 17394 },
-    ["plateInfusedGold"] = { name = "gregtech:gt.metaitem.01", damage = 17323 },
-    ["plateInvar"] = { name = "gregtech:gt.metaitem.01", damage = 17302 },
-    ["plateIridium"] = { name = "gregtech:gt.metaitem.01", damage = 17084 },
-    ["plateIronMagnetic"] = { name = "gregtech:gt.metaitem.01", damage = 17354 },
-    ["plateIronWood"] = { name = "gregtech:gt.metaitem.01", damage = 17338 },
-    ["plateKanthal"] = { name = "gregtech:gt.metaitem.01", damage = 17312 },
-    ["plateKevlar"] = { name = "gregtech:gt.metaitem.01", damage = 17765 },
-    ["plateKnightmetal"] = { name = "gregtech:gt.metaitem.01", damage = 17362 },
-    ["plateLanthanum"] = { name = "gregtech:gt.metaitem.01", damage = 17064 },
-    ["plateLedox"] = { name = "gregtech:gt.metaitem.01", damage = 17390 },
-    ["plateLithium"] = { name = "gregtech:gt.metaitem.01", damage = 17006 },
-    ["plateLithiumChloride"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10098 },
-    ["plateLivingwood"] = { name = "gregtech:gt.metaitem.01", damage = 17206 },
-    ["plateLongasssuperconductornameforuhvwire"] = { name = "gregtech:gt.metaitem.01", damage = 17985 },
-    ["plateLongasssuperconductornameforuvwire"] = { name = "gregtech:gt.metaitem.01", damage = 17986 },
-    ["plateLumiium"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10101 },
-    ["plateLutetium"] = { name = "gregtech:gt.metaitem.01", damage = 17078 },
-    ["plateMAR-Ce-M200Steel"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10097 },
-    ["plateMAR-M200Steel"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10096 },
-    ["plateMagmatter"] = { name = "gregtech:gt.metaitem.01", damage = 17143 },
-    ["plateMagnalium"] = { name = "gregtech:gt.metaitem.01", damage = 17313 },
-    ["plateMagnesia"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 32237 },
-    ["plateMagnesium"] = { name = "gregtech:gt.metaitem.01", damage = 17018 },
-    ["plateManasteel"] = { name = "gregtech:gt.metaitem.01", damage = 17201 },
-    ["plateManganese"] = { name = "gregtech:gt.metaitem.01", damage = 17031 },
-    ["plateManyullyn"] = { name = "gregtech:gt.metaitem.01", damage = 17386 },
-    ["plateMellion"] = { name = "gregtech:gt.metaitem.01", damage = 17148 },
-    ["plateMelodicAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17404 },
-    ["plateMetastableOganesson"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10111 },
-    ["plateMeteoricIron"] = { name = "gregtech:gt.metaitem.01", damage = 17340 },
-    ["plateMeteoricSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17341 },
-    ["plateMithril"] = { name = "gregtech:gt.metaitem.01", damage = 17331 },
-    ["plateMolybdenum"] = { name = "gregtech:gt.metaitem.01", damage = 17048 },
-    ["plateMu-metal"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 11351 },
-    ["plateMysteriousCrystal"] = { name = "gregtech:gt.metaitem.01", damage = 17398 },
-    ["plateMytryl"] = { name = "gregtech:gt.metaitem.01", damage = 17387 },
-    ["plateNaquadah"] = { name = "gregtech:gt.metaitem.01", damage = 17324 },
-    ["plateNaquadahAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17325 },
-    ["plateNaquadahEnriched"] = { name = "gregtech:gt.metaitem.01", damage = 17326 },
-    ["plateNaquadria"] = { name = "gregtech:gt.metaitem.01", damage = 17327 },
-    ["plateNeodymium"] = { name = "gregtech:gt.metaitem.01", damage = 17067 },
-    ["plateNeodymiumMagnetic"] = { name = "gregtech:gt.metaitem.01", damage = 17356 },
-    ["plateNeutronium"] = { name = "gregtech:gt.metaitem.01", damage = 17129 },
-    ["plateNichrome"] = { name = "gregtech:gt.metaitem.01", damage = 17311 },
-    ["plateNickel"] = { name = "gregtech:gt.metaitem.01", damage = 17034 },
-    ["plateNickelAluminide"] = { name = "gregtech:gt.metaitem.01", damage = 17772 },
-    ["plateNickelZincFerrite"] = { name = "gregtech:gt.metaitem.01", damage = 17613 },
-    ["plateNiobium"] = { name = "gregtech:gt.metaitem.01", damage = 17047 },
-    ["plateNiobiumNitride"] = { name = "gregtech:gt.metaitem.01", damage = 17359 },
-    ["plateNiobiumTitanium"] = { name = "gregtech:gt.metaitem.01", damage = 17360 },
-    ["plateOrichalcum"] = { name = "gregtech:gt.metaitem.01", damage = 17966 },
-    ["plateOriharukon"] = { name = "gregtech:gt.metaitem.01", damage = 17393 },
-    ["plateOsmiridium"] = { name = "gregtech:gt.metaitem.01", damage = 17317 },
-    ["plateOsmium"] = { name = "gregtech:gt.metaitem.01", damage = 17083 },
-    ["platePalladium"] = { name = "gregtech:gt.metaitem.01", damage = 17052 },
-    ["platePentacadmiummagnesiumhexaoxid"] = { name = "gregtech:gt.metaitem.01", damage = 17987 },
-    ["platePermalloy"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 11350 },
-    ["platePigIron"] = { name = "gregtech:gt.metaitem.01", damage = 17307 },
-    ["platePlastic"] = { name = "gregtech:gt.metaitem.01", damage = 17874 },
-    ["platePlatinum"] = { name = "gregtech:gt.metaitem.01", damage = 17085 },
-    ["platePlutonium"] = { name = "gregtech:gt.metaitem.01", damage = 17100 },
-    ["platePlutonium241"] = { name = "gregtech:gt.metaitem.01", damage = 17101 },
-    ["platePolybenzimidazole"] = { name = "gregtech:gt.metaitem.01", damage = 17599 },
-    ["platePolycaprolactam"] = { name = "gregtech:gt.metaitem.01", damage = 17472 },
-    ["platePolyphenyleneSulfide"] = { name = "gregtech:gt.metaitem.01", damage = 17631 },
-    ["platePolystyrene"] = { name = "gregtech:gt.metaitem.01", damage = 17636 },
-    ["platePolytetrafluoroethylene"] = { name = "gregtech:gt.metaitem.01", damage = 17473 },
-    ["platePolyvinylChloride"] = { name = "gregtech:gt.metaitem.01", damage = 17649 },
-    ["platePotassium"] = { name = "gregtech:gt.metaitem.01", damage = 17025 },
-    ["platePraseodymium"] = { name = "gregtech:gt.metaitem.01", damage = 17066 },
-    ["platePreciousMetalsAlloy"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10109 },
-    ["platePromethium"] = { name = "gregtech:gt.metaitem.01", damage = 17068 },
-    ["platePulsatingIron"] = { name = "gregtech:gt.metaitem.01", damage = 17378 },
-    ["plateQuantium"] = { name = "gregtech:gt.metaitem.01", damage = 17391 },
-    ["plateRadoxPoly"] = { name = "gregtech:gt.metaitem.01", damage = 17979 },
-    ["plateRealgar"] = { name = "gregtech:gt.metaitem.01", damage = 17913 },
-    ["plateRedAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17308 },
-    ["plateRedSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17348 },
-    ["plateRedstoneAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17381 },
-    ["plateReinforced"] = { name = "gregtech:gt.metaitem.01", damage = 17383 },
-    ["plateRhodium"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 78 },
-    ["plateRhodium-PlatedPalladium"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 88 },
-    ["plateRockSalt"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 22 },
-    ["plateRoseGold"] = { name = "gregtech:gt.metaitem.01", damage = 17351 },
-    ["plateRubber"] = { name = "gregtech:gt.metaitem.01", damage = 17880 },
-    ["plateRubidium"] = { name = "gregtech:gt.metaitem.01", damage = 17043 },
-    ["plateRubracium"] = { name = "gregtech:gt.metaitem.01", damage = 17488 },
-    ["plateRuridit"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 90 },
-    ["plateRuthenium"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 64 },
-    ["plateSalt"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 20 },
-    ["plateSamarium"] = { name = "gregtech:gt.metaitem.01", damage = 17069 },
-    ["plateSamariumMagnetic"] = { name = "gregtech:gt.metaitem.01", damage = 17399 },
-    ["plateScandium"] = { name = "gregtech:gt.metaitem.01", damage = 17027 },
-    ["plateShadow"] = { name = "gregtech:gt.metaitem.01", damage = 17368 },
-    ["plateShadowIron"] = { name = "gregtech:gt.metaitem.01", damage = 17336 },
-    ["plateShadowSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17337 },
-    ["plateShijima"] = { name = "gregtech:gt.metaitem.01", damage = 17189 },
-    ["plateShirabon"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10112 },
-    ["plateSignalium"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10099 },
-    ["plateSilicon"] = { name = "gregtech:gt.metaitem.01", damage = 17020 },
-    ["plateSiliconNitride"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 11353 },
-    ["plateSiliconSolarGrade"] = { name = "gregtech:gt.metaitem.01", damage = 17856 },
-    ["plateSilicone"] = { name = "gregtech:gt.metaitem.01", damage = 17471 },
-    ["plateSilver"] = { name = "gregtech:gt.metaitem.01", damage = 17054 },
-    ["plateSixPhasedCopper"] = { name = "gregtech:gt.metaitem.01", damage = 17147 },
-    ["plateSolderingAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17314 },
-    ["plateSoularium"] = { name = "gregtech:gt.metaitem.01", damage = 17379 },
-    ["plateSpaceTime"] = { name = "gregtech:gt.metaitem.01", damage = 17588 },
-    ["plateSpodumene"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 21 },
-    ["plateStainlessSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17306 },
-    ["plateSteelMagnetic"] = { name = "gregtech:gt.metaitem.01", damage = 17355 },
-    ["plateSteeleaf"] = { name = "gregtech:gt.metaitem.01", damage = 17339 },
-    ["plateStellarAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17405 },
-    ["plateSterlingSilver"] = { name = "gregtech:gt.metaitem.01", damage = 17350 },
-    ["plateStrontium"] = { name = "gregtech:gt.metaitem.01", damage = 17044 },
-    ["plateStyreneButadieneRubber"] = { name = "gregtech:gt.metaitem.01", damage = 17635 },
-    ["plateSunnarium"] = { name = "gregtech:gt.metaitem.01", damage = 17318 },
-    ["plateSuperconductorUEVBase"] = { name = "gregtech:gt.metaitem.01", damage = 17974 },
-    ["plateSuperconductorUIVBase"] = { name = "gregtech:gt.metaitem.01", damage = 17131 },
-    ["plateSuperconductorUMVBase"] = { name = "gregtech:gt.metaitem.01", damage = 17134 },
-    ["plateTPVAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17576 },
-    ["plateTairitsu"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10106 },
-    ["plateTanmolyiumBeta-C"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10103 },
-    ["plateTantalum"] = { name = "gregtech:gt.metaitem.01", damage = 17080 },
-    ["plateTantalumHafniumCarbide"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 11503 },
-    ["plateTartarite"] = { name = "gregtech:gt.metaitem.01", damage = 17956 },
-    ["plateTellurium"] = { name = "gregtech:gt.metaitem.01", damage = 17059 },
-    ["plateTengamAttuned"] = { name = "gregtech:gt.metaitem.01", damage = 17112 },
-    ["plateTengamPurified"] = { name = "gregtech:gt.metaitem.01", damage = 17111 },
-    ["plateTerbium"] = { name = "gregtech:gt.metaitem.01", damage = 17072 },
-    ["plateTerrasteel"] = { name = "gregtech:gt.metaitem.01", damage = 17202 },
-    ["plateTetraindiumditindibariumtitaniumheptacoppertetrakaidekaoxid"] = { name = "gregtech:gt.metaitem.01", damage = 17991 },
-    ["plateTetranaquadahdiindiumhexaplatiumosminid"] = { name = "gregtech:gt.metaitem.01", damage = 17992 },
-    ["plateThorium"] = { name = "gregtech:gt.metaitem.01", damage = 17096 },
-    ["plateThorium232"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 30 },
-    ["plateThulium"] = { name = "gregtech:gt.metaitem.01", damage = 17076 },
-    ["plateTinAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17363 },
-    ["plateTitanium"] = { name = "gregtech:gt.metaitem.01", damage = 17028 },
-    ["plateTitaniumonabariumdecacoppereikosaoxid"] = { name = "gregtech:gt.metaitem.01", damage = 17988 },
-    ["plateTranscendentMetal"] = { name = "gregtech:gt.metaitem.01", damage = 17581 },
-    ["plateTrinium"] = { name = "gregtech:gt.metaitem.01", damage = 17868 },
-    ["plateTritanium"] = { name = "gregtech:gt.metaitem.01", damage = 17329 },
-    ["plateTungsten"] = { name = "gregtech:gt.metaitem.01", damage = 17081 },
-    ["plateTungstenCarbide"] = { name = "gregtech:gt.metaitem.01", damage = 17370 },
-    ["plateTungstenSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17316 },
-    ["plateUltimet"] = { name = "gregtech:gt.metaitem.01", damage = 17344 },
-    ["plateUniversium"] = { name = "gregtech:gt.metaitem.01", damage = 17139 },
-    ["plateUranium"] = { name = "gregtech:gt.metaitem.01", damage = 17098 },
-    ["plateUranium235"] = { name = "gregtech:gt.metaitem.01", damage = 17097 },
-    ["plateUraniumtriplatinid"] = { name = "gregtech:gt.metaitem.01", damage = 17989 },
-    ["plateVanadium"] = { name = "gregtech:gt.metaitem.01", damage = 17029 },
-    ["plateVanadiumGallium"] = { name = "gregtech:gt.metaitem.01", damage = 17357 },
-    ["plateVanadiumSteel"] = { name = "gregtech:gt.metaitem.01", damage = 17371 },
-    ["plateVanadiumtriindinid"] = { name = "gregtech:gt.metaitem.01", damage = 17990 },
-    ["plateVibrantAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17367 },
-    ["plateVinteum"] = { name = "gregtech:gt.metaitem.01", damage = 17529 },
-    ["plateVividAlloy"] = { name = "gregtech:gt.metaitem.01", damage = 17408 },
-    ["plateVoid"] = { name = "gregtech:gt.metaitem.01", damage = 17970 },
-    ["plateVulcanite"] = { name = "gregtech:gt.metaitem.01", damage = 17489 },
-    ["plateVyroxeres"] = { name = "gregtech:gt.metaitem.01", damage = 17951 },
-    ["plateWhiteDwarfMatter"] = { name = "gregtech:gt.metaitem.01", damage = 17585 },
-    ["plateWood"] = { name = "gregtech:gt.metaitem.01", damage = 17809 },
-    ["plateWoodSealed"] = { name = "gregtech:gt.metaitem.01", damage = 17889 },
-    ["plateYtterbium"] = { name = "gregtech:gt.metaitem.01", damage = 17077 },
-    ["plateYttrium"] = { name = "gregtech:gt.metaitem.01", damage = 17045 },
-    ["plateYttriumBariumCuprate"] = { name = "gregtech:gt.metaitem.01", damage = 17358 },
-    ["plateZinc"] = { name = "gregtech:gt.metaitem.01", damage = 17036 },
-    ["plateZircaloy-2"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10083 },
-    ["plateZircaloy-4"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10082 },
-    ["plateZirconium"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 3 },
-    ["plateZn-ThAlloy"] = { name = "bartworks:gt.bwMetaGeneratedplate", damage = 10053 },
-    ["plateprismaticnaquadah"] = { name = "gregtech:gt.metaitem.01", damage = 17163 },
-}
+local PLATE_OREDICT_RAW = [[
+plateAdamantium|gregtech:gt.metaitem.01|17319
+plateAdamantiumAlloy|bartworks:gt.bwMetaGeneratedplate|10085
+plateAdemicSteel|bartworks:gt.bwMetaGeneratedplate|96
+plateAlduorite|gregtech:gt.metaitem.01|17485
+plateAluminium|gregtech:gt.metaitem.01|17019
+plateAlumite|gregtech:gt.metaitem.01|17400
+plateAmericium|gregtech:gt.metaitem.01|17103
+plateAnnealedCopper|gregtech:gt.metaitem.01|17345
+plateAntimony|gregtech:gt.metaitem.01|17058
+plateAnyCarbon|gregtech:gt.metaitem.01|17010
+plateAnyCopper|gregtech:gt.metaitem.01|17345
+plateAnyIron|gregtech:gt.metaitem.01|17307
+plateAnyRubber|gregtech:gt.metaitem.01|17880
+plateAnySyntheticRubber|gregtech:gt.metaitem.01|17635
+plateArdite|gregtech:gt.metaitem.01|17382
+plateArsenic|gregtech:gt.metaitem.01|17039
+plateArtherium-Sn|bartworks:gt.bwMetaGeneratedplate|10102
+plateAstralSilver|gregtech:gt.metaitem.01|17333
+plateAtomicSeparationCatalyst|bartworks:gt.bwMetaGeneratedplate|10022
+plateBarium|gregtech:gt.metaitem.01|17063
+plateBatteryAlloy|gregtech:gt.metaitem.01|17315
+plateBedrockium|gregtech:gt.metaitem.01|17395
+plateBeryllium|gregtech:gt.metaitem.01|17008
+plateBismuth|gregtech:gt.metaitem.01|17090
+plateBismuthBronze|gregtech:gt.metaitem.01|17353
+plateBlackBronze|gregtech:gt.metaitem.01|17352
+plateBlackDwarfMatter|gregtech:gt.metaitem.01|17586
+plateBlackPlutonium|gregtech:gt.metaitem.01|17388
+plateBlackSteel|gregtech:gt.metaitem.01|17334
+plateBloodInfusedIron|gregtech:gt.metaitem.01|17977
+plateBlueAlloy|gregtech:gt.metaitem.01|17309
+plateBlueSteel|gregtech:gt.metaitem.01|17349
+plateBorosilicateGlass|gregtech:gt.metaitem.01|17611
+plateBrass|gregtech:gt.metaitem.01|17301
+plateCaesium|gregtech:gt.metaitem.01|17062
+plateCalcium|bartworks:gt.bwMetaGeneratedplate|40
+plateCalifornium|bartworks:gt.bwMetaGeneratedplate|39
+plateCallistoIce|gregtech:gt.metaitem.01|17389
+plateCarbon|gregtech:gt.metaitem.01|17010
+plateCastIron|gregtech:gt.metaitem.01|17304
+plateCerium|gregtech:gt.metaitem.01|17065
+plateCeruclase|gregtech:gt.metaitem.01|17952
+plateChrome|gregtech:gt.metaitem.01|17030
+plateChromiumDioxide|gregtech:gt.metaitem.01|17361
+plateChrysotile|gregtech:gt.metaitem.01|17912
+plateChuritsu|gregtech:gt.metaitem.01|17190
+plateCobalt|gregtech:gt.metaitem.01|17033
+plateCobaltBrass|gregtech:gt.metaitem.01|17343
+plateConductiveIron|gregtech:gt.metaitem.01|17369
+plateCosmicNeutronium|gregtech:gt.metaitem.01|17982
+plateCreon|gregtech:gt.metaitem.01|17149
+plateCrudeSteel|gregtech:gt.metaitem.01|17402
+plateCrystallineAlloy|gregtech:gt.metaitem.01|17403
+plateCrystallinePinkSlime|gregtech:gt.metaitem.01|17406
+plateCupronickel|gregtech:gt.metaitem.01|17310
+plateDalisenite|bartworks:gt.bwMetaGeneratedplate|10104
+plateDamascusSteel|gregtech:gt.metaitem.01|17335
+plateDarkIron|gregtech:gt.metaitem.01|17342
+plateDarkSteel|gregtech:gt.metaitem.01|17364
+plateDeepIron|gregtech:gt.metaitem.01|17829
+plateDesh|gregtech:gt.metaitem.01|17884
+plateDraconium|gregtech:gt.metaitem.01|17975
+plateDraconiumAwakened|gregtech:gt.metaitem.01|17976
+plateDreamwood|gregtech:gt.metaitem.01|17207
+plateDuralumin|gregtech:gt.metaitem.01|17392
+plateDuranium|gregtech:gt.metaitem.01|17328
+plateDysprosium|gregtech:gt.metaitem.01|17073
+plateElectricalSteel|gregtech:gt.metaitem.01|17365
+plateElectrum|gregtech:gt.metaitem.01|17303
+plateElectrumFlux|gregtech:gt.metaitem.01|17320
+plateElvenElementium|gregtech:gt.metaitem.01|17203
+plateEndSteel|gregtech:gt.metaitem.01|17401
+plateEnderium|gregtech:gt.metaitem.01|17321
+plateEnderiumBase|gregtech:gt.metaitem.01|17380
+plateEnergeticAlloy|gregtech:gt.metaitem.01|17366
+plateEnergeticSilver|gregtech:gt.metaitem.01|17407
+plateEnhancedGalgadorian|gregtech:gt.metaitem.01|17385
+plateEnrichedHolmium|gregtech:gt.metaitem.01|17582
+plateEnrichedNaquadahAlloy|bartworks:gt.bwMetaGeneratedplate|10110
+plateEpoxid|gregtech:gt.metaitem.01|17470
+plateEpoxidFiberReinforced|gregtech:gt.metaitem.01|17610
+plateErbium|gregtech:gt.metaitem.01|17075
+plateEternity|gregtech:gt.metaitem.01|17141
+plateEuropium|gregtech:gt.metaitem.01|17070
+plateExtremelyUnstableNaquadah|bartworks:gt.bwMetaGeneratedplate|10024
+plateFierySteel|gregtech:gt.metaitem.01|17346
+plateFlerovium_GT5U|gregtech:gt.metaitem.01|17984
+plateFluorophlogopite|bartworks:gt.bwMetaGeneratedplate|104
+plateForce|gregtech:gt.metaitem.01|17521
+plateGadolinium|gregtech:gt.metaitem.01|17071
+plateGaiaSpirit|gregtech:gt.metaitem.01|17205
+plateGalgadorian|gregtech:gt.metaitem.01|17384
+plateGallium|gregtech:gt.metaitem.01|17037
+plateGalliumArsenide|gregtech:gt.metaitem.01|17980
+plateHSSE|gregtech:gt.metaitem.01|17373
+plateHSSG|gregtech:gt.metaitem.01|17372
+plateHSSS|gregtech:gt.metaitem.01|17374
+plateHafnium|bartworks:gt.bwMetaGeneratedplate|11000
+plateHeeEndium|gregtech:gt.metaitem.01|17770
+plateHellishMetal|gregtech:gt.metaitem.01|17125
+plateHighDurabilityCompoundSteel|bartworks:gt.bwMetaGeneratedplate|92
+plateHikarium|bartworks:gt.bwMetaGeneratedplate|10105
+plateHolmium|gregtech:gt.metaitem.01|17074
+plateIchorium|gregtech:gt.metaitem.01|17978
+plateIncoloy-903|bartworks:gt.bwMetaGeneratedplate|10084
+plateIndium|gregtech:gt.metaitem.01|17056
+plateIndiumGalliumPhosphide|gregtech:gt.metaitem.01|17981
+plateInfinity|gregtech:gt.metaitem.01|17397
+plateInfinityCatalyst|gregtech:gt.metaitem.01|17394
+plateInfusedGold|gregtech:gt.metaitem.01|17323
+plateInvar|gregtech:gt.metaitem.01|17302
+plateIridium|gregtech:gt.metaitem.01|17084
+plateIronMagnetic|gregtech:gt.metaitem.01|17354
+plateIronWood|gregtech:gt.metaitem.01|17338
+plateKanthal|gregtech:gt.metaitem.01|17312
+plateKevlar|gregtech:gt.metaitem.01|17765
+plateKnightmetal|gregtech:gt.metaitem.01|17362
+plateLanthanum|gregtech:gt.metaitem.01|17064
+plateLedox|gregtech:gt.metaitem.01|17390
+plateLithium|gregtech:gt.metaitem.01|17006
+plateLithiumChloride|bartworks:gt.bwMetaGeneratedplate|10098
+plateLivingwood|gregtech:gt.metaitem.01|17206
+plateLongasssuperconductornameforuhvwire|gregtech:gt.metaitem.01|17985
+plateLongasssuperconductornameforuvwire|gregtech:gt.metaitem.01|17986
+plateLumiium|bartworks:gt.bwMetaGeneratedplate|10101
+plateLutetium|gregtech:gt.metaitem.01|17078
+plateMAR-Ce-M200Steel|bartworks:gt.bwMetaGeneratedplate|10097
+plateMAR-M200Steel|bartworks:gt.bwMetaGeneratedplate|10096
+plateMagmatter|gregtech:gt.metaitem.01|17143
+plateMagnalium|gregtech:gt.metaitem.01|17313
+plateMagnesia|bartworks:gt.bwMetaGeneratedplate|32237
+plateMagnesium|gregtech:gt.metaitem.01|17018
+plateManasteel|gregtech:gt.metaitem.01|17201
+plateManganese|gregtech:gt.metaitem.01|17031
+plateManyullyn|gregtech:gt.metaitem.01|17386
+plateMellion|gregtech:gt.metaitem.01|17148
+plateMelodicAlloy|gregtech:gt.metaitem.01|17404
+plateMetastableOganesson|bartworks:gt.bwMetaGeneratedplate|10111
+plateMeteoricIron|gregtech:gt.metaitem.01|17340
+plateMeteoricSteel|gregtech:gt.metaitem.01|17341
+plateMithril|gregtech:gt.metaitem.01|17331
+plateMolybdenum|gregtech:gt.metaitem.01|17048
+plateMu-metal|bartworks:gt.bwMetaGeneratedplate|11351
+plateMysteriousCrystal|gregtech:gt.metaitem.01|17398
+plateMytryl|gregtech:gt.metaitem.01|17387
+plateNaquadah|gregtech:gt.metaitem.01|17324
+plateNaquadahAlloy|gregtech:gt.metaitem.01|17325
+plateNaquadahEnriched|gregtech:gt.metaitem.01|17326
+plateNaquadria|gregtech:gt.metaitem.01|17327
+plateNeodymium|gregtech:gt.metaitem.01|17067
+plateNeodymiumMagnetic|gregtech:gt.metaitem.01|17356
+plateNeutronium|gregtech:gt.metaitem.01|17129
+plateNichrome|gregtech:gt.metaitem.01|17311
+plateNickel|gregtech:gt.metaitem.01|17034
+plateNickelAluminide|gregtech:gt.metaitem.01|17772
+plateNickelZincFerrite|gregtech:gt.metaitem.01|17613
+plateNiobium|gregtech:gt.metaitem.01|17047
+plateNiobiumNitride|gregtech:gt.metaitem.01|17359
+plateNiobiumTitanium|gregtech:gt.metaitem.01|17360
+plateOrichalcum|gregtech:gt.metaitem.01|17966
+plateOriharukon|gregtech:gt.metaitem.01|17393
+plateOsmiridium|gregtech:gt.metaitem.01|17317
+plateOsmium|gregtech:gt.metaitem.01|17083
+platePalladium|gregtech:gt.metaitem.01|17052
+platePentacadmiummagnesiumhexaoxid|gregtech:gt.metaitem.01|17987
+platePermalloy|bartworks:gt.bwMetaGeneratedplate|11350
+platePigIron|gregtech:gt.metaitem.01|17307
+platePlastic|gregtech:gt.metaitem.01|17874
+platePlatinum|gregtech:gt.metaitem.01|17085
+platePlutonium|gregtech:gt.metaitem.01|17100
+platePlutonium241|gregtech:gt.metaitem.01|17101
+platePolybenzimidazole|gregtech:gt.metaitem.01|17599
+platePolycaprolactam|gregtech:gt.metaitem.01|17472
+platePolyphenyleneSulfide|gregtech:gt.metaitem.01|17631
+platePolystyrene|gregtech:gt.metaitem.01|17636
+platePolytetrafluoroethylene|gregtech:gt.metaitem.01|17473
+platePolyvinylChloride|gregtech:gt.metaitem.01|17649
+platePotassium|gregtech:gt.metaitem.01|17025
+platePraseodymium|gregtech:gt.metaitem.01|17066
+platePreciousMetalsAlloy|bartworks:gt.bwMetaGeneratedplate|10109
+platePromethium|gregtech:gt.metaitem.01|17068
+platePulsatingIron|gregtech:gt.metaitem.01|17378
+plateQuantium|gregtech:gt.metaitem.01|17391
+plateRadoxPoly|gregtech:gt.metaitem.01|17979
+plateRealgar|gregtech:gt.metaitem.01|17913
+plateRedAlloy|gregtech:gt.metaitem.01|17308
+plateRedSteel|gregtech:gt.metaitem.01|17348
+plateRedstoneAlloy|gregtech:gt.metaitem.01|17381
+plateReinforced|gregtech:gt.metaitem.01|17383
+plateRhodium|bartworks:gt.bwMetaGeneratedplate|78
+plateRhodium-PlatedPalladium|bartworks:gt.bwMetaGeneratedplate|88
+plateRockSalt|bartworks:gt.bwMetaGeneratedplate|22
+plateRoseGold|gregtech:gt.metaitem.01|17351
+plateRubber|gregtech:gt.metaitem.01|17880
+plateRubidium|gregtech:gt.metaitem.01|17043
+plateRubracium|gregtech:gt.metaitem.01|17488
+plateRuridit|bartworks:gt.bwMetaGeneratedplate|90
+plateRuthenium|bartworks:gt.bwMetaGeneratedplate|64
+plateSalt|bartworks:gt.bwMetaGeneratedplate|20
+plateSamarium|gregtech:gt.metaitem.01|17069
+plateSamariumMagnetic|gregtech:gt.metaitem.01|17399
+plateScandium|gregtech:gt.metaitem.01|17027
+plateShadow|gregtech:gt.metaitem.01|17368
+plateShadowIron|gregtech:gt.metaitem.01|17336
+plateShadowSteel|gregtech:gt.metaitem.01|17337
+plateShijima|gregtech:gt.metaitem.01|17189
+plateShirabon|bartworks:gt.bwMetaGeneratedplate|10112
+plateSignalium|bartworks:gt.bwMetaGeneratedplate|10099
+plateSilicon|gregtech:gt.metaitem.01|17020
+plateSiliconNitride|bartworks:gt.bwMetaGeneratedplate|11353
+plateSiliconSolarGrade|gregtech:gt.metaitem.01|17856
+plateSilicone|gregtech:gt.metaitem.01|17471
+plateSilver|gregtech:gt.metaitem.01|17054
+plateSixPhasedCopper|gregtech:gt.metaitem.01|17147
+plateSolderingAlloy|gregtech:gt.metaitem.01|17314
+plateSoularium|gregtech:gt.metaitem.01|17379
+plateSpaceTime|gregtech:gt.metaitem.01|17588
+plateSpodumene|bartworks:gt.bwMetaGeneratedplate|21
+plateStainlessSteel|gregtech:gt.metaitem.01|17306
+plateSteelMagnetic|gregtech:gt.metaitem.01|17355
+plateSteeleaf|gregtech:gt.metaitem.01|17339
+plateStellarAlloy|gregtech:gt.metaitem.01|17405
+plateSterlingSilver|gregtech:gt.metaitem.01|17350
+plateStrontium|gregtech:gt.metaitem.01|17044
+plateStyreneButadieneRubber|gregtech:gt.metaitem.01|17635
+plateSunnarium|gregtech:gt.metaitem.01|17318
+plateSuperconductorUEVBase|gregtech:gt.metaitem.01|17974
+plateSuperconductorUIVBase|gregtech:gt.metaitem.01|17131
+plateSuperconductorUMVBase|gregtech:gt.metaitem.01|17134
+plateTPVAlloy|gregtech:gt.metaitem.01|17576
+plateTairitsu|bartworks:gt.bwMetaGeneratedplate|10106
+plateTanmolyiumBeta-C|bartworks:gt.bwMetaGeneratedplate|10103
+plateTantalum|gregtech:gt.metaitem.01|17080
+plateTantalumHafniumCarbide|bartworks:gt.bwMetaGeneratedplate|11503
+plateTartarite|gregtech:gt.metaitem.01|17956
+plateTellurium|gregtech:gt.metaitem.01|17059
+plateTengamAttuned|gregtech:gt.metaitem.01|17112
+plateTengamPurified|gregtech:gt.metaitem.01|17111
+plateTerbium|gregtech:gt.metaitem.01|17072
+plateTerrasteel|gregtech:gt.metaitem.01|17202
+plateTetraindiumditindibariumtitaniumheptacoppertetrakaidekaoxid|gregtech:gt.metaitem.01|17991
+plateTetranaquadahdiindiumhexaplatiumosminid|gregtech:gt.metaitem.01|17992
+plateThorium|gregtech:gt.metaitem.01|17096
+plateThorium232|bartworks:gt.bwMetaGeneratedplate|30
+plateThulium|gregtech:gt.metaitem.01|17076
+plateTinAlloy|gregtech:gt.metaitem.01|17363
+plateTitanium|gregtech:gt.metaitem.01|17028
+plateTitaniumonabariumdecacoppereikosaoxid|gregtech:gt.metaitem.01|17988
+plateTranscendentMetal|gregtech:gt.metaitem.01|17581
+plateTrinium|gregtech:gt.metaitem.01|17868
+plateTritanium|gregtech:gt.metaitem.01|17329
+plateTungsten|gregtech:gt.metaitem.01|17081
+plateTungstenCarbide|gregtech:gt.metaitem.01|17370
+plateTungstenSteel|gregtech:gt.metaitem.01|17316
+plateUltimet|gregtech:gt.metaitem.01|17344
+plateUniversium|gregtech:gt.metaitem.01|17139
+plateUranium|gregtech:gt.metaitem.01|17098
+plateUranium235|gregtech:gt.metaitem.01|17097
+plateUraniumtriplatinid|gregtech:gt.metaitem.01|17989
+plateVanadium|gregtech:gt.metaitem.01|17029
+plateVanadiumGallium|gregtech:gt.metaitem.01|17357
+plateVanadiumSteel|gregtech:gt.metaitem.01|17371
+plateVanadiumtriindinid|gregtech:gt.metaitem.01|17990
+plateVibrantAlloy|gregtech:gt.metaitem.01|17367
+plateVinteum|gregtech:gt.metaitem.01|17529
+plateVividAlloy|gregtech:gt.metaitem.01|17408
+plateVoid|gregtech:gt.metaitem.01|17970
+plateVulcanite|gregtech:gt.metaitem.01|17489
+plateVyroxeres|gregtech:gt.metaitem.01|17951
+plateWhiteDwarfMatter|gregtech:gt.metaitem.01|17585
+plateWood|gregtech:gt.metaitem.01|17809
+plateWoodSealed|gregtech:gt.metaitem.01|17889
+plateYtterbium|gregtech:gt.metaitem.01|17077
+plateYttrium|gregtech:gt.metaitem.01|17045
+plateYttriumBariumCuprate|gregtech:gt.metaitem.01|17358
+plateZinc|gregtech:gt.metaitem.01|17036
+plateZircaloy-2|bartworks:gt.bwMetaGeneratedplate|10083
+plateZircaloy-4|bartworks:gt.bwMetaGeneratedplate|10082
+plateZirconium|bartworks:gt.bwMetaGeneratedplate|3
+plateZn-ThAlloy|bartworks:gt.bwMetaGeneratedplate|10053
+plateprismaticnaquadah|gregtech:gt.metaitem.01|17163
+]]
+local PLATE_OREDICT = {}
+for entry in PLATE_OREDICT_RAW:gmatch("[^\n]+") do
+    local k, name, dmg = entry:match("^(.-)|(.-)|(%d+)$")
+    if k then PLATE_OREDICT[k] = { name = name, damage = tonumber(dmg) } end
+end
 local SPECIAL_PLATES = {
     ["minecraft:gold_ingot:0"] = { name = "gregtech:gt.metaitem.01", damage = 17086 },
     ["minecraft:iron_ingot:0"] = { name = "gregtech:gt.metaitem.01", damage = 17032 },
+    ["Thaumcraft:ItemResource:2"] = { name = "gregtech:gt.metaitem.01", damage = 17330 },
+    ["Thaumcraft:ItemResource:16"] = { name = "gregtech:gt.metaitem.01", damage = 17970 },
+    ["HardcoreEnderExpansion:endium_ingot:0"] = { name = "gregtech:gt.metaitem.01", damage = 17770 },
+    ["TwilightForest:item.fieryIngot:0"] = { name = "gregtech:gt.metaitem.01", damage = 17346 },
+    ["TwilightForest:item.knightMetal:0"] = { name = "gregtech:gt.metaitem.01", damage = 17362 },
+    ["TwilightForest:item.ironwoodIngot:0"] = { name = "gregtech:gt.metaitem.01", damage = 17338 },
+    ["Avaritia:Resource:4"] = { name = "gregtech:gt.metaitem.01", damage = 17982 },
+    ["Avaritia:Resource:6"] = { name = "gregtech:gt.metaitem.01", damage = 17397 },
+    ["Botania:manaResource:0"] = { name = "gregtech:gt.metaitem.01", damage = 17201 },
+    ["Botania:manaResource:4"] = { name = "gregtech:gt.metaitem.01", damage = 17202 },
+    ["Botania:manaResource:7"] = { name = "gregtech:gt.metaitem.01", damage = 17203 },
+    ["Botania:manaResource:14"] = { name = "gregtech:gt.metaitem.01", damage = 17205 },
 }
 local function guessPlate(e)
     local name = tostring(e.name or "")
@@ -5851,8 +5990,9 @@ local function bootstrapTools()
             end
         end
     end
-    local n = 0
+    local n, total = 0, 0
     for path, body in pairs(EMBEDDED) do
+        total = total + 1
         local ok, f = pcall(io.open, path, "w")
         if ok and f then
             f:write(body)
@@ -5863,10 +6003,14 @@ local function bootstrapTools()
             if back == body then n = n + 1 end
         end
     end
-    local ok2, sf = pcall(io.open, STAMP, "w")
-    if ok2 and sf then
-        sf:write(fp)
-        sf:close()
+    if n == total then
+        local ok2, sf = pcall(io.open, STAMP, "w")
+        if ok2 and sf then
+            sf:write(fp)
+            sf:close()
+        end
+    else
+        pcall(function() fs.remove(STAMP) end)
     end
     return n > 0, n
 end
@@ -5875,16 +6019,47 @@ local function loadTools()
     if not fs.isDirectory(TOOL_DIR) then
         return list, bad, "目录不存在：" .. TOOL_DIR
     end
+    local function tryLoad(path)
+        local chunk, why = loadfile(path)
+        if not chunk then
+            local src = EMBEDDED[path]
+            if src then
+                local c2, why2 = load(src, "@" .. path, "t")
+                if c2 then
+                    chunk = c2
+                else
+                    why = tostring(why or "loadfile 返回 nil") .. "；内存副本：" .. tostring(why2)
+                end
+            end
+        end
+        if not chunk then
+            return false, tostring(why or "loadfile 返回 nil")
+        end
+        local ok, mod = pcall(chunk)
+        if not ok then
+            return false, tostring(mod)
+        end
+        if type(mod) ~= "table" or type(mod.run) ~= "function" then
+            return false, "文件没有返回带 run 的工具表"
+        end
+        return true, mod
+    end
     for file in fs.list(TOOL_DIR) do
         local name = tostring(file)
         if name ~= "." and name ~= ".." and name:sub(1, 1) ~= "_" and name:sub(-4) == ".lua" then
             local path = TOOL_DIR .. "/" .. name
-            local ok, mod = pcall(function()
-                local chunk = loadfile(path)
-                if not chunk then return nil end
-                return chunk()
-            end)
-            if ok and type(mod) == "table" and type(mod.run) == "function" then
+            local ok, mod = tryLoad(path)
+            if not ok and EMBEDDED[path] then
+                pcall(function()
+                    local f = io.open(path, "w")
+                    if f then
+                        f:write(EMBEDDED[path])
+                        f:close()
+                    end
+                end)
+                ok, mod = tryLoad(path)
+            end
+            if ok then
                 mod._file = name
                 mod.id = mod.id or name:sub(1, -5)
                 mod.name = mod.name or mod.id
@@ -6459,7 +6634,11 @@ local function drawMenu(tools, bad, sel, scroll, status)
         end
     end
     if #bad and #bad > 0 then
-        put(1, H - 2, fit(string.format("  !! %d 个工具加载失败：%s", #bad, bad[1].file), W),
+        local msg = string.format("  !! %d 个工具加载失败：%s", #bad, bad[1].file)
+        if bad[1].err and bad[1].err ~= "" then
+            msg = msg .. "（" .. tostring(bad[1].err):gsub("%s+", " ") .. "）"
+        end
+        put(1, H - 2, fit(msg, W),
             "error", "canvas")
     elseif status and status ~= "" then
         put(1, H - 2, "  " .. status, "warn", "canvas")
